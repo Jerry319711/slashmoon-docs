@@ -4,297 +4,297 @@
 
 ## zh-CN
 
-- [本地大模型一键部署，Windows 离线 AI 助手](https://slashmoon.com/zh-CN.html) — MoliDesk 在 Windows 上检测电脑配置，推荐本地大模型，自动安装推理引擎并调优。看会议纪要、PDF 摘要、图片和短片实录。使用免费的本地模型，离线对话不收 Token 费。
-- [本地 AI 软件功能，模型管理、引擎测速与 API 共享](https://slashmoon.com/features-zh-CN.html) — 不用手动搭建开发环境。用 MoliDesk 导入已有模型，对比预填与生成速度，管理引擎，在局域网共享本地 API，按需接入云端模型。
-- [本地 AI 读 PDF、安排晚餐和家庭出行](https://slashmoon.com/life-zh-CN.html) — 看 MoliDesk 如何把预约 PDF 的文字整理成家庭群提醒，再用冰箱里的三样食材安排晚餐。附示例文件、可复制的提示词和实测耗时。
-- [本地 AI 办公，整理会议纪要、客户邮件和周报](https://slashmoon.com/work-zh-CN.html) — 把会议记录整理成负责人、任务和期限。用本地大模型起草客户邮件、汇总工作周报，减少重复录入，让内部资料留在自己的电脑上。
-- [本地 AI 创作，生成图片、短视频、音乐和字幕](https://slashmoon.com/play-zh-CN.html) — 查看 MoliDesk 的实际生成样片。从 ComfyUI 生图、MiniMax H3 短视频到 ACE-Step 1.5 音乐、配音和 SRT 字幕，了解各步骤和设备要求。
-- [电脑能跑什么大模型？显存、内存和硬盘容量估算](https://slashmoon.com/hardware-zh-CN.html) — 选择 Windows、macOS 或 Linux，填写 CPU、内存、显卡型号和显存，查看本地大模型、量化、引擎、上下文和磁盘需求。苹果芯片只需填写芯片和统一内存。
-- [一键安装](https://slashmoon.com/install-zh-CN.html) — 第一次打开时，先检测电脑。确认模型和所需空间后再安装，准备完成就可以开始对话。
-- [常见问题](https://slashmoon.com/faq-zh-CN.html) — 如何体验 MoliDesk？ 没有独立显卡也能用吗？ 我的对话会发送到云端吗？
-- [本地 AI 能帮我做什么？](https://slashmoon.com/examples-zh-CN.html) — 把任务交给电脑，文件留在自己手里。下面是可在本机完成的工作流，部分需要另装工具或模型。
-- [生成音乐](https://slashmoon.com/music-zh-CN.html) — 用 ACE-Step 1.5 生成音乐草稿，从十秒开始试速度和气氛。音乐模型需要单独安装，发布作品前要确认使用许可。
-- [帮助与联系](https://slashmoon.com/help-zh-CN.html) — 有什么可以帮你？ 查找站内解答，问题只在本机处理。
-- [Windows 预览](https://slashmoon.com/download-zh-CN.html) — 安装包不含模型。例如 MiniCPM5 2B 的 Q4_K_M 文件约 1.56 GB，还需要给引擎和临时文件留空间。下载前请查看客户端的空间提示。Mac 和 Linux 目前仅提供网页配置估算。
-- [发布进度](https://slashmoon.com/verify-zh-CN.html) — Windows 版正在测试，尚未开放下载。你可以先看实机演示，或估算电脑能运行哪些模型。
-- [模型目录](https://slashmoon.com/models-zh-CN.html) — 官方开放权重、节省内存的量化版、社区微调版，都可以按需切换。已有的兼容「无审核」模型也能导入，是否拒答取决于具体模型。
-- [公开评测](https://slashmoon.com/benchmarks-zh-CN.html) — 不同环境的测试结果仅供参考，请对比相同的引擎、量化和输入长度。
-- [图标许可](https://slashmoon.com/licenses-zh-CN.html) — 图标许可 · @lobehub/icons-static-svg · MIT License · LobeHub
-- [本地大模型新闻、引擎更新与 AI 使用教程](https://slashmoon.com/blog-zh-CN.html) — 模型、推理引擎与创作工具的最新消息。我们把对电脑配置和日常使用的影响讲清楚。
-- [8 GB 显存能跑什么模型？](https://slashmoon.com/blog-gpu-8gb-zh-CN.html) — 16 GB 内存搭配 8 GB 独显，可以从 Qwen3 8B Q4_K_M 开始试。只有 8 GB 内存、没有独显的办公机，建议先试 MiniCPM5 1B。
-- [本地大模型真的免费吗？先分清三笔账](https://slashmoon.com/blog-local-cost-zh-CN.html) — 把周报和会议纪要交给本地模型处理，可以不消耗云端 Token。软件、模型授权和电脑的运行成本要分开看。
-- [OpenAI 展示可编辑的 3D 动画，创作者该看什么？](https://slashmoon.com/blog-voyager-zh-CN.html) — OpenAI 公开了 Voyager 项目的一组动画实验。看演示时，除了最后的画面，更值得注意的是创作者可以回到三维场景里修改什么。
-- [Comfy Tatami 接入 Unreal，先看安装空间和显存](https://slashmoon.com/blog-tatami-zh-CN.html) — Comfy 介绍了把工作流接入 Unreal Engine 5 的方式。希望用本地电脑做游戏材质的人，最好在下载之前先算两笔容量。
-- [AMD 的本地推理速度，怎么查才有参考价值？](https://slashmoon.com/blog-amd-speed-zh-CN.html) — llama.cpp 团队公布了面向 AMD Ryzen 和 Radeon 的基准面板。拿网上的数字估算自己的速度前，先核对三个细节。
-- [llama.cpp 1.0 发布，普通用户需要立刻升级吗？](https://slashmoon.com/blog-llama-version-zh-CN.html) — 这次 1.0 的重点是开发库版本管理。对一台已经稳定工作的电脑，先查新版本有没有解决你正在遇到的问题。
-- [模型加载失败，先查内存、显存还是 CPU？](https://slashmoon.com/blog-load-memory-zh-CN.html) — 先看失败发生在哪一步。下载到一半停住，先查安装盘。点击启动就报错，核对内存和显存。已经开始回答但速度很慢，再看 CPU 和显卡负载。
-- [苹果电脑跑本地大模型，统一内存怎么算？](https://slashmoon.com/blog-mac-memory-zh-CN.html) — 一台 24 GB 的 Apple 芯片 Mac 只有一份 24 GB 的统一内存。选型时填写芯片和内存两项即可，不要再加一遍显存。
-- [Linux 上用 AMD 显卡，ROCm 和 Vulkan 怎么选？](https://slashmoon.com/blog-amd-linux-zh-CN.html) — 先确认显卡完整型号和 Linux 发行版，再核对驱动与推理引擎支持的后端。只知道「AMD、16 GB」无法判断 ROCm 能否工作。
-- [读长文还是写长文？RTX 5070 跑 Mistral 5 Nano 的两种速度](https://slashmoon.com/blog-prefill-decode-zh-CN.html) — STRATA v0.2.44 在 RTX 5070 上测得预填 2,385、普通生成 85.3 Token/s。用同一组数据算一遍，读合同与写初稿，时间都花在哪？
-- [Qwen4 35B A3B 的 Q4_K_M 和 Q6_K，少下载多少？](https://slashmoon.com/blog-gguf-size-zh-CN.html) — 同一仓库的两份 GGUF，相差 14.18 GiB。空间紧张时，先确认手里的文件来自哪个版本。
-- [BASALT v0.12.0 值得升级吗？先核对测速版本](https://slashmoon.com/blog-engine-upgrade-zh-CN.html) — 追踪到 11 个引擎版本。BASALT 的发布记录是 v0.12.0，这组 RTX 5080 测试用的是 v0.11.0。
-- [升级 ComfyUI 前，先留一张基准图](https://slashmoon.com/blog-creative-upgrade-zh-CN.html) — 本期收录 6 款应用的发布信息。用 ComfyUI v0.50.0 作例子，怎样判断一次更新会不会破坏手头的项目？
+- [本地大模型一键部署，Windows 离线 AI 助手](https://www.slashmoon.com/zh-CN.html) — MoliDesk 在 Windows 上检测电脑配置，推荐本地大模型，自动安装推理引擎并调优。看会议纪要、PDF 摘要、图片和短片实录。使用免费的本地模型，离线对话不收 Token 费。
+- [本地 AI 软件功能，模型管理、引擎测速与 API 共享](https://www.slashmoon.com/features-zh-CN.html) — 不用手动搭建开发环境。用 MoliDesk 导入已有模型，对比预填与生成速度，管理引擎，在局域网共享本地 API，按需接入云端模型。
+- [本地 AI 读 PDF、安排晚餐和家庭出行](https://www.slashmoon.com/life-zh-CN.html) — 看 MoliDesk 如何把预约 PDF 的文字整理成家庭群提醒，再用冰箱里的三样食材安排晚餐。附示例文件、可复制的提示词和实测耗时。
+- [本地 AI 办公，整理会议纪要、客户邮件和周报](https://www.slashmoon.com/work-zh-CN.html) — 把会议记录整理成负责人、任务和期限。用本地大模型起草客户邮件、汇总工作周报，减少重复录入，让内部资料留在自己的电脑上。
+- [本地 AI 创作，生成图片、短视频、音乐和字幕](https://www.slashmoon.com/play-zh-CN.html) — 查看 MoliDesk 的实际生成样片。从 ComfyUI 生图、MiniMax H3 短视频到 ACE-Step 1.5 音乐、配音和 SRT 字幕，了解各步骤和设备要求。
+- [电脑能跑什么大模型？显存、内存和硬盘容量估算](https://www.slashmoon.com/hardware-zh-CN.html) — 选择 Windows、macOS 或 Linux，填写 CPU、内存、显卡型号和显存，查看本地大模型、量化、引擎、上下文和磁盘需求。苹果芯片只需填写芯片和统一内存。
+- [一键安装](https://www.slashmoon.com/install-zh-CN.html) — 第一次打开时，先检测电脑。确认模型和所需空间后再安装，准备完成就可以开始对话。
+- [常见问题](https://www.slashmoon.com/faq-zh-CN.html) — 如何体验 MoliDesk？ 没有独立显卡也能用吗？ 我的对话会发送到云端吗？
+- [本地 AI 能帮我做什么？](https://www.slashmoon.com/examples-zh-CN.html) — 把任务交给电脑，文件留在自己手里。下面是可在本机完成的工作流，部分需要另装工具或模型。
+- [生成音乐](https://www.slashmoon.com/music-zh-CN.html) — 用 ACE-Step 1.5 生成音乐草稿，从十秒开始试速度和气氛。音乐模型需要单独安装，发布作品前要确认使用许可。
+- [帮助与联系](https://www.slashmoon.com/help-zh-CN.html) — 有什么可以帮你？ 查找站内解答，问题只在本机处理。
+- [Windows 预览](https://www.slashmoon.com/download-zh-CN.html) — 安装包不含模型。例如 MiniCPM5 2B 的 Q4_K_M 文件约 1.56 GB，还需要给引擎和临时文件留空间。下载前请查看客户端的空间提示。Mac 和 Linux 目前仅提供网页配置估算。
+- [发布进度](https://www.slashmoon.com/verify-zh-CN.html) — Windows 版正在测试，尚未开放下载。你可以先看实机演示，或估算电脑能运行哪些模型。
+- [模型目录](https://www.slashmoon.com/models-zh-CN.html) — 官方开放权重、节省内存的量化版、社区微调版，都可以按需切换。已有的兼容「无审核」模型也能导入，是否拒答取决于具体模型。
+- [公开评测](https://www.slashmoon.com/benchmarks-zh-CN.html) — 不同环境的测试结果仅供参考，请对比相同的引擎、量化和输入长度。
+- [图标许可](https://www.slashmoon.com/licenses-zh-CN.html) — 图标许可 · @lobehub/icons-static-svg · MIT License · LobeHub
+- [本地大模型新闻、引擎更新与 AI 使用教程](https://www.slashmoon.com/blog-zh-CN.html) — 模型、推理引擎与创作工具的最新消息。我们把对电脑配置和日常使用的影响讲清楚。
+- [8 GB 显存能跑什么模型？](https://www.slashmoon.com/blog-gpu-8gb-zh-CN.html) — 16 GB 内存搭配 8 GB 独显，可以从 Qwen3 8B Q4_K_M 开始试。只有 8 GB 内存、没有独显的办公机，建议先试 MiniCPM5 1B。
+- [本地大模型真的免费吗？先分清三笔账](https://www.slashmoon.com/blog-local-cost-zh-CN.html) — 把周报和会议纪要交给本地模型处理，可以不消耗云端 Token。软件、模型授权和电脑的运行成本要分开看。
+- [OpenAI 展示可编辑的 3D 动画，创作者该看什么？](https://www.slashmoon.com/blog-voyager-zh-CN.html) — OpenAI 公开了 Voyager 项目的一组动画实验。看演示时，除了最后的画面，更值得注意的是创作者可以回到三维场景里修改什么。
+- [Comfy Tatami 接入 Unreal，先看安装空间和显存](https://www.slashmoon.com/blog-tatami-zh-CN.html) — Comfy 介绍了把工作流接入 Unreal Engine 5 的方式。希望用本地电脑做游戏材质的人，最好在下载之前先算两笔容量。
+- [AMD 的本地推理速度，怎么查才有参考价值？](https://www.slashmoon.com/blog-amd-speed-zh-CN.html) — llama.cpp 团队公布了面向 AMD Ryzen 和 Radeon 的基准面板。拿网上的数字估算自己的速度前，先核对三个细节。
+- [llama.cpp 1.0 发布，普通用户需要立刻升级吗？](https://www.slashmoon.com/blog-llama-version-zh-CN.html) — 这次 1.0 的重点是开发库版本管理。对一台已经稳定工作的电脑，先查新版本有没有解决你正在遇到的问题。
+- [模型加载失败，先查内存、显存还是 CPU？](https://www.slashmoon.com/blog-load-memory-zh-CN.html) — 先看失败发生在哪一步。下载到一半停住，先查安装盘。点击启动就报错，核对内存和显存。已经开始回答但速度很慢，再看 CPU 和显卡负载。
+- [苹果电脑跑本地大模型，统一内存怎么算？](https://www.slashmoon.com/blog-mac-memory-zh-CN.html) — 一台 24 GB 的 Apple 芯片 Mac 只有一份 24 GB 的统一内存。选型时填写芯片和内存两项即可，不要再加一遍显存。
+- [Linux 上用 AMD 显卡，ROCm 和 Vulkan 怎么选？](https://www.slashmoon.com/blog-amd-linux-zh-CN.html) — 先确认显卡完整型号和 Linux 发行版，再核对驱动与推理引擎支持的后端。只知道「AMD、16 GB」无法判断 ROCm 能否工作。
+- [读长文还是写长文？RTX 5070 跑 Mistral 5 Nano 的两种速度](https://www.slashmoon.com/blog-prefill-decode-zh-CN.html) — STRATA v0.2.44 在 RTX 5070 上测得预填 2,385、普通生成 85.3 Token/s。用同一组数据算一遍，读合同与写初稿，时间都花在哪？
+- [Qwen4 35B A3B 的 Q4_K_M 和 Q6_K，少下载多少？](https://www.slashmoon.com/blog-gguf-size-zh-CN.html) — 同一仓库的两份 GGUF，相差 14.18 GiB。空间紧张时，先确认手里的文件来自哪个版本。
+- [BASALT v0.12.0 值得升级吗？先核对测速版本](https://www.slashmoon.com/blog-engine-upgrade-zh-CN.html) — 追踪到 11 个引擎版本。BASALT 的发布记录是 v0.12.0，这组 RTX 5080 测试用的是 v0.11.0。
+- [升级 ComfyUI 前，先留一张基准图](https://www.slashmoon.com/blog-creative-upgrade-zh-CN.html) — 本期收录 6 款应用的发布信息。用 ComfyUI v0.50.0 作例子，怎样判断一次更新会不会破坏手头的项目？
 
 ## zh-TW
 
-- [本機大模型一鍵安裝與 Windows 離線 AI 助理](https://slashmoon.com/zh-TW.html) — MoliDesk 偵測電腦、推薦模型、安裝推論引擎並自動調校。選用免費開放模型撰稿、摘要、產生圖片和音樂，本機推論不收 Token 費用。
-- [本機 AI 功能、模型管理、引擎測速與 API 分享](https://slashmoon.com/features-zh-TW.html) — 不用手動建置開發環境。匯入現有模型，比較讀取提示詞與生成的速度，在區域網路分享本機 API，也能連線至雲端模型。
-- [個人 AI 助理，離線規劃菜單、行程和家庭相簿](https://slashmoon.com/life-zh-TW.html) — 用自己的電腦安排晚餐、週末出遊與家庭相簿。複製繁體中文提示詞，依照家人的口味與時間修改，私人回憶可以離線處理。
-- [本機 AI 辦公，整理會議紀錄、客戶郵件與週報](https://slashmoon.com/work-zh-TW.html) — 把會議紀錄整理成負責人、工作與期限。使用本機大模型擬定客戶郵件和週報，減少重複輸入，讓內部資料留在自己的電腦上。
-- [本機 AI 創作，產生圖片、短片、音樂和字幕](https://slashmoon.com/play-zh-TW.html) — 查看實際生成的範例。從 ComfyUI 圖片、MiniMax H3 短片到 ACE-Step 1.5 音樂、配音與 SRT 字幕，了解操作方式及硬體需求。
-- [電腦能跑哪些模型？試算顯示記憶體與磁碟容量](https://slashmoon.com/hardware-zh-TW.html) — 選擇 Windows、macOS 或 Linux，輸入 CPU、記憶體、顯示卡型號與 VRAM，試算模型、量化、推論引擎和磁碟需求。Apple 晶片只需填寫晶片及統一記憶體。
-- [一鍵安裝](https://slashmoon.com/install-zh-TW.html) — 首次開啟請先偵測電腦，確認模型和空間後安裝，再開始對話。
-- [常見問題](https://slashmoon.com/faq-zh-TW.html) — 如何體驗 MoliDesk？ 沒有獨立顯示卡也能用嗎？ 我的對話會送到雲端嗎？
-- [本機 AI 可以做什麼？](https://slashmoon.com/examples-zh-TW.html) — 讓電腦處理任務，檔案留在手邊。部分流程需要另外安裝工具或模型。
-- [生成音樂](https://slashmoon.com/music-zh-TW.html) — 用 ACE-Step 1.5 生成音樂草稿，從十秒開始試速度和氣氛。音樂模型需要單獨安裝，發布作品前要確認使用許可。
-- [說明與聯絡](https://slashmoon.com/help-zh-TW.html) — 需要什麼協助？ 搜尋站內解答，問題只在本機處理。
-- [Windows 預覽](https://slashmoon.com/download-zh-TW.html) — 安裝檔不含模型，例如 MiniCPM5 2B 的 Q4_K_M 檔案約 1.56 GB，另需預留引擎和暫存檔的空間。下載前請查看軟體提示。Mac 和 Linux 目前僅提供網頁規格估算。
-- [發行進度](https://slashmoon.com/verify-zh-TW.html) — Windows 版正在測試，尚未開放下載。你可以先觀看操作示範，或估算電腦可執行哪些模型。
-- [模型目錄](https://slashmoon.com/models-zh-TW.html) — 可選官方開放權重、節省記憶體的量化版或社群微調版。也能匯入相容的「無審核」模型，是否拒答取決於個別模型。
-- [公開評測](https://slashmoon.com/benchmarks-zh-TW.html) — 測試結果僅供參考，請比較相同的引擎、量化和輸入長度。
-- [圖標許可](https://slashmoon.com/licenses-zh-TW.html) — 圖標許可 · @lobehub/icons-static-svg · MIT License · LobeHub
-- [本機大模型新聞、引擎更新與 AI 使用教程](https://slashmoon.com/blog-zh-TW.html) — 模型、推理引擎與創作工具的最新消息。我們把對電腦配置和日常使用的影響講清楚。
-- [8 GB 顯示記憶體能跑哪些模型？](https://slashmoon.com/blog-gpu-8gb-zh-TW.html) — 16 GB 記憶體搭配 8 GB 獨立顯示卡，可從 Qwen3 8B Q4_K_M 試起。只有 8 GB 記憶體且沒有獨立顯示卡，建議先試 MiniCPM5 1B。
-- [本機大模型真的免費嗎？先分清三筆賬](https://slashmoon.com/blog-local-cost-zh-TW.html) — 把周報和會議紀要交給本機模型處理，可以不消耗云端 Token。軟體、模型授權和電腦的執行成本要分開看。
-- [OpenAI 展示可編輯的 3D 動畫，創作者該看什麼？](https://slashmoon.com/blog-voyager-zh-TW.html) — OpenAI 公開了 Voyager 項目的一組動畫實驗。看演示時，除了最後的畫面，更值得注意的是創作者可以回到三維場景里修改什麼。
-- [Comfy Tatami 接入 Unreal，先看安裝空間和顯示記憶體](https://slashmoon.com/blog-tatami-zh-TW.html) — Comfy 介紹了把工作流接入 Unreal Engine 5 的方式。希望用本機電腦做游戲材質的人，最好在下載之前先算兩筆容量。
-- [AMD 的本機推理速度，怎麼查才有參考價值？](https://slashmoon.com/blog-amd-speed-zh-TW.html) — llama.cpp 團隊公布了面向 AMD Ryzen 和 Radeon 的基準面板。拿網上的數字估算自己的速度前，先核對三個細節。
-- [llama.cpp 1.0 發佈，普通使用者需要立刻升級嗎？](https://slashmoon.com/blog-llama-version-zh-TW.html) — 這次 1.0 的重點是開發庫版本管理。對一臺已經穩定工作的電腦，先查新版本有沒有解決你正在遇到的問題。
-- [模型載入失敗，先看記憶體、顯示記憶體還是 CPU？](https://slashmoon.com/blog-load-memory-zh-TW.html) — 下載中斷先看磁碟，啟動時出錯先查記憶體與 VRAM。若能回答但很慢，再看 CPU 和顯示卡負載。
-- [Apple 晶片 Mac 跑本機模型，統一記憶體怎麼算？](https://slashmoon.com/blog-mac-memory-zh-TW.html) — 24 GB 統一記憶體只算一次。輸入晶片與容量即可，不必再加一次 VRAM。
-- [Linux 的 AMD 顯示卡該用 ROCm 還是 Vulkan？](https://slashmoon.com/blog-amd-linux-zh-TW.html) — 先確認顯示卡型號、Linux 發行版及驅動程式，再查推論引擎的支援範圍。只知道 AMD 和 16 GB 還不夠。
-- [RTX 5070 跑 Mistral 5 Nano，讀長文和寫長文有多快？](https://slashmoon.com/blog-prefill-decode-zh-TW.html) — STRATA v0.2.44 在 RTX 5070 的預填速度為 2,385，一般生成為 85.3 Token/s。整理合約和起草長文，該看哪一個？
-- [Qwen4 35B A3B 選 Q4_K_M 或 Q6_K，容量差多少？](https://slashmoon.com/blog-gguf-size-zh-TW.html) — 兩份 GGUF 相差 14.18 GiB，下載前先確認版本。
-- [BASALT v0.12.0 值得升級嗎？先核對測試版本](https://slashmoon.com/blog-engine-upgrade-zh-TW.html) — 本次追蹤 11 筆引擎版本。BASALT 發布了 v0.12.0，這份 RTX 5080 測試用的是 v0.11.0。
-- [更新 ComfyUI 前，先保存基準圖](https://slashmoon.com/blog-creative-upgrade-zh-TW.html) — 這次收錄 6 款工具。以 ComfyUI v0.50.0 為例，如何確認舊專案能正常執行？
+- [本機大模型一鍵安裝與 Windows 離線 AI 助理](https://www.slashmoon.com/zh-TW.html) — MoliDesk 偵測電腦、推薦模型、安裝推論引擎並自動調校。選用免費開放模型撰稿、摘要、產生圖片和音樂，本機推論不收 Token 費用。
+- [本機 AI 功能、模型管理、引擎測速與 API 分享](https://www.slashmoon.com/features-zh-TW.html) — 不用手動建置開發環境。匯入現有模型，比較讀取提示詞與生成的速度，在區域網路分享本機 API，也能連線至雲端模型。
+- [個人 AI 助理，離線規劃菜單、行程和家庭相簿](https://www.slashmoon.com/life-zh-TW.html) — 用自己的電腦安排晚餐、週末出遊與家庭相簿。複製繁體中文提示詞，依照家人的口味與時間修改，私人回憶可以離線處理。
+- [本機 AI 辦公，整理會議紀錄、客戶郵件與週報](https://www.slashmoon.com/work-zh-TW.html) — 把會議紀錄整理成負責人、工作與期限。使用本機大模型擬定客戶郵件和週報，減少重複輸入，讓內部資料留在自己的電腦上。
+- [本機 AI 創作，產生圖片、短片、音樂和字幕](https://www.slashmoon.com/play-zh-TW.html) — 查看實際生成的範例。從 ComfyUI 圖片、MiniMax H3 短片到 ACE-Step 1.5 音樂、配音與 SRT 字幕，了解操作方式及硬體需求。
+- [電腦能跑哪些模型？試算顯示記憶體與磁碟容量](https://www.slashmoon.com/hardware-zh-TW.html) — 選擇 Windows、macOS 或 Linux，輸入 CPU、記憶體、顯示卡型號與 VRAM，試算模型、量化、推論引擎和磁碟需求。Apple 晶片只需填寫晶片及統一記憶體。
+- [一鍵安裝](https://www.slashmoon.com/install-zh-TW.html) — 首次開啟請先偵測電腦，確認模型和空間後安裝，再開始對話。
+- [常見問題](https://www.slashmoon.com/faq-zh-TW.html) — 如何體驗 MoliDesk？ 沒有獨立顯示卡也能用嗎？ 我的對話會送到雲端嗎？
+- [本機 AI 可以做什麼？](https://www.slashmoon.com/examples-zh-TW.html) — 讓電腦處理任務，檔案留在手邊。部分流程需要另外安裝工具或模型。
+- [生成音樂](https://www.slashmoon.com/music-zh-TW.html) — 用 ACE-Step 1.5 生成音樂草稿，從十秒開始試速度和氣氛。音樂模型需要單獨安裝，發布作品前要確認使用許可。
+- [說明與聯絡](https://www.slashmoon.com/help-zh-TW.html) — 需要什麼協助？ 搜尋站內解答，問題只在本機處理。
+- [Windows 預覽](https://www.slashmoon.com/download-zh-TW.html) — 安裝檔不含模型，例如 MiniCPM5 2B 的 Q4_K_M 檔案約 1.56 GB，另需預留引擎和暫存檔的空間。下載前請查看軟體提示。Mac 和 Linux 目前僅提供網頁規格估算。
+- [發行進度](https://www.slashmoon.com/verify-zh-TW.html) — Windows 版正在測試，尚未開放下載。你可以先觀看操作示範，或估算電腦可執行哪些模型。
+- [模型目錄](https://www.slashmoon.com/models-zh-TW.html) — 可選官方開放權重、節省記憶體的量化版或社群微調版。也能匯入相容的「無審核」模型，是否拒答取決於個別模型。
+- [公開評測](https://www.slashmoon.com/benchmarks-zh-TW.html) — 測試結果僅供參考，請比較相同的引擎、量化和輸入長度。
+- [圖標許可](https://www.slashmoon.com/licenses-zh-TW.html) — 圖標許可 · @lobehub/icons-static-svg · MIT License · LobeHub
+- [本機大模型新聞、引擎更新與 AI 使用教程](https://www.slashmoon.com/blog-zh-TW.html) — 模型、推理引擎與創作工具的最新消息。我們把對電腦配置和日常使用的影響講清楚。
+- [8 GB 顯示記憶體能跑哪些模型？](https://www.slashmoon.com/blog-gpu-8gb-zh-TW.html) — 16 GB 記憶體搭配 8 GB 獨立顯示卡，可從 Qwen3 8B Q4_K_M 試起。只有 8 GB 記憶體且沒有獨立顯示卡，建議先試 MiniCPM5 1B。
+- [本機大模型真的免費嗎？先分清三筆賬](https://www.slashmoon.com/blog-local-cost-zh-TW.html) — 把周報和會議紀要交給本機模型處理，可以不消耗云端 Token。軟體、模型授權和電腦的執行成本要分開看。
+- [OpenAI 展示可編輯的 3D 動畫，創作者該看什麼？](https://www.slashmoon.com/blog-voyager-zh-TW.html) — OpenAI 公開了 Voyager 項目的一組動畫實驗。看演示時，除了最後的畫面，更值得注意的是創作者可以回到三維場景里修改什麼。
+- [Comfy Tatami 接入 Unreal，先看安裝空間和顯示記憶體](https://www.slashmoon.com/blog-tatami-zh-TW.html) — Comfy 介紹了把工作流接入 Unreal Engine 5 的方式。希望用本機電腦做游戲材質的人，最好在下載之前先算兩筆容量。
+- [AMD 的本機推理速度，怎麼查才有參考價值？](https://www.slashmoon.com/blog-amd-speed-zh-TW.html) — llama.cpp 團隊公布了面向 AMD Ryzen 和 Radeon 的基準面板。拿網上的數字估算自己的速度前，先核對三個細節。
+- [llama.cpp 1.0 發佈，普通使用者需要立刻升級嗎？](https://www.slashmoon.com/blog-llama-version-zh-TW.html) — 這次 1.0 的重點是開發庫版本管理。對一臺已經穩定工作的電腦，先查新版本有沒有解決你正在遇到的問題。
+- [模型載入失敗，先看記憶體、顯示記憶體還是 CPU？](https://www.slashmoon.com/blog-load-memory-zh-TW.html) — 下載中斷先看磁碟，啟動時出錯先查記憶體與 VRAM。若能回答但很慢，再看 CPU 和顯示卡負載。
+- [Apple 晶片 Mac 跑本機模型，統一記憶體怎麼算？](https://www.slashmoon.com/blog-mac-memory-zh-TW.html) — 24 GB 統一記憶體只算一次。輸入晶片與容量即可，不必再加一次 VRAM。
+- [Linux 的 AMD 顯示卡該用 ROCm 還是 Vulkan？](https://www.slashmoon.com/blog-amd-linux-zh-TW.html) — 先確認顯示卡型號、Linux 發行版及驅動程式，再查推論引擎的支援範圍。只知道 AMD 和 16 GB 還不夠。
+- [RTX 5070 跑 Mistral 5 Nano，讀長文和寫長文有多快？](https://www.slashmoon.com/blog-prefill-decode-zh-TW.html) — STRATA v0.2.44 在 RTX 5070 的預填速度為 2,385，一般生成為 85.3 Token/s。整理合約和起草長文，該看哪一個？
+- [Qwen4 35B A3B 選 Q4_K_M 或 Q6_K，容量差多少？](https://www.slashmoon.com/blog-gguf-size-zh-TW.html) — 兩份 GGUF 相差 14.18 GiB，下載前先確認版本。
+- [BASALT v0.12.0 值得升級嗎？先核對測試版本](https://www.slashmoon.com/blog-engine-upgrade-zh-TW.html) — 本次追蹤 11 筆引擎版本。BASALT 發布了 v0.12.0，這份 RTX 5080 測試用的是 v0.11.0。
+- [更新 ComfyUI 前，先保存基準圖](https://www.slashmoon.com/blog-creative-upgrade-zh-TW.html) — 這次收錄 6 款工具。以 ComfyUI v0.50.0 為例，如何確認舊專案能正常執行？
 
 ## en
 
-- [Run local AI models on Windows without token fees](https://slashmoon.com/en.html) — MoliDesk checks your PC, matches local models and sets up the inference engine. Write, summarize and create offline with free open weights and no per-token charge.
-- [Manage local models, benchmark engines and share an API](https://slashmoon.com/features-en.html) — Import existing model files, compare prefill and generation speed, manage engines and connect a local API to devices on your network with MoliDesk.
-- [Summarize PDFs and plan meals with local AI](https://slashmoon.com/life-en.html) — See how MoliDesk turns text from a booking PDF into a reminder and plans dinner with three ingredients. Includes a sample file, prompts and recorded processing times.
-- [Local AI for meeting notes, client email and weekly reports](https://slashmoon.com/work-en.html) — Turn meeting notes into owners and deadlines, draft client emails and compile weekly reports on your own computer with practical prompts for work.
-- [Create images, video, music and captions with local AI](https://slashmoon.com/play-en.html) — See real image and video examples. Explore ComfyUI, MiniMax H3, ACE-Step 1.5, narration and SRT captions, with hardware notes and example prompts.
-- [Which local LLM fits my PC? VRAM and RAM calculator](https://slashmoon.com/hardware-en.html) — Choose Windows, macOS or Linux, then enter CPU, RAM, GPU and VRAM. Compare local models, engines, context and storage. Apple silicon uses unified memory.
-- [Quick setup](https://slashmoon.com/install-en.html) — Check your PC, confirm the model and available space, then install and start a chat.
-- [FAQ](https://slashmoon.com/faq-en.html) — How can I try MoliDesk? Do I need a dedicated GPU? Do my chats go to the cloud?
-- [What can local AI do?](https://slashmoon.com/examples-en.html) — Keep the files on your computer. Try these local workflows with compatible models. Some require separate tools.
-- [Make music](https://slashmoon.com/music-en.html) — Start with ten seconds of music in ACE-Step 1.5. Try a mood and tempo. Install the music model separately and check usage rights before release.
-- [Help & contact](https://slashmoon.com/help-en.html) — How can we help? Search our guides. Your question stays on this device.
-- [Windows preview](https://slashmoon.com/download-en.html) — The Windows 10/11 x64 trial downloads models separately. As an example, MiniCPM5 2B in Q4_K_M uses about 1.56 GB for the model alone. Allow extra room for the engine and temporary files. Check the app before downloading. Mac and Linux users can try the web estimator only.
-- [Release status](https://slashmoon.com/verify-en.html) — The Windows app is in testing. Downloads are not open yet. Watch the walkthrough or see which models fit your computer.
-- [Model catalog](https://slashmoon.com/models-en.html) — Switch between official open weights, compact quantizations and community fine-tunes. Import compatible files labeled “uncensored” by their authors. Responses depend on the model.
-- [Public evaluations](https://slashmoon.com/benchmarks-en.html) — Compare results for the same engine, quantization and input length. Actual speeds vary.
-- [Icon licenses](https://slashmoon.com/licenses-en.html) — Icon licenses · @lobehub/icons-static-svg · MIT License · LobeHub
-- [Local AI news, model releases and practical guides](https://slashmoon.com/blog-en.html) — Model releases, inference engines and creative tools, with notes on what changes for your computer.
-- [What can you run with 8 GB of VRAM?](https://slashmoon.com/blog-gpu-8gb-en.html) — With 16 GB of RAM and 8 GB of dedicated VRAM, try Qwen3 8B Q4_K_M. With 8 GB of RAM and no dedicated GPU, start with MiniCPM5 1B.
-- [Are local AI models free? Three costs to separate](https://slashmoon.com/blog-local-cost-en.html) — Running summaries on a free local model does not consume cloud credits. Your software, hardware and optional subscriptions are separate expenses.
-- [OpenAI previews editable 3D animation. What can artists actually change?](https://slashmoon.com/blog-voyager-en.html) — New Voyager studies invite a practical question. After a first render, what can the artist still change without redoing the scene?
-- [Comfy Tatami in Unreal Engine. Budget for storage and VRAM](https://slashmoon.com/blog-tatami-en.html) — Comfy showed how its workflow can produce materials inside Unreal Engine 5. Plan for two different kinds of memory before the download.
-- [How to read llama.cpp benchmarks for AMD graphics](https://slashmoon.com/blog-amd-speed-en.html) — A benchmark dashboard for Ryzen and Radeon lets you compare prompt processing and generation. Three checks make the numbers more useful.
-- [llama.cpp 1.0 is here. Should you upgrade today?](https://slashmoon.com/blog-llama-version-en.html) — The library release gives developers a clearer compatibility signal. On a working PC, start by asking what problem the update solves.
-- [Local model won’t load? Check RAM, VRAM and CPU usage](https://slashmoon.com/blog-load-memory-en.html) — A stalled download calls for a disk check. A failure at launch calls for a look at memory. If answers arrive slowly, inspect CPU and GPU load before changing models.
-- [How much unified memory does a local LLM need on a Mac?](https://slashmoon.com/blog-mac-memory-en.html) — On a 24 GB Apple silicon Mac, count 24 GB once. Enter the chip and unified memory. Adding another 24 GB for graphics would double the estimate.
-- [ROCm or Vulkan for AMD GPUs on Linux?](https://slashmoon.com/blog-amd-linux-en.html) — Identify the exact GPU and Linux distribution before comparing backends. The vendor and VRAM alone cannot tell you whether a particular ROCm setup will work.
-- [Reading vs. writing on a RTX 5070 with Mistral 5 Nano](https://slashmoon.com/blog-prefill-decode-en.html) — With STRATA v0.2.44, the RTX 5070 processed 2,385 input tokens/s and generated 85.3 tokens/s in plain decoding. Which matters more for a contract or a first draft?
-- [How much space can Q4_K_M save over Q6_K for Qwen4 35B A3B?](https://slashmoon.com/blog-gguf-size-en.html) — The gap between these GGUF files is 14.18 GiB. Check the exact revision before choosing a download.
-- [Should you upgrade to BASALT v0.12.0? Check the test version](https://slashmoon.com/blog-engine-upgrade-en.html) — We tracked 11 engine releases. The BASALT release is v0.12.0, while this RTX 5080 run used v0.11.0.
-- [Save a reference image before upgrading ComfyUI](https://slashmoon.com/blog-creative-upgrade-en.html) — We tracked releases for 6 apps. Take ComfyUI v0.50.0. How can you spot a broken workflow before starting a client project?
+- [Run local AI models on Windows without token fees](https://www.slashmoon.com/en.html) — MoliDesk checks your PC, matches local models and sets up the inference engine. Write, summarize and create offline with free open weights and no per-token charge.
+- [Manage local models, benchmark engines and share an API](https://www.slashmoon.com/features-en.html) — Import existing model files, compare prefill and generation speed, manage engines and connect a local API to devices on your network with MoliDesk.
+- [Summarize PDFs and plan meals with local AI](https://www.slashmoon.com/life-en.html) — See how MoliDesk turns text from a booking PDF into a reminder and plans dinner with three ingredients. Includes a sample file, prompts and recorded processing times.
+- [Local AI for meeting notes, client email and weekly reports](https://www.slashmoon.com/work-en.html) — Turn meeting notes into owners and deadlines, draft client emails and compile weekly reports on your own computer with practical prompts for work.
+- [Create images, video, music and captions with local AI](https://www.slashmoon.com/play-en.html) — See real image and video examples. Explore ComfyUI, MiniMax H3, ACE-Step 1.5, narration and SRT captions, with hardware notes and example prompts.
+- [Which local LLM fits my PC? VRAM and RAM calculator](https://www.slashmoon.com/hardware-en.html) — Choose Windows, macOS or Linux, then enter CPU, RAM, GPU and VRAM. Compare local models, engines, context and storage. Apple silicon uses unified memory.
+- [Quick setup](https://www.slashmoon.com/install-en.html) — Check your PC, confirm the model and available space, then install and start a chat.
+- [FAQ](https://www.slashmoon.com/faq-en.html) — How can I try MoliDesk? Do I need a dedicated GPU? Do my chats go to the cloud?
+- [What can local AI do?](https://www.slashmoon.com/examples-en.html) — Keep the files on your computer. Try these local workflows with compatible models. Some require separate tools.
+- [Make music](https://www.slashmoon.com/music-en.html) — Start with ten seconds of music in ACE-Step 1.5. Try a mood and tempo. Install the music model separately and check usage rights before release.
+- [Help & contact](https://www.slashmoon.com/help-en.html) — How can we help? Search our guides. Your question stays on this device.
+- [Windows preview](https://www.slashmoon.com/download-en.html) — The Windows 10/11 x64 trial downloads models separately. As an example, MiniCPM5 2B in Q4_K_M uses about 1.56 GB for the model alone. Allow extra room for the engine and temporary files. Check the app before downloading. Mac and Linux users can try the web estimator only.
+- [Release status](https://www.slashmoon.com/verify-en.html) — The Windows app is in testing. Downloads are not open yet. Watch the walkthrough or see which models fit your computer.
+- [Model catalog](https://www.slashmoon.com/models-en.html) — Switch between official open weights, compact quantizations and community fine-tunes. Import compatible files labeled “uncensored” by their authors. Responses depend on the model.
+- [Public evaluations](https://www.slashmoon.com/benchmarks-en.html) — Compare results for the same engine, quantization and input length. Actual speeds vary.
+- [Icon licenses](https://www.slashmoon.com/licenses-en.html) — Icon licenses · @lobehub/icons-static-svg · MIT License · LobeHub
+- [Local AI news, model releases and practical guides](https://www.slashmoon.com/blog-en.html) — Model releases, inference engines and creative tools, with notes on what changes for your computer.
+- [What can you run with 8 GB of VRAM?](https://www.slashmoon.com/blog-gpu-8gb-en.html) — With 16 GB of RAM and 8 GB of dedicated VRAM, try Qwen3 8B Q4_K_M. With 8 GB of RAM and no dedicated GPU, start with MiniCPM5 1B.
+- [Are local AI models free? Three costs to separate](https://www.slashmoon.com/blog-local-cost-en.html) — Running summaries on a free local model does not consume cloud credits. Your software, hardware and optional subscriptions are separate expenses.
+- [OpenAI previews editable 3D animation. What can artists actually change?](https://www.slashmoon.com/blog-voyager-en.html) — New Voyager studies invite a practical question. After a first render, what can the artist still change without redoing the scene?
+- [Comfy Tatami in Unreal Engine. Budget for storage and VRAM](https://www.slashmoon.com/blog-tatami-en.html) — Comfy showed how its workflow can produce materials inside Unreal Engine 5. Plan for two different kinds of memory before the download.
+- [How to read llama.cpp benchmarks for AMD graphics](https://www.slashmoon.com/blog-amd-speed-en.html) — A benchmark dashboard for Ryzen and Radeon lets you compare prompt processing and generation. Three checks make the numbers more useful.
+- [llama.cpp 1.0 is here. Should you upgrade today?](https://www.slashmoon.com/blog-llama-version-en.html) — The library release gives developers a clearer compatibility signal. On a working PC, start by asking what problem the update solves.
+- [Local model won’t load? Check RAM, VRAM and CPU usage](https://www.slashmoon.com/blog-load-memory-en.html) — A stalled download calls for a disk check. A failure at launch calls for a look at memory. If answers arrive slowly, inspect CPU and GPU load before changing models.
+- [How much unified memory does a local LLM need on a Mac?](https://www.slashmoon.com/blog-mac-memory-en.html) — On a 24 GB Apple silicon Mac, count 24 GB once. Enter the chip and unified memory. Adding another 24 GB for graphics would double the estimate.
+- [ROCm or Vulkan for AMD GPUs on Linux?](https://www.slashmoon.com/blog-amd-linux-en.html) — Identify the exact GPU and Linux distribution before comparing backends. The vendor and VRAM alone cannot tell you whether a particular ROCm setup will work.
+- [Reading vs. writing on a RTX 5070 with Mistral 5 Nano](https://www.slashmoon.com/blog-prefill-decode-en.html) — With STRATA v0.2.44, the RTX 5070 processed 2,385 input tokens/s and generated 85.3 tokens/s in plain decoding. Which matters more for a contract or a first draft?
+- [How much space can Q4_K_M save over Q6_K for Qwen4 35B A3B?](https://www.slashmoon.com/blog-gguf-size-en.html) — The gap between these GGUF files is 14.18 GiB. Check the exact revision before choosing a download.
+- [Should you upgrade to BASALT v0.12.0? Check the test version](https://www.slashmoon.com/blog-engine-upgrade-en.html) — We tracked 11 engine releases. The BASALT release is v0.12.0, while this RTX 5080 run used v0.11.0.
+- [Save a reference image before upgrading ComfyUI](https://www.slashmoon.com/blog-creative-upgrade-en.html) — We tracked releases for 6 apps. Take ComfyUI v0.50.0. How can you spot a broken workflow before starting a client project?
 
 ## ja
 
-- [Windows でローカル AI を導入、トークン課金なしで使う](https://slashmoon.com/ja.html) — MoliDesk が PC の構成を調べ、モデルの選択から推論エンジンの導入までサポート。無料で使えるモデルで文章作成や要約、画像生成をオフラインで。
-- [ローカルモデル管理、推論速度の比較と API 共有](https://slashmoon.com/features-ja.html) — 手持ちのモデルを取り込み、入力と生成の速度を比較。推論エンジンを管理し、LAN 内でローカル API を共有する方法を紹介します。
-- [献立やお出かけ、家族のアルバムに使うオフライン AI](https://slashmoon.com/life-ja.html) — 冷蔵庫の食材で作る夕食、週末のお出かけ、写真に添える一言。自分の PC で試せる日本語のプロンプトを紹介します。
-- [会議メモやメール、週報に使えるローカル AI](https://slashmoon.com/work-ja.html) — 議事録から担当者と期限を整理し、顧客向けメールや週報を下書き。仕事のメモを自分の PC で処理するためのプロンプトを紹介します。
-- [画像、動画、音楽、字幕をローカル AI で作る](https://slashmoon.com/play-ja.html) — ComfyUI による画像、MiniMax H3 の動画、ACE-Step 1.5 の音楽、音声や SRT 字幕の作成例と必要な環境を紹介します。
-- [ローカル LLM の必要メモリと VRAM を試算](https://slashmoon.com/hardware-ja.html) — Windows、macOS、Linux から選び、CPU、メモリ、GPU、VRAM でモデルとエンジンを試算。Apple シリコンではチップと統合メモリを入力します。
-- [簡単セットアップ](https://slashmoon.com/install-ja.html) — PC を診断し、モデルと空き容量を確認してインストールしたら、会話を始めましょう。
-- [よくある質問](https://slashmoon.com/faq-ja.html) — MoliDesk を試すには？ 専用 GPU は必要ですか？ 会話はクラウドに送られますか？
-- [ローカル AI で何ができる？](https://slashmoon.com/examples-ja.html) — ファイルは手元のパソコンに。別途ツールやモデルが必要な作業もあります。
-- [音楽を作る](https://slashmoon.com/music-ja.html) — ACE-Step 1.5 でまず10秒の曲を試します。モデルの導入と公開前の権利確認が必要です。
-- [ヘルプと連絡先](https://slashmoon.com/help-ja.html) — 何にお困りですか？ サイト内の回答を検索します。質問は端末に残ります。
-- [Windows プレビュー](https://slashmoon.com/download-ja.html) — Windows 10/11 x64 体験版ではモデルを別途ダウンロードします。例えば MiniCPM5 2B の Q4_K_M 版だけで約 1.56 GB です。エンジンや一時ファイルの分も必要なので、ダウンロード前にアプリでご確認ください。Mac と Linux は現在ウェブでの構成見積もりのみ対応しています。
-- [公開状況](https://slashmoon.com/verify-ja.html) — Windows 版はテスト中で、まだダウンロードできません。操作デモや機種別のモデル診断をご利用ください。
-- [モデル一覧](https://slashmoon.com/models-ja.html) — 公式の公開モデル、省メモリの量子化版、コミュニティ版を切り替えられます。「無検閲」と表示された互換ファイルも読み込めます。回答はモデルによります。
-- [公開評価](https://slashmoon.com/benchmarks-ja.html) — 同じエンジン、量子化、入力長で比較してください。実際の速度は異なります。
-- [アイコンのライセンス](https://slashmoon.com/licenses-ja.html) — アイコンのライセンス · @lobehub/icons-static-svg · MIT License · LobeHub
-- [ローカル AI ニュースとモデル・エンジンの使い方](https://slashmoon.com/blog-ja.html) — 新モデル、推論エンジン、制作ツールの動きを、手元の PC で何が変わるかとともに紹介します。
-- [VRAM 8 GB で動くモデルは？](https://slashmoon.com/blog-gpu-8gb-ja.html) — メモリ 16 GB と専用 VRAM 8 GB なら Qwen3 8B Q4_K_M、メモリ 8 GB で専用 GPU がなければ MiniCPM5 1B から試してみましょう。
-- [ローカル AI は無料？ 三つの費用を整理](https://slashmoon.com/blog-local-cost-ja.html) — 無料モデルで議事録を要約してもクラウドの利用枠は消費しません。機器代や契約は別に確認します。
-- [OpenAI が編集可能な 3D アニメを公開。何を直せる？](https://slashmoon.com/blog-voyager-ja.html) — Voyager の制作例で注目したいのは、最初のレンダーの後でシーンのどこまで手を入れられるかです。
-- [Comfy Tatami と Unreal、空き容量と VRAM の違い](https://slashmoon.com/blog-tatami-ja.html) — Comfy は Unreal Engine 5 の中で素材を作る方法を紹介しました。導入前に二種類の容量を確認しましょう。
-- [AMD の llama.cpp ベンチマークを読む方法](https://slashmoon.com/blog-amd-speed-ja.html) — Ryzen と Radeon の公開ダッシュボードを参考にする際、三つの条件を確認します。
-- [llama.cpp 1.0、今すぐ更新すべき？](https://slashmoon.com/blog-llama-version-ja.html) — 開発ライブラリの互換性に関する発表です。安定している PC では何が改善するかを先に確認します。
-- [モデルが起動しないとき、RAM・VRAM・CPU のどれを見る？](https://slashmoon.com/blog-load-memory-ja.html) — ダウンロード中なら空きディスク、起動時ならメモリを確認します。回答が遅い場合は CPU と GPU の負荷を見ます。
-- [Mac でローカル LLM を使うときの統合メモリの考え方](https://slashmoon.com/blog-mac-memory-ja.html) — Apple シリコン搭載の 24 GB Mac は 24 GB として計算します。チップと統合メモリだけを入力し、GPU 用に再加算しません。
-- [Linux の AMD GPU には ROCm と Vulkan のどちらを使う？](https://slashmoon.com/blog-amd-linux-ja.html) — まず GPU の型番と Linux のディストリビューションを確認します。容量だけで ROCm の互換性は判断できません。
-- [RTX 5070 で Mistral 5 Nano を使う時、読む速さと書く速さはどう違う？](https://slashmoon.com/blog-prefill-decode-ja.html) — STRATA v0.2.44 の RTX 5070 では入力 2,385、通常生成 85.3 トークン毎秒。契約書の要約と執筆では見るべき数字が違います。
-- [Qwen4 35B A3B の Q4_K_M と Q6_K の容量差](https://slashmoon.com/blog-gguf-size-ja.html) — GGUF ファイルの差は 14.18 GiB。ダウンロード前にリビジョンを確認しましょう。
-- [BASALT v0.12.0 に更新する前に測定版を確認](https://slashmoon.com/blog-engine-upgrade-ja.html) — エンジン 11 件を追跡。BASALT は v0.12.0、この RTX 5080 の記録は v0.11.0 です。
-- [ComfyUI 更新前に基準画像を残す](https://slashmoon.com/blog-creative-upgrade-ja.html) — アプリ 6 件のリリースから ComfyUI v0.50.0 を例に、制作環境の確認方法を紹介します。
+- [Windows でローカル AI を導入、トークン課金なしで使う](https://www.slashmoon.com/ja.html) — MoliDesk が PC の構成を調べ、モデルの選択から推論エンジンの導入までサポート。無料で使えるモデルで文章作成や要約、画像生成をオフラインで。
+- [ローカルモデル管理、推論速度の比較と API 共有](https://www.slashmoon.com/features-ja.html) — 手持ちのモデルを取り込み、入力と生成の速度を比較。推論エンジンを管理し、LAN 内でローカル API を共有する方法を紹介します。
+- [献立やお出かけ、家族のアルバムに使うオフライン AI](https://www.slashmoon.com/life-ja.html) — 冷蔵庫の食材で作る夕食、週末のお出かけ、写真に添える一言。自分の PC で試せる日本語のプロンプトを紹介します。
+- [会議メモやメール、週報に使えるローカル AI](https://www.slashmoon.com/work-ja.html) — 議事録から担当者と期限を整理し、顧客向けメールや週報を下書き。仕事のメモを自分の PC で処理するためのプロンプトを紹介します。
+- [画像、動画、音楽、字幕をローカル AI で作る](https://www.slashmoon.com/play-ja.html) — ComfyUI による画像、MiniMax H3 の動画、ACE-Step 1.5 の音楽、音声や SRT 字幕の作成例と必要な環境を紹介します。
+- [ローカル LLM の必要メモリと VRAM を試算](https://www.slashmoon.com/hardware-ja.html) — Windows、macOS、Linux から選び、CPU、メモリ、GPU、VRAM でモデルとエンジンを試算。Apple シリコンではチップと統合メモリを入力します。
+- [簡単セットアップ](https://www.slashmoon.com/install-ja.html) — PC を診断し、モデルと空き容量を確認してインストールしたら、会話を始めましょう。
+- [よくある質問](https://www.slashmoon.com/faq-ja.html) — MoliDesk を試すには？ 専用 GPU は必要ですか？ 会話はクラウドに送られますか？
+- [ローカル AI で何ができる？](https://www.slashmoon.com/examples-ja.html) — ファイルは手元のパソコンに。別途ツールやモデルが必要な作業もあります。
+- [音楽を作る](https://www.slashmoon.com/music-ja.html) — ACE-Step 1.5 でまず10秒の曲を試します。モデルの導入と公開前の権利確認が必要です。
+- [ヘルプと連絡先](https://www.slashmoon.com/help-ja.html) — 何にお困りですか？ サイト内の回答を検索します。質問は端末に残ります。
+- [Windows プレビュー](https://www.slashmoon.com/download-ja.html) — Windows 10/11 x64 体験版ではモデルを別途ダウンロードします。例えば MiniCPM5 2B の Q4_K_M 版だけで約 1.56 GB です。エンジンや一時ファイルの分も必要なので、ダウンロード前にアプリでご確認ください。Mac と Linux は現在ウェブでの構成見積もりのみ対応しています。
+- [公開状況](https://www.slashmoon.com/verify-ja.html) — Windows 版はテスト中で、まだダウンロードできません。操作デモや機種別のモデル診断をご利用ください。
+- [モデル一覧](https://www.slashmoon.com/models-ja.html) — 公式の公開モデル、省メモリの量子化版、コミュニティ版を切り替えられます。「無検閲」と表示された互換ファイルも読み込めます。回答はモデルによります。
+- [公開評価](https://www.slashmoon.com/benchmarks-ja.html) — 同じエンジン、量子化、入力長で比較してください。実際の速度は異なります。
+- [アイコンのライセンス](https://www.slashmoon.com/licenses-ja.html) — アイコンのライセンス · @lobehub/icons-static-svg · MIT License · LobeHub
+- [ローカル AI ニュースとモデル・エンジンの使い方](https://www.slashmoon.com/blog-ja.html) — 新モデル、推論エンジン、制作ツールの動きを、手元の PC で何が変わるかとともに紹介します。
+- [VRAM 8 GB で動くモデルは？](https://www.slashmoon.com/blog-gpu-8gb-ja.html) — メモリ 16 GB と専用 VRAM 8 GB なら Qwen3 8B Q4_K_M、メモリ 8 GB で専用 GPU がなければ MiniCPM5 1B から試してみましょう。
+- [ローカル AI は無料？ 三つの費用を整理](https://www.slashmoon.com/blog-local-cost-ja.html) — 無料モデルで議事録を要約してもクラウドの利用枠は消費しません。機器代や契約は別に確認します。
+- [OpenAI が編集可能な 3D アニメを公開。何を直せる？](https://www.slashmoon.com/blog-voyager-ja.html) — Voyager の制作例で注目したいのは、最初のレンダーの後でシーンのどこまで手を入れられるかです。
+- [Comfy Tatami と Unreal、空き容量と VRAM の違い](https://www.slashmoon.com/blog-tatami-ja.html) — Comfy は Unreal Engine 5 の中で素材を作る方法を紹介しました。導入前に二種類の容量を確認しましょう。
+- [AMD の llama.cpp ベンチマークを読む方法](https://www.slashmoon.com/blog-amd-speed-ja.html) — Ryzen と Radeon の公開ダッシュボードを参考にする際、三つの条件を確認します。
+- [llama.cpp 1.0、今すぐ更新すべき？](https://www.slashmoon.com/blog-llama-version-ja.html) — 開発ライブラリの互換性に関する発表です。安定している PC では何が改善するかを先に確認します。
+- [モデルが起動しないとき、RAM・VRAM・CPU のどれを見る？](https://www.slashmoon.com/blog-load-memory-ja.html) — ダウンロード中なら空きディスク、起動時ならメモリを確認します。回答が遅い場合は CPU と GPU の負荷を見ます。
+- [Mac でローカル LLM を使うときの統合メモリの考え方](https://www.slashmoon.com/blog-mac-memory-ja.html) — Apple シリコン搭載の 24 GB Mac は 24 GB として計算します。チップと統合メモリだけを入力し、GPU 用に再加算しません。
+- [Linux の AMD GPU には ROCm と Vulkan のどちらを使う？](https://www.slashmoon.com/blog-amd-linux-ja.html) — まず GPU の型番と Linux のディストリビューションを確認します。容量だけで ROCm の互換性は判断できません。
+- [RTX 5070 で Mistral 5 Nano を使う時、読む速さと書く速さはどう違う？](https://www.slashmoon.com/blog-prefill-decode-ja.html) — STRATA v0.2.44 の RTX 5070 では入力 2,385、通常生成 85.3 トークン毎秒。契約書の要約と執筆では見るべき数字が違います。
+- [Qwen4 35B A3B の Q4_K_M と Q6_K の容量差](https://www.slashmoon.com/blog-gguf-size-ja.html) — GGUF ファイルの差は 14.18 GiB。ダウンロード前にリビジョンを確認しましょう。
+- [BASALT v0.12.0 に更新する前に測定版を確認](https://www.slashmoon.com/blog-engine-upgrade-ja.html) — エンジン 11 件を追跡。BASALT は v0.12.0、この RTX 5080 の記録は v0.11.0 です。
+- [ComfyUI 更新前に基準画像を残す](https://www.slashmoon.com/blog-creative-upgrade-ja.html) — アプリ 6 件のリリースから ComfyUI v0.50.0 を例に、制作環境の確認方法を紹介します。
 
 ## ko
 
-- [Windows 로컬 AI 모델 설치와 토큰 비용 없는 추론](https://slashmoon.com/ko.html) — MoliDesk가 PC 사양을 확인하고 모델과 추론 엔진을 준비합니다. 무료 사용이 가능한 모델로 글쓰기와 요약, 이미지 생성을 오프라인에서 시작하세요.
-- [로컬 모델 관리, 추론 엔진 속도 비교와 API 공유](https://slashmoon.com/features-ko.html) — 기존 모델을 가져와 입력 처리와 생성 속도를 비교하세요. 엔진 관리부터 내부망에서 로컬 API를 공유하는 방법까지 알아보세요.
-- [저녁 메뉴와 나들이, 가족 앨범을 위한 개인 AI](https://slashmoon.com/life-ko.html) — 냉장고 재료로 저녁을 준비하고 주말 일정을 짜거나 사진에 짧은 설명을 붙이세요. PC에서 쓸 수 있는 한국어 프롬프트를 제공합니다.
-- [회의록과 고객 메일, 주간 보고를 위한 로컬 AI](https://slashmoon.com/work-ko.html) — 회의록에서 담당자와 기한을 정리하고 고객 메일과 주간 보고서를 작성하세요. 업무 자료를 PC 안에서 다룰 수 있는 프롬프트입니다.
-- [로컬 AI 이미지와 음악 생성, 영상 예시와 자막 제작](https://slashmoon.com/play-ko.html) — ComfyUI 이미지와 영상 생성 샘플, ACE-Step 1.5 음악과 SRT 자막에 필요한 환경 및 모델별 지역 제한을 살펴보세요.
-- [내 PC에 맞는 로컬 LLM 메모리와 VRAM 계산기](https://slashmoon.com/hardware-ko.html) — Windows, macOS, Linux를 선택하고 CPU, RAM, GPU, VRAM으로 모델과 엔진을 비교하세요. Apple Silicon은 칩과 통합 메모리만 입력합니다.
-- [빠른 설치](https://slashmoon.com/install-ko.html) — PC를 검사하고 모델과 공간을 확인한 뒤 설치하고 대화를 시작하세요.
-- [자주 묻는 질문](https://slashmoon.com/faq-ko.html) — MoliDesk를 체험하려면 어떻게 하나요? 외장 GPU가 필요한가요? 대화가 클라우드로 전송되나요?
-- [로컬 AI로 무엇을 할 수 있나요?](https://slashmoon.com/examples-ko.html) — 파일을 PC에 보관한 채 작업합니다. 일부 기능은 별도 도구나 모델이 필요합니다.
-- [음악 생성](https://slashmoon.com/music-ko.html) — ACE-Step 1.5에서 10초 길이로 분위기와 빠르기를 시험하세요. 음악 모델은 따로 설치하고 공개 전 권리를 확인하세요.
-- [도움말 및 문의](https://slashmoon.com/help-ko.html) — 어떤 도움이 필요하세요? 사이트에서 답을 찾습니다. 질문은 기기에만 남습니다.
-- [Windows 미리 보기](https://slashmoon.com/download-ko.html) — Windows 10/11 x64 체험판은 모델을 따로 다운로드합니다. 예를 들어 MiniCPM5 2B의 Q4_K_M 파일만 약 1.56 GB입니다. 엔진과 임시 파일 공간도 필요하니 다운로드 전에 앱에서 확인하세요. Mac과 Linux는 현재 웹에서 사양만 확인할 수 있습니다.
-- [출시 현황](https://slashmoon.com/verify-ko.html) — Windows 앱은 테스트 중이며 아직 다운로드할 수 없습니다. 사용 영상을 보거나 내 컴퓨터에 맞는 모델을 확인하세요.
-- [모델 목록](https://slashmoon.com/models-ko.html) — 공식 공개 가중치와 메모리를 아끼는 양자화 버전, 커뮤니티 버전을 전환하세요. 제작자가 무검열로 표시한 호환 파일도 불러올 수 있습니다. 답변은 모델에 따라 다릅니다.
-- [공개 평가](https://slashmoon.com/benchmarks-ko.html) — 같은 엔진, 양자화, 입력 길이로 비교하세요. 실제 속도는 다를 수 있습니다.
-- [아이콘 라이선스](https://slashmoon.com/licenses-ko.html) — 아이콘 라이선스 · @lobehub/icons-static-svg · MIT License · LobeHub
-- [로컬 AI 뉴스와 모델 및 추론 엔진 가이드](https://slashmoon.com/blog-ko.html) — 새 모델과 추론 엔진, 제작 도구가 내 컴퓨터 사용에 어떤 변화를 가져오는지 알아보세요.
-- [VRAM 8 GB로 어떤 모델을 돌릴 수 있을까?](https://slashmoon.com/blog-gpu-8gb-ko.html) — RAM 16 GB에 전용 VRAM 8 GB라면 Qwen3 8B Q4_K_M, 전용 GPU 없이 RAM 8 GB라면 MiniCPM5 1B부터 시작하세요.
-- [로컬 AI는 MoliDesk를 체험하려면 어떻게 하나요? 세 가지 비용](https://slashmoon.com/blog-local-cost-ko.html) — 무료 모델로 회의록을 요약할 때 클라우드 할당량은 줄지 않습니다. 기기와 구독료는 따로 확인하세요.
-- [OpenAI가 공개한 편집 가능한 3D 애니메이션](https://slashmoon.com/blog-voyager-ko.html) — Voyager 공개 사례에서 주목할 부분은 첫 렌더링 이후 장면을 얼마나 수정할 수 있는가입니다.
-- [Comfy Tatami와 Unreal, 디스크와 VRAM 구분하기](https://slashmoon.com/blog-tatami-ko.html) — Comfy는 Unreal Engine 5에서 재질을 제작하는 흐름을 소개했습니다. 두 가지 용량부터 점검하세요.
-- [AMD용 llama.cpp 벤치마크 읽는 법](https://slashmoon.com/blog-amd-speed-ko.html) — Ryzen과 Radeon의 성능 대시보드를 볼 때 세 가지를 확인하세요.
-- [llama.cpp 1.0, 바로 업데이트해야 할까요?](https://slashmoon.com/blog-llama-version-ko.html) — 이번 발표의 핵심은 개발 라이브러리 호환성입니다. 안정적으로 쓰고 있다면 어떤 문제가 해결되는지 먼저 보세요.
-- [모델이 안 열릴 때 RAM, VRAM, CPU 중 무엇을 확인할까?](https://slashmoon.com/blog-load-memory-ko.html) — 다운로드가 멈추면 디스크를, 실행 중 오류가 나면 메모리를 먼저 확인하세요. 답변이 느릴 때는 CPU와 GPU 부하를 살펴보세요.
-- [Mac에서 로컬 LLM용 통합 메모리를 계산하는 법](https://slashmoon.com/blog-mac-memory-ko.html) — Apple Silicon Mac의 통합 메모리가 24 GB라면 한 번만 입력하세요. GPU 용량을 따로 더하지 않습니다.
-- [Linux에서 AMD GPU를 쓸 때 ROCm과 Vulkan 중 무엇을 고를까?](https://slashmoon.com/blog-amd-linux-ko.html) — GPU의 정확한 모델과 Linux 배포판을 확인하세요. VRAM 용량만으로 ROCm 호환성을 알 수 없습니다.
-- [RTX 5070에서 Mistral 5 Nano로 긴 글을 읽고 쓰는 속도](https://slashmoon.com/blog-prefill-decode-ko.html) — STRATA v0.2.44의 RTX 5070 기록은 입력 2,385, 일반 생성 85.3 토큰/초입니다. 계약서 요약과 초안 작성에 중요한 지표는 다릅니다.
-- [Qwen4 35B A3B의 Q4_K_M와 Q6_K는 얼마나 차이 날까?](https://slashmoon.com/blog-gguf-size-ko.html) — 두 GGUF 파일 차이는 14.18 GiB입니다. 다운로드 전에 리비전을 확인하세요.
-- [BASALT v0.12.0 업데이트 전 테스트 버전 확인](https://slashmoon.com/blog-engine-upgrade-ko.html) — 엔진 11개를 추적했습니다. BASALT은 v0.12.0, 이 RTX 5080 기록은 v0.11.0입니다.
-- [ComfyUI 업데이트 전에 기준 이미지 남기기](https://slashmoon.com/blog-creative-upgrade-ko.html) — 앱 6개의 출시 기록 중 ComfyUI v0.50.0를 예로 기존 작업을 확인합니다.
+- [Windows 로컬 AI 모델 설치와 토큰 비용 없는 추론](https://www.slashmoon.com/ko.html) — MoliDesk가 PC 사양을 확인하고 모델과 추론 엔진을 준비합니다. 무료 사용이 가능한 모델로 글쓰기와 요약, 이미지 생성을 오프라인에서 시작하세요.
+- [로컬 모델 관리, 추론 엔진 속도 비교와 API 공유](https://www.slashmoon.com/features-ko.html) — 기존 모델을 가져와 입력 처리와 생성 속도를 비교하세요. 엔진 관리부터 내부망에서 로컬 API를 공유하는 방법까지 알아보세요.
+- [저녁 메뉴와 나들이, 가족 앨범을 위한 개인 AI](https://www.slashmoon.com/life-ko.html) — 냉장고 재료로 저녁을 준비하고 주말 일정을 짜거나 사진에 짧은 설명을 붙이세요. PC에서 쓸 수 있는 한국어 프롬프트를 제공합니다.
+- [회의록과 고객 메일, 주간 보고를 위한 로컬 AI](https://www.slashmoon.com/work-ko.html) — 회의록에서 담당자와 기한을 정리하고 고객 메일과 주간 보고서를 작성하세요. 업무 자료를 PC 안에서 다룰 수 있는 프롬프트입니다.
+- [로컬 AI 이미지와 음악 생성, 영상 예시와 자막 제작](https://www.slashmoon.com/play-ko.html) — ComfyUI 이미지와 영상 생성 샘플, ACE-Step 1.5 음악과 SRT 자막에 필요한 환경 및 모델별 지역 제한을 살펴보세요.
+- [내 PC에 맞는 로컬 LLM 메모리와 VRAM 계산기](https://www.slashmoon.com/hardware-ko.html) — Windows, macOS, Linux를 선택하고 CPU, RAM, GPU, VRAM으로 모델과 엔진을 비교하세요. Apple Silicon은 칩과 통합 메모리만 입력합니다.
+- [빠른 설치](https://www.slashmoon.com/install-ko.html) — PC를 검사하고 모델과 공간을 확인한 뒤 설치하고 대화를 시작하세요.
+- [자주 묻는 질문](https://www.slashmoon.com/faq-ko.html) — MoliDesk를 체험하려면 어떻게 하나요? 외장 GPU가 필요한가요? 대화가 클라우드로 전송되나요?
+- [로컬 AI로 무엇을 할 수 있나요?](https://www.slashmoon.com/examples-ko.html) — 파일을 PC에 보관한 채 작업합니다. 일부 기능은 별도 도구나 모델이 필요합니다.
+- [음악 생성](https://www.slashmoon.com/music-ko.html) — ACE-Step 1.5에서 10초 길이로 분위기와 빠르기를 시험하세요. 음악 모델은 따로 설치하고 공개 전 권리를 확인하세요.
+- [도움말 및 문의](https://www.slashmoon.com/help-ko.html) — 어떤 도움이 필요하세요? 사이트에서 답을 찾습니다. 질문은 기기에만 남습니다.
+- [Windows 미리 보기](https://www.slashmoon.com/download-ko.html) — Windows 10/11 x64 체험판은 모델을 따로 다운로드합니다. 예를 들어 MiniCPM5 2B의 Q4_K_M 파일만 약 1.56 GB입니다. 엔진과 임시 파일 공간도 필요하니 다운로드 전에 앱에서 확인하세요. Mac과 Linux는 현재 웹에서 사양만 확인할 수 있습니다.
+- [출시 현황](https://www.slashmoon.com/verify-ko.html) — Windows 앱은 테스트 중이며 아직 다운로드할 수 없습니다. 사용 영상을 보거나 내 컴퓨터에 맞는 모델을 확인하세요.
+- [모델 목록](https://www.slashmoon.com/models-ko.html) — 공식 공개 가중치와 메모리를 아끼는 양자화 버전, 커뮤니티 버전을 전환하세요. 제작자가 무검열로 표시한 호환 파일도 불러올 수 있습니다. 답변은 모델에 따라 다릅니다.
+- [공개 평가](https://www.slashmoon.com/benchmarks-ko.html) — 같은 엔진, 양자화, 입력 길이로 비교하세요. 실제 속도는 다를 수 있습니다.
+- [아이콘 라이선스](https://www.slashmoon.com/licenses-ko.html) — 아이콘 라이선스 · @lobehub/icons-static-svg · MIT License · LobeHub
+- [로컬 AI 뉴스와 모델 및 추론 엔진 가이드](https://www.slashmoon.com/blog-ko.html) — 새 모델과 추론 엔진, 제작 도구가 내 컴퓨터 사용에 어떤 변화를 가져오는지 알아보세요.
+- [VRAM 8 GB로 어떤 모델을 돌릴 수 있을까?](https://www.slashmoon.com/blog-gpu-8gb-ko.html) — RAM 16 GB에 전용 VRAM 8 GB라면 Qwen3 8B Q4_K_M, 전용 GPU 없이 RAM 8 GB라면 MiniCPM5 1B부터 시작하세요.
+- [로컬 AI는 MoliDesk를 체험하려면 어떻게 하나요? 세 가지 비용](https://www.slashmoon.com/blog-local-cost-ko.html) — 무료 모델로 회의록을 요약할 때 클라우드 할당량은 줄지 않습니다. 기기와 구독료는 따로 확인하세요.
+- [OpenAI가 공개한 편집 가능한 3D 애니메이션](https://www.slashmoon.com/blog-voyager-ko.html) — Voyager 공개 사례에서 주목할 부분은 첫 렌더링 이후 장면을 얼마나 수정할 수 있는가입니다.
+- [Comfy Tatami와 Unreal, 디스크와 VRAM 구분하기](https://www.slashmoon.com/blog-tatami-ko.html) — Comfy는 Unreal Engine 5에서 재질을 제작하는 흐름을 소개했습니다. 두 가지 용량부터 점검하세요.
+- [AMD용 llama.cpp 벤치마크 읽는 법](https://www.slashmoon.com/blog-amd-speed-ko.html) — Ryzen과 Radeon의 성능 대시보드를 볼 때 세 가지를 확인하세요.
+- [llama.cpp 1.0, 바로 업데이트해야 할까요?](https://www.slashmoon.com/blog-llama-version-ko.html) — 이번 발표의 핵심은 개발 라이브러리 호환성입니다. 안정적으로 쓰고 있다면 어떤 문제가 해결되는지 먼저 보세요.
+- [모델이 안 열릴 때 RAM, VRAM, CPU 중 무엇을 확인할까?](https://www.slashmoon.com/blog-load-memory-ko.html) — 다운로드가 멈추면 디스크를, 실행 중 오류가 나면 메모리를 먼저 확인하세요. 답변이 느릴 때는 CPU와 GPU 부하를 살펴보세요.
+- [Mac에서 로컬 LLM용 통합 메모리를 계산하는 법](https://www.slashmoon.com/blog-mac-memory-ko.html) — Apple Silicon Mac의 통합 메모리가 24 GB라면 한 번만 입력하세요. GPU 용량을 따로 더하지 않습니다.
+- [Linux에서 AMD GPU를 쓸 때 ROCm과 Vulkan 중 무엇을 고를까?](https://www.slashmoon.com/blog-amd-linux-ko.html) — GPU의 정확한 모델과 Linux 배포판을 확인하세요. VRAM 용량만으로 ROCm 호환성을 알 수 없습니다.
+- [RTX 5070에서 Mistral 5 Nano로 긴 글을 읽고 쓰는 속도](https://www.slashmoon.com/blog-prefill-decode-ko.html) — STRATA v0.2.44의 RTX 5070 기록은 입력 2,385, 일반 생성 85.3 토큰/초입니다. 계약서 요약과 초안 작성에 중요한 지표는 다릅니다.
+- [Qwen4 35B A3B의 Q4_K_M와 Q6_K는 얼마나 차이 날까?](https://www.slashmoon.com/blog-gguf-size-ko.html) — 두 GGUF 파일 차이는 14.18 GiB입니다. 다운로드 전에 리비전을 확인하세요.
+- [BASALT v0.12.0 업데이트 전 테스트 버전 확인](https://www.slashmoon.com/blog-engine-upgrade-ko.html) — 엔진 11개를 추적했습니다. BASALT은 v0.12.0, 이 RTX 5080 기록은 v0.11.0입니다.
+- [ComfyUI 업데이트 전에 기준 이미지 남기기](https://www.slashmoon.com/blog-creative-upgrade-ko.html) — 앱 6개의 출시 기록 중 ComfyUI v0.50.0를 예로 기존 작업을 확인합니다.
 
 ## de
 
-- [Lokale KI auf Windows ohne Tokengebühren](https://slashmoon.com/de.html) — MoliDesk prüft den PC, empfiehlt lokale Modelle und richtet die Engine für Offline-Chats ein.
-- [KI-Modelle auf Windows installieren](https://slashmoon.com/features-de.html) — Modelle importieren, Engines vergleichen, Updates prüfen und lokale APIs teilen.
-- [Private KI für den Alltag](https://slashmoon.com/life-de.html) — Plane Essen und Ausflüge und schreibe Bildtexte mit lokalen Modellen.
-- [Lokale KI fürs Büro](https://slashmoon.com/work-de.html) — Formuliere Protokolle, Kundenmails und Wochenberichte offline.
-- [Bilder, Videos und Musik lokal erstellen](https://slashmoon.com/play-de.html) — Entdecke ComfyUI, MiniMax H3 und ACE-Step für deinen PC.
-- [Welches Sprachmodell läuft auf meinem PC?](https://slashmoon.com/hardware-de.html) — Prüfe CPU, RAM, GPU und VRAM für Windows, Mac oder Linux und vergleiche Kontext und Engines.
-- [MoliDesk unter Windows installieren](https://slashmoon.com/install-de.html) — Prüfe deinen PC, bestätige Modell und Speicherplatz und starte nach der Installation einen Chat.
-- [Fragen](https://slashmoon.com/faq-de.html) — Wie kann ich MoliDesk ausprobieren? Brauche ich eine Grafikkarte? Gehen Chats in die Cloud?
-- [Was kann lokale KI?](https://slashmoon.com/examples-de.html) — Die Dateien bleiben auf Ihrem Rechner. Einige Abläufe erfordern zusätzliche Werkzeuge oder Modelle.
-- [Musik](https://slashmoon.com/music-de.html) — Teste zehn Sekunden in ACE-Step 1.5. Wähle Stimmung und Tempo. Modell separat installieren und Nutzungsrechte prüfen.
-- [Hilfe & Kontakt](https://slashmoon.com/help-de.html) — Wie können wir helfen? Lokale Suche in unseren Anleitungen. Deine Frage bleibt auf dem Gerät.
-- [Windows-Vorschau](https://slashmoon.com/download-de.html) — Die Testversion für Windows 10/11 x64 lädt Modelle separat. MiniCPM5 2B in Q4_K_M belegt allein etwa 1,56 GB. Plane mehr Platz für die Engine und temporäre Dateien ein. Prüfe den Bedarf vor dem Download in der App. Für Mac und Linux gibt es vorerst nur den Webrechner.
-- [Verfügbarkeit](https://slashmoon.com/verify-de.html) — Die Windows-App wird getestet und steht noch nicht zum Download bereit. Sieh dir die Demo an oder prüfe, welche Modelle auf deinem PC laufen.
-- [Modellkatalog](https://slashmoon.com/models-de.html) — Wechsle zwischen offenen Gewichten, kompakten Varianten und Anpassungen der Community. Auch kompatible „Uncensored“-Dateien lassen sich importieren.
-- [Öffentliche Tests](https://slashmoon.com/benchmarks-de.html) — Vergleiche dieselbe Engine, Quantisierung und Eingabelänge. Die Leistung kann abweichen.
-- [Symbolrechte](https://slashmoon.com/licenses-de.html) — Symbolrechte · @lobehub/icons-static-svg · MIT License · LobeHub
-- [Lokale KI, neue Modelle und praktische Anleitungen](https://slashmoon.com/blog-de.html) — Welche Modelle und Engines sind neu und was ändert sich für deinen PC? Hier findest du Tests, Anleitungen und Meldungen der Entwickler.
-- [Welche KI läuft mit 8 GB Grafikspeicher?](https://slashmoon.com/blog-gpu-8gb-de.html) — Bei 16 GB RAM und 8 GB VRAM ist Qwen3 8B Q4_K_M ein möglicher Start. Ein Büro-PC mit nur 8 GB Arbeitsspeicher braucht ein kleineres Modell.
-- [Ist lokale KI kostenlos? Drei Kosten im Blick](https://slashmoon.com/blog-local-cost-de.html) — Bei einem kostenlosen Modell entstehen lokal keine API-Gebühren. Strom, Programme und laufende Abos solltest du separat prüfen.
-- [OpenAI Voyager und die veränderbare 3D-Szene](https://slashmoon.com/blog-voyager-de.html) — Was passiert, wenn der Kunde nach dem ersten Entwurf eine andere Kameraposition braucht? OpenAIs Beispiel zeigt, warum eine bearbeitbare Szene wichtig ist.
-- [Comfy Tatami in Unreal Engine 5. Wie viel Platz braucht es?](https://slashmoon.com/blog-tatami-de.html) — Texturen in Unreal Engine erfordern Speicher auf dem Laufwerk und auf der GPU. Die zwei Zahlen im Beispiel haben unterschiedliche Aufgaben.
-- [AMD und llama.cpp. So liest du die Messwerte](https://slashmoon.com/blog-amd-speed-de.html) — Vergleiche auf dem Ryzen- und Radeon-Dashboard zuerst dieselbe GPU und dasselbe Backend. Danach lohnt sich der Blick auf die Geschwindigkeit.
-- [llama.cpp 1.0. Lohnt sich das Update?](https://slashmoon.com/blog-llama-version-de.html) — Version 1.0 gibt Entwicklern mehr Orientierung zur Kompatibilität. Für deinen PC zählt, welches Problem die neue Version löst.
-- [Modell startet nicht. RAM, VRAM oder CPU prüfen?](https://slashmoon.com/blog-load-memory-de.html) — Bei abgebrochenen Downloads prüfe das Laufwerk, beim Start den Speicher und bei langsamen Antworten die Auslastung von CPU und GPU.
-- [Lokale KI am Mac. Wie zählt der gemeinsame Speicher?](https://slashmoon.com/blog-mac-memory-de.html) — Bei einem Mac mit Apple Silicon und 24 GB gibst du die 24 GB einmal ein. Addiere keinen weiteren Grafikspeicher.
-- [AMD-Grafikkarten unter Linux. ROCm oder Vulkan?](https://slashmoon.com/blog-amd-linux-de.html) — Prüfe GPU-Modell und Linux-Distribution. Der Speicher allein sagt wenig über die ROCm-Unterstützung aus.
-- [Mistral 5 Nano auf der RTX 5070 beim Lesen und Schreiben](https://slashmoon.com/blog-prefill-decode-de.html) — STRATA v0.2.44 erreicht auf der RTX 5070 beim Einlesen 2.385 und bei normaler Ausgabe 85,3 Token/s. Was zählt für einen langen Vertrag?
-- [Qwen4 35B A3B als Q4_K_M oder Q6_K?](https://slashmoon.com/blog-gguf-size-de.html) — Zwischen den beiden GGUF-Dateien liegen 14,18 GiB. Prüfe zuerst die Revision.
-- [Lohnt sich BASALT v0.12.0? Prüfe die Messversion](https://slashmoon.com/blog-engine-upgrade-de.html) — Wir verfolgen 11 Engine-Versionen. Für BASALT gibt es v0.12.0, die Messung auf der RTX 5080 nutzt v0.11.0.
-- [Vor dem ComfyUI-Update ein Referenzbild sichern](https://slashmoon.com/blog-creative-upgrade-de.html) — Wir beobachten 6 Apps. Am Beispiel ComfyUI v0.50.0 zeigen wir, wie du alte Projekte prüfst.
+- [Lokale KI auf Windows ohne Tokengebühren](https://www.slashmoon.com/de.html) — MoliDesk prüft den PC, empfiehlt lokale Modelle und richtet die Engine für Offline-Chats ein.
+- [KI-Modelle auf Windows installieren](https://www.slashmoon.com/features-de.html) — Modelle importieren, Engines vergleichen, Updates prüfen und lokale APIs teilen.
+- [Private KI für den Alltag](https://www.slashmoon.com/life-de.html) — Plane Essen und Ausflüge und schreibe Bildtexte mit lokalen Modellen.
+- [Lokale KI fürs Büro](https://www.slashmoon.com/work-de.html) — Formuliere Protokolle, Kundenmails und Wochenberichte offline.
+- [Bilder, Videos und Musik lokal erstellen](https://www.slashmoon.com/play-de.html) — Entdecke ComfyUI, MiniMax H3 und ACE-Step für deinen PC.
+- [Welches Sprachmodell läuft auf meinem PC?](https://www.slashmoon.com/hardware-de.html) — Prüfe CPU, RAM, GPU und VRAM für Windows, Mac oder Linux und vergleiche Kontext und Engines.
+- [MoliDesk unter Windows installieren](https://www.slashmoon.com/install-de.html) — Prüfe deinen PC, bestätige Modell und Speicherplatz und starte nach der Installation einen Chat.
+- [Fragen](https://www.slashmoon.com/faq-de.html) — Wie kann ich MoliDesk ausprobieren? Brauche ich eine Grafikkarte? Gehen Chats in die Cloud?
+- [Was kann lokale KI?](https://www.slashmoon.com/examples-de.html) — Die Dateien bleiben auf Ihrem Rechner. Einige Abläufe erfordern zusätzliche Werkzeuge oder Modelle.
+- [Musik](https://www.slashmoon.com/music-de.html) — Teste zehn Sekunden in ACE-Step 1.5. Wähle Stimmung und Tempo. Modell separat installieren und Nutzungsrechte prüfen.
+- [Hilfe & Kontakt](https://www.slashmoon.com/help-de.html) — Wie können wir helfen? Lokale Suche in unseren Anleitungen. Deine Frage bleibt auf dem Gerät.
+- [Windows-Vorschau](https://www.slashmoon.com/download-de.html) — Die Testversion für Windows 10/11 x64 lädt Modelle separat. MiniCPM5 2B in Q4_K_M belegt allein etwa 1,56 GB. Plane mehr Platz für die Engine und temporäre Dateien ein. Prüfe den Bedarf vor dem Download in der App. Für Mac und Linux gibt es vorerst nur den Webrechner.
+- [Verfügbarkeit](https://www.slashmoon.com/verify-de.html) — Die Windows-App wird getestet und steht noch nicht zum Download bereit. Sieh dir die Demo an oder prüfe, welche Modelle auf deinem PC laufen.
+- [Modellkatalog](https://www.slashmoon.com/models-de.html) — Wechsle zwischen offenen Gewichten, kompakten Varianten und Anpassungen der Community. Auch kompatible „Uncensored“-Dateien lassen sich importieren.
+- [Öffentliche Tests](https://www.slashmoon.com/benchmarks-de.html) — Vergleiche dieselbe Engine, Quantisierung und Eingabelänge. Die Leistung kann abweichen.
+- [Symbolrechte](https://www.slashmoon.com/licenses-de.html) — Symbolrechte · @lobehub/icons-static-svg · MIT License · LobeHub
+- [Lokale KI, neue Modelle und praktische Anleitungen](https://www.slashmoon.com/blog-de.html) — Welche Modelle und Engines sind neu und was ändert sich für deinen PC? Hier findest du Tests, Anleitungen und Meldungen der Entwickler.
+- [Welche KI läuft mit 8 GB Grafikspeicher?](https://www.slashmoon.com/blog-gpu-8gb-de.html) — Bei 16 GB RAM und 8 GB VRAM ist Qwen3 8B Q4_K_M ein möglicher Start. Ein Büro-PC mit nur 8 GB Arbeitsspeicher braucht ein kleineres Modell.
+- [Ist lokale KI kostenlos? Drei Kosten im Blick](https://www.slashmoon.com/blog-local-cost-de.html) — Bei einem kostenlosen Modell entstehen lokal keine API-Gebühren. Strom, Programme und laufende Abos solltest du separat prüfen.
+- [OpenAI Voyager und die veränderbare 3D-Szene](https://www.slashmoon.com/blog-voyager-de.html) — Was passiert, wenn der Kunde nach dem ersten Entwurf eine andere Kameraposition braucht? OpenAIs Beispiel zeigt, warum eine bearbeitbare Szene wichtig ist.
+- [Comfy Tatami in Unreal Engine 5. Wie viel Platz braucht es?](https://www.slashmoon.com/blog-tatami-de.html) — Texturen in Unreal Engine erfordern Speicher auf dem Laufwerk und auf der GPU. Die zwei Zahlen im Beispiel haben unterschiedliche Aufgaben.
+- [AMD und llama.cpp. So liest du die Messwerte](https://www.slashmoon.com/blog-amd-speed-de.html) — Vergleiche auf dem Ryzen- und Radeon-Dashboard zuerst dieselbe GPU und dasselbe Backend. Danach lohnt sich der Blick auf die Geschwindigkeit.
+- [llama.cpp 1.0. Lohnt sich das Update?](https://www.slashmoon.com/blog-llama-version-de.html) — Version 1.0 gibt Entwicklern mehr Orientierung zur Kompatibilität. Für deinen PC zählt, welches Problem die neue Version löst.
+- [Modell startet nicht. RAM, VRAM oder CPU prüfen?](https://www.slashmoon.com/blog-load-memory-de.html) — Bei abgebrochenen Downloads prüfe das Laufwerk, beim Start den Speicher und bei langsamen Antworten die Auslastung von CPU und GPU.
+- [Lokale KI am Mac. Wie zählt der gemeinsame Speicher?](https://www.slashmoon.com/blog-mac-memory-de.html) — Bei einem Mac mit Apple Silicon und 24 GB gibst du die 24 GB einmal ein. Addiere keinen weiteren Grafikspeicher.
+- [AMD-Grafikkarten unter Linux. ROCm oder Vulkan?](https://www.slashmoon.com/blog-amd-linux-de.html) — Prüfe GPU-Modell und Linux-Distribution. Der Speicher allein sagt wenig über die ROCm-Unterstützung aus.
+- [Mistral 5 Nano auf der RTX 5070 beim Lesen und Schreiben](https://www.slashmoon.com/blog-prefill-decode-de.html) — STRATA v0.2.44 erreicht auf der RTX 5070 beim Einlesen 2.385 und bei normaler Ausgabe 85,3 Token/s. Was zählt für einen langen Vertrag?
+- [Qwen4 35B A3B als Q4_K_M oder Q6_K?](https://www.slashmoon.com/blog-gguf-size-de.html) — Zwischen den beiden GGUF-Dateien liegen 14,18 GiB. Prüfe zuerst die Revision.
+- [Lohnt sich BASALT v0.12.0? Prüfe die Messversion](https://www.slashmoon.com/blog-engine-upgrade-de.html) — Wir verfolgen 11 Engine-Versionen. Für BASALT gibt es v0.12.0, die Messung auf der RTX 5080 nutzt v0.11.0.
+- [Vor dem ComfyUI-Update ein Referenzbild sichern](https://www.slashmoon.com/blog-creative-upgrade-de.html) — Wir beobachten 6 Apps. Am Beispiel ComfyUI v0.50.0 zeigen wir, wie du alte Projekte prüfst.
 
 ## es
 
-- [IA local en Windows sin pagar por token](https://slashmoon.com/es.html) — MoliDesk revisa tu equipo y prepara modelos y motores para conversar sin conexión.
-- [Cómo instalar modelos de IA en Windows](https://slashmoon.com/features-es.html) — Importa modelos, compara motores, actualiza y comparte una API local.
-- [IA privada para el día a día](https://slashmoon.com/life-es.html) — Organiza cenas, paseos y fotos familiares con IA local.
-- [IA local para el trabajo](https://slashmoon.com/work-es.html) — Convierte notas en tareas, correos e informes sin conexión.
-- [Crear imágenes, vídeos y música en tu PC](https://slashmoon.com/play-es.html) — Explora ComfyUI, MiniMax H3 y ACE-Step para proyectos locales.
-- [¿Qué modelo de IA puede ejecutar mi PC?](https://slashmoon.com/hardware-es.html) — Compara modelos y motores según CPU, RAM, GPU y VRAM en Windows, Mac y Linux.
-- [Instalación](https://slashmoon.com/install-es.html) — Analiza el PC, confirma el modelo y el espacio disponible, instala y empieza a chatear.
-- [Preguntas](https://slashmoon.com/faq-es.html) — ¿Cómo puedo probar MoliDesk? ¿Necesito una tarjeta gráfica dedicada? ¿Se envían mis chats a la nube?
-- [¿Qué puedes hacer con IA local?](https://slashmoon.com/examples-es.html) — Los archivos se quedan en tu equipo. Algunas tareas requieren herramientas o modelos adicionales.
-- [Crear música con ACE-Step 1.5](https://slashmoon.com/music-es.html) — Prueba diez segundos en ACE-Step 1.5. Elige ambiente y ritmo. Instala el modelo aparte y verifica los derechos de uso.
-- [Ayuda y contacto](https://slashmoon.com/help-es.html) — ¿Cómo podemos ayudarte? Busca en las guías. Tu pregunta se queda en tu equipo.
-- [Vista previa para Windows](https://slashmoon.com/download-es.html) — La versión de prueba para Windows 10/11 x64 descarga los modelos aparte. MiniCPM5 2B en Q4_K_M ocupa unos 1,56 GB. Reserva espacio adicional para el motor y los archivos temporales. Comprueba los requisitos antes de descargar. En Mac y Linux solo está disponible la calculadora web.
-- [Disponibilidad](https://slashmoon.com/verify-es.html) — La aplicación para Windows está en pruebas y aún no se puede descargar. Mira la demo o comprueba qué modelos admite tu equipo.
-- [Catálogo de modelos locales](https://slashmoon.com/models-es.html) — Alterna entre pesos abiertos, versiones cuantizadas y ajustes de la comunidad. Importa archivos compatibles marcados como «Uncensored».
-- [Evaluaciones públicas](https://slashmoon.com/benchmarks-es.html) — Compara el mismo motor, cuantización y longitud de entrada. La velocidad varía.
-- [Licencias de iconos](https://slashmoon.com/licenses-es.html) — Licencias de iconos · @lobehub/icons-static-svg · MIT License · LobeHub
-- [Noticias de IA local, modelos y guías prácticas](https://slashmoon.com/blog-es.html) — Nuevos modelos, motores de inferencia y herramientas creativas. Qué cambia para tu equipo y cómo aprovecharlo.
-- [¿Qué IA funciona con 8 GB de VRAM?](https://slashmoon.com/blog-gpu-8gb-es.html) — Con 16 GB de RAM y 8 GB de VRAM puedes empezar por Qwen3 8B Q4_K_M. Si esos 8 GB son la memoria total del PC, conviene un modelo menor.
-- [¿Es gratis la IA local? Tres costes distintos](https://slashmoon.com/blog-local-cost-es.html) — Resumir con un modelo gratuito local no consume saldo de la nube. El equipo, el software y las suscripciones tienen costes independientes.
-- [OpenAI Voyager y la escena 3D que puedes retocar](https://slashmoon.com/blog-voyager-es.html) — Mover la cámara después de enseñar un primer borrador puede resultar más útil que generar otra toma desde cero. El ejemplo de OpenAI permite ver por qué.
-- [Comfy Tatami en Unreal Engine 5. Disco y VRAM](https://slashmoon.com/blog-tatami-es.html) — El flujo de creación de materiales en Unreal Engine necesita dos presupuestos de memoria. Conviene distinguirlos antes de descargar.
-- [Cómo leer las pruebas de llama.cpp en AMD](https://slashmoon.com/blog-amd-speed-es.html) — El panel de Ryzen y Radeon compara lectura y generación. Busca primero tu dispositivo y el mismo backend.
-- [llama.cpp 1.0, ¿actualizar ahora?](https://slashmoon.com/blog-llama-version-es.html) — La versión de la biblioteca aclara compatibilidades para desarrolladores. Si tu instalación funciona, identifica qué problema resuelve el cambio.
-- [El modelo no arranca. ¿Reviso RAM, VRAM o CPU?](https://slashmoon.com/blog-load-memory-es.html) — Si se interrumpe la descarga, mira el disco. Si falla al abrir, mira la memoria. Si responde despacio, comprueba la carga de CPU y GPU.
-- [Cómo calcular la memoria unificada de un Mac para IA local](https://slashmoon.com/blog-mac-memory-es.html) — Si tu Mac con Apple Silicon tiene 24 GB, introdúcelos una sola vez junto al chip. No añadas otra partida para la gráfica.
-- [¿ROCm o Vulkan para una GPU AMD en Linux?](https://slashmoon.com/blog-amd-linux-es.html) — Comprueba la gráfica y la distribución Linux exactas. La VRAM no basta para saber si ROCm funciona.
-- [Leer y escribir con Mistral 5 Nano en una RTX 5070](https://slashmoon.com/blog-prefill-decode-es.html) — Con STRATA v0.2.44, la RTX 5070 lee 2385 tokens/s y genera 85,3 en modo normal. ¿Qué importa al resumir un contrato?
-- [¿Q4_K_M o Q6_K para Qwen4 35B A3B?](https://slashmoon.com/blog-gguf-size-es.html) — Estos dos archivos GGUF difieren en 14,18 GiB. Comprueba la revisión antes de elegir.
-- [¿Conviene actualizar a BASALT v0.12.0?](https://slashmoon.com/blog-engine-upgrade-es.html) — Seguimos 11 versiones de motores. BASALT publicó v0.12.0, mientras que esta prueba con RTX 5080 usó v0.11.0.
-- [Guarda una imagen de referencia antes de actualizar ComfyUI](https://slashmoon.com/blog-creative-upgrade-es.html) — Entre las 6 aplicaciones analizadas, usamos ComfyUI v0.50.0 para comprobar proyectos en curso.
+- [IA local en Windows sin pagar por token](https://www.slashmoon.com/es.html) — MoliDesk revisa tu equipo y prepara modelos y motores para conversar sin conexión.
+- [Cómo instalar modelos de IA en Windows](https://www.slashmoon.com/features-es.html) — Importa modelos, compara motores, actualiza y comparte una API local.
+- [IA privada para el día a día](https://www.slashmoon.com/life-es.html) — Organiza cenas, paseos y fotos familiares con IA local.
+- [IA local para el trabajo](https://www.slashmoon.com/work-es.html) — Convierte notas en tareas, correos e informes sin conexión.
+- [Crear imágenes, vídeos y música en tu PC](https://www.slashmoon.com/play-es.html) — Explora ComfyUI, MiniMax H3 y ACE-Step para proyectos locales.
+- [¿Qué modelo de IA puede ejecutar mi PC?](https://www.slashmoon.com/hardware-es.html) — Compara modelos y motores según CPU, RAM, GPU y VRAM en Windows, Mac y Linux.
+- [Instalación](https://www.slashmoon.com/install-es.html) — Analiza el PC, confirma el modelo y el espacio disponible, instala y empieza a chatear.
+- [Preguntas](https://www.slashmoon.com/faq-es.html) — ¿Cómo puedo probar MoliDesk? ¿Necesito una tarjeta gráfica dedicada? ¿Se envían mis chats a la nube?
+- [¿Qué puedes hacer con IA local?](https://www.slashmoon.com/examples-es.html) — Los archivos se quedan en tu equipo. Algunas tareas requieren herramientas o modelos adicionales.
+- [Crear música con ACE-Step 1.5](https://www.slashmoon.com/music-es.html) — Prueba diez segundos en ACE-Step 1.5. Elige ambiente y ritmo. Instala el modelo aparte y verifica los derechos de uso.
+- [Ayuda y contacto](https://www.slashmoon.com/help-es.html) — ¿Cómo podemos ayudarte? Busca en las guías. Tu pregunta se queda en tu equipo.
+- [Vista previa para Windows](https://www.slashmoon.com/download-es.html) — La versión de prueba para Windows 10/11 x64 descarga los modelos aparte. MiniCPM5 2B en Q4_K_M ocupa unos 1,56 GB. Reserva espacio adicional para el motor y los archivos temporales. Comprueba los requisitos antes de descargar. En Mac y Linux solo está disponible la calculadora web.
+- [Disponibilidad](https://www.slashmoon.com/verify-es.html) — La aplicación para Windows está en pruebas y aún no se puede descargar. Mira la demo o comprueba qué modelos admite tu equipo.
+- [Catálogo de modelos locales](https://www.slashmoon.com/models-es.html) — Alterna entre pesos abiertos, versiones cuantizadas y ajustes de la comunidad. Importa archivos compatibles marcados como «Uncensored».
+- [Evaluaciones públicas](https://www.slashmoon.com/benchmarks-es.html) — Compara el mismo motor, cuantización y longitud de entrada. La velocidad varía.
+- [Licencias de iconos](https://www.slashmoon.com/licenses-es.html) — Licencias de iconos · @lobehub/icons-static-svg · MIT License · LobeHub
+- [Noticias de IA local, modelos y guías prácticas](https://www.slashmoon.com/blog-es.html) — Nuevos modelos, motores de inferencia y herramientas creativas. Qué cambia para tu equipo y cómo aprovecharlo.
+- [¿Qué IA funciona con 8 GB de VRAM?](https://www.slashmoon.com/blog-gpu-8gb-es.html) — Con 16 GB de RAM y 8 GB de VRAM puedes empezar por Qwen3 8B Q4_K_M. Si esos 8 GB son la memoria total del PC, conviene un modelo menor.
+- [¿Es gratis la IA local? Tres costes distintos](https://www.slashmoon.com/blog-local-cost-es.html) — Resumir con un modelo gratuito local no consume saldo de la nube. El equipo, el software y las suscripciones tienen costes independientes.
+- [OpenAI Voyager y la escena 3D que puedes retocar](https://www.slashmoon.com/blog-voyager-es.html) — Mover la cámara después de enseñar un primer borrador puede resultar más útil que generar otra toma desde cero. El ejemplo de OpenAI permite ver por qué.
+- [Comfy Tatami en Unreal Engine 5. Disco y VRAM](https://www.slashmoon.com/blog-tatami-es.html) — El flujo de creación de materiales en Unreal Engine necesita dos presupuestos de memoria. Conviene distinguirlos antes de descargar.
+- [Cómo leer las pruebas de llama.cpp en AMD](https://www.slashmoon.com/blog-amd-speed-es.html) — El panel de Ryzen y Radeon compara lectura y generación. Busca primero tu dispositivo y el mismo backend.
+- [llama.cpp 1.0, ¿actualizar ahora?](https://www.slashmoon.com/blog-llama-version-es.html) — La versión de la biblioteca aclara compatibilidades para desarrolladores. Si tu instalación funciona, identifica qué problema resuelve el cambio.
+- [El modelo no arranca. ¿Reviso RAM, VRAM o CPU?](https://www.slashmoon.com/blog-load-memory-es.html) — Si se interrumpe la descarga, mira el disco. Si falla al abrir, mira la memoria. Si responde despacio, comprueba la carga de CPU y GPU.
+- [Cómo calcular la memoria unificada de un Mac para IA local](https://www.slashmoon.com/blog-mac-memory-es.html) — Si tu Mac con Apple Silicon tiene 24 GB, introdúcelos una sola vez junto al chip. No añadas otra partida para la gráfica.
+- [¿ROCm o Vulkan para una GPU AMD en Linux?](https://www.slashmoon.com/blog-amd-linux-es.html) — Comprueba la gráfica y la distribución Linux exactas. La VRAM no basta para saber si ROCm funciona.
+- [Leer y escribir con Mistral 5 Nano en una RTX 5070](https://www.slashmoon.com/blog-prefill-decode-es.html) — Con STRATA v0.2.44, la RTX 5070 lee 2385 tokens/s y genera 85,3 en modo normal. ¿Qué importa al resumir un contrato?
+- [¿Q4_K_M o Q6_K para Qwen4 35B A3B?](https://www.slashmoon.com/blog-gguf-size-es.html) — Estos dos archivos GGUF difieren en 14,18 GiB. Comprueba la revisión antes de elegir.
+- [¿Conviene actualizar a BASALT v0.12.0?](https://www.slashmoon.com/blog-engine-upgrade-es.html) — Seguimos 11 versiones de motores. BASALT publicó v0.12.0, mientras que esta prueba con RTX 5080 usó v0.11.0.
+- [Guarda una imagen de referencia antes de actualizar ComfyUI](https://www.slashmoon.com/blog-creative-upgrade-es.html) — Entre las 6 aplicaciones analizadas, usamos ComfyUI v0.50.0 para comprobar proyectos en curso.
 
 ## fr
 
-- [IA locale sous Windows sans frais par jeton](https://slashmoon.com/fr.html) — MoliDesk vérifie votre PC et installe modèles et moteurs pour discuter hors ligne.
-- [Installer des modèles d’IA sous Windows](https://slashmoon.com/features-fr.html) — Importez des fichiers, comparez les moteurs et partagez votre API locale.
-- [Une IA privée au quotidien](https://slashmoon.com/life-fr.html) — Préparez vos repas, sorties et albums avec des modèles locaux.
-- [IA locale au bureau](https://slashmoon.com/work-fr.html) — Transformez les notes de réunion en tâches, courriels et rapports hors ligne.
-- [Créer images, films et musique sur PC](https://slashmoon.com/play-fr.html) — Découvrez ComfyUI, MiniMax H3 et ACE-Step pour vos créations locales.
-- [Quel modèle d’IA pour mon ordinateur ?](https://slashmoon.com/hardware-fr.html) — Comparez modèles, moteurs et contexte selon le CPU, la RAM, le GPU et la VRAM sous Windows, Mac ou Linux.
-- [Installer MoliDesk sur Windows](https://slashmoon.com/install-fr.html) — Analysez votre PC, vérifiez le modèle et l’espace, puis installez et discutez.
-- [Questions](https://slashmoon.com/faq-fr.html) — Comment essayer MoliDesk ? Faut-il une carte graphique dédiée ? Mes discussions partent-elles en ligne ?
-- [Que faire avec l’IA locale ?](https://slashmoon.com/examples-fr.html) — Vos fichiers restent sur votre ordinateur. Certains usages nécessitent des outils ou modèles distincts.
-- [Musique](https://slashmoon.com/music-fr.html) — Testez dix secondes dans ACE-Step 1.5. Choisissez ambiance et tempo. Installez le modèle à part et vérifiez les droits.
-- [Aide et contact](https://slashmoon.com/help-fr.html) — Comment vous aider ? Recherche locale dans nos guides. Votre question reste sur cet appareil.
-- [Aperçu Windows](https://slashmoon.com/download-fr.html) — La version d’essai Windows 10/11 x64 télécharge les modèles à part. MiniCPM5 2B en Q4_K_M occupe à lui seul environ 1,56 Go. Vérifiez dans l’application l’espace à prévoir pour le moteur et les fichiers temporaires. Sur Mac et Linux, seul le simulateur web est disponible.
-- [Disponibilité](https://slashmoon.com/verify-fr.html) — L’application Windows est en phase de test et le téléchargement n’est pas encore ouvert. Regardez la démo ou vérifiez quels modèles conviennent à votre ordinateur.
-- [Catalogue](https://slashmoon.com/models-fr.html) — Passez des poids ouverts aux versions quantifiées ou adaptées par la communauté. Importez les fichiers compatibles étiquetés « Uncensored ».
-- [Évaluations publiques](https://slashmoon.com/benchmarks-fr.html) — Comparez à moteur, quantification et longueur d’entrée identiques. Le débit peut varier.
-- [Licences des icônes](https://slashmoon.com/licenses-fr.html) — Licences des icônes · @lobehub/icons-static-svg · MIT License · LobeHub
-- [Actualités de l’IA locale, modèles et guides pratiques](https://slashmoon.com/blog-fr.html) — Sorties de modèles, moteurs et outils créatifs. Décryptage des nouveautés et de leurs effets sur votre ordinateur.
-- [Quelle IA avec 8 Go de mémoire vidéo ?](https://slashmoon.com/blog-gpu-8gb-fr.html) — Avec 16 Go de RAM et 8 Go de VRAM, essayez Qwen3 8B Q4_K_M. Si les 8 Go désignent toute la mémoire du PC, commencez plus petit.
-- [L’IA locale est-elle gratuite ? Trois coûts à distinguer](https://slashmoon.com/blog-local-cost-fr.html) — Résumer un document en local avec un modèle gratuit ne consomme aucun crédit en ligne. Matériel, logiciel et abonnements restent à examiner.
-- [OpenAI Voyager et la scène 3D modifiable](https://slashmoon.com/blog-voyager-fr.html) — Un client demande de déplacer la caméra après une première projection. La démonstration d’OpenAI montre l’intérêt de garder une scène modifiable.
-- [Comfy Tatami sous Unreal Engine 5. Disque ou VRAM ?](https://slashmoon.com/blog-tatami-fr.html) — Le flux de création de matériaux dans Unreal Engine demande deux types de mémoire. Distinguez-les avant de télécharger.
-- [Lire les tests de llama.cpp sur AMD](https://slashmoon.com/blog-amd-speed-fr.html) — Le tableau Ryzen et Radeon compare la lecture du texte et sa génération. Recherchez en priorité le même matériel et le même moteur de calcul.
-- [llama.cpp 1.0, faut-il passer à la nouvelle version ?](https://slashmoon.com/blog-llama-version-fr.html) — La bibliothèque clarifie la compatibilité pour les développeurs. Sur un PC stable, commencez par identifier le problème à résoudre.
-- [Le modèle ne démarre pas. RAM, VRAM ou processeur ?](https://slashmoon.com/blog-load-memory-fr.html) — Si le téléchargement s’arrête, vérifiez le disque. Au démarrage, vérifiez la mémoire. En cas de lenteur, examinez la charge du processeur et du GPU.
-- [Comment compter la mémoire unifiée d’un Mac pour l’IA ?](https://slashmoon.com/blog-mac-memory-fr.html) — Sur un Mac à puce Apple doté de 24 Go, comptez ces 24 Go une seule fois. La partie graphique utilise la même mémoire.
-- [GPU AMD sous Linux, choisir ROCm ou Vulkan ?](https://slashmoon.com/blog-amd-linux-fr.html) — Identifiez la carte exacte et la distribution Linux. La quantité de VRAM ne suffit pas à déterminer la compatibilité avec ROCm.
-- [Mistral 5 Nano sur RTX 5070, quelle vitesse en lecture et en rédaction ?](https://slashmoon.com/blog-prefill-decode-fr.html) — Avec STRATA v0.2.44, la RTX 5070 lit 2 385 jetons/s et en génère 85,3 en mode standard. Que regarder pour résumer un contrat ?
-- [Qwen4 35B A3B en Q4_K_M ou Q6_K, quelle différence ?](https://slashmoon.com/blog-gguf-size-fr.html) — Ces fichiers GGUF ont un écart de 14,18 Gio. Vérifiez la révision avant de télécharger.
-- [Passer à BASALT v0.12.0 ? Vérifiez la version testée](https://slashmoon.com/blog-engine-upgrade-fr.html) — Nous suivons 11 versions de moteurs. Pour BASALT, la publication est v0.12.0 et ce test sur RTX 5080 utilise v0.11.0.
-- [Gardez une image de référence avant de mettre à jour ComfyUI](https://slashmoon.com/blog-creative-upgrade-fr.html) — Sur 6 applications suivies, prenons ComfyUI v0.50.0 pour tester un projet existant.
+- [IA locale sous Windows sans frais par jeton](https://www.slashmoon.com/fr.html) — MoliDesk vérifie votre PC et installe modèles et moteurs pour discuter hors ligne.
+- [Installer des modèles d’IA sous Windows](https://www.slashmoon.com/features-fr.html) — Importez des fichiers, comparez les moteurs et partagez votre API locale.
+- [Une IA privée au quotidien](https://www.slashmoon.com/life-fr.html) — Préparez vos repas, sorties et albums avec des modèles locaux.
+- [IA locale au bureau](https://www.slashmoon.com/work-fr.html) — Transformez les notes de réunion en tâches, courriels et rapports hors ligne.
+- [Créer images, films et musique sur PC](https://www.slashmoon.com/play-fr.html) — Découvrez ComfyUI, MiniMax H3 et ACE-Step pour vos créations locales.
+- [Quel modèle d’IA pour mon ordinateur ?](https://www.slashmoon.com/hardware-fr.html) — Comparez modèles, moteurs et contexte selon le CPU, la RAM, le GPU et la VRAM sous Windows, Mac ou Linux.
+- [Installer MoliDesk sur Windows](https://www.slashmoon.com/install-fr.html) — Analysez votre PC, vérifiez le modèle et l’espace, puis installez et discutez.
+- [Questions](https://www.slashmoon.com/faq-fr.html) — Comment essayer MoliDesk ? Faut-il une carte graphique dédiée ? Mes discussions partent-elles en ligne ?
+- [Que faire avec l’IA locale ?](https://www.slashmoon.com/examples-fr.html) — Vos fichiers restent sur votre ordinateur. Certains usages nécessitent des outils ou modèles distincts.
+- [Musique](https://www.slashmoon.com/music-fr.html) — Testez dix secondes dans ACE-Step 1.5. Choisissez ambiance et tempo. Installez le modèle à part et vérifiez les droits.
+- [Aide et contact](https://www.slashmoon.com/help-fr.html) — Comment vous aider ? Recherche locale dans nos guides. Votre question reste sur cet appareil.
+- [Aperçu Windows](https://www.slashmoon.com/download-fr.html) — La version d’essai Windows 10/11 x64 télécharge les modèles à part. MiniCPM5 2B en Q4_K_M occupe à lui seul environ 1,56 Go. Vérifiez dans l’application l’espace à prévoir pour le moteur et les fichiers temporaires. Sur Mac et Linux, seul le simulateur web est disponible.
+- [Disponibilité](https://www.slashmoon.com/verify-fr.html) — L’application Windows est en phase de test et le téléchargement n’est pas encore ouvert. Regardez la démo ou vérifiez quels modèles conviennent à votre ordinateur.
+- [Catalogue](https://www.slashmoon.com/models-fr.html) — Passez des poids ouverts aux versions quantifiées ou adaptées par la communauté. Importez les fichiers compatibles étiquetés « Uncensored ».
+- [Évaluations publiques](https://www.slashmoon.com/benchmarks-fr.html) — Comparez à moteur, quantification et longueur d’entrée identiques. Le débit peut varier.
+- [Licences des icônes](https://www.slashmoon.com/licenses-fr.html) — Licences des icônes · @lobehub/icons-static-svg · MIT License · LobeHub
+- [Actualités de l’IA locale, modèles et guides pratiques](https://www.slashmoon.com/blog-fr.html) — Sorties de modèles, moteurs et outils créatifs. Décryptage des nouveautés et de leurs effets sur votre ordinateur.
+- [Quelle IA avec 8 Go de mémoire vidéo ?](https://www.slashmoon.com/blog-gpu-8gb-fr.html) — Avec 16 Go de RAM et 8 Go de VRAM, essayez Qwen3 8B Q4_K_M. Si les 8 Go désignent toute la mémoire du PC, commencez plus petit.
+- [L’IA locale est-elle gratuite ? Trois coûts à distinguer](https://www.slashmoon.com/blog-local-cost-fr.html) — Résumer un document en local avec un modèle gratuit ne consomme aucun crédit en ligne. Matériel, logiciel et abonnements restent à examiner.
+- [OpenAI Voyager et la scène 3D modifiable](https://www.slashmoon.com/blog-voyager-fr.html) — Un client demande de déplacer la caméra après une première projection. La démonstration d’OpenAI montre l’intérêt de garder une scène modifiable.
+- [Comfy Tatami sous Unreal Engine 5. Disque ou VRAM ?](https://www.slashmoon.com/blog-tatami-fr.html) — Le flux de création de matériaux dans Unreal Engine demande deux types de mémoire. Distinguez-les avant de télécharger.
+- [Lire les tests de llama.cpp sur AMD](https://www.slashmoon.com/blog-amd-speed-fr.html) — Le tableau Ryzen et Radeon compare la lecture du texte et sa génération. Recherchez en priorité le même matériel et le même moteur de calcul.
+- [llama.cpp 1.0, faut-il passer à la nouvelle version ?](https://www.slashmoon.com/blog-llama-version-fr.html) — La bibliothèque clarifie la compatibilité pour les développeurs. Sur un PC stable, commencez par identifier le problème à résoudre.
+- [Le modèle ne démarre pas. RAM, VRAM ou processeur ?](https://www.slashmoon.com/blog-load-memory-fr.html) — Si le téléchargement s’arrête, vérifiez le disque. Au démarrage, vérifiez la mémoire. En cas de lenteur, examinez la charge du processeur et du GPU.
+- [Comment compter la mémoire unifiée d’un Mac pour l’IA ?](https://www.slashmoon.com/blog-mac-memory-fr.html) — Sur un Mac à puce Apple doté de 24 Go, comptez ces 24 Go une seule fois. La partie graphique utilise la même mémoire.
+- [GPU AMD sous Linux, choisir ROCm ou Vulkan ?](https://www.slashmoon.com/blog-amd-linux-fr.html) — Identifiez la carte exacte et la distribution Linux. La quantité de VRAM ne suffit pas à déterminer la compatibilité avec ROCm.
+- [Mistral 5 Nano sur RTX 5070, quelle vitesse en lecture et en rédaction ?](https://www.slashmoon.com/blog-prefill-decode-fr.html) — Avec STRATA v0.2.44, la RTX 5070 lit 2 385 jetons/s et en génère 85,3 en mode standard. Que regarder pour résumer un contrat ?
+- [Qwen4 35B A3B en Q4_K_M ou Q6_K, quelle différence ?](https://www.slashmoon.com/blog-gguf-size-fr.html) — Ces fichiers GGUF ont un écart de 14,18 Gio. Vérifiez la révision avant de télécharger.
+- [Passer à BASALT v0.12.0 ? Vérifiez la version testée](https://www.slashmoon.com/blog-engine-upgrade-fr.html) — Nous suivons 11 versions de moteurs. Pour BASALT, la publication est v0.12.0 et ce test sur RTX 5080 utilise v0.11.0.
+- [Gardez une image de référence avant de mettre à jour ComfyUI](https://www.slashmoon.com/blog-creative-upgrade-fr.html) — Sur 6 applications suivies, prenons ComfyUI v0.50.0 pour tester un projet existant.
 
 ## pt
 
-- [IA local no Windows sem pagar por token](https://slashmoon.com/pt.html) — O MoliDesk verifica seu PC e instala modelos e motores para conversar sem internet.
-- [Instalar modelos de IA no Windows](https://slashmoon.com/features-pt.html) — Importe arquivos, compare motores e compartilhe sua API local.
-- [IA privada para o dia a dia](https://slashmoon.com/life-pt.html) — Organize refeições, passeios e fotos com modelos locais.
-- [IA local no trabalho](https://slashmoon.com/work-pt.html) — Transforme notas de reunião em tarefas, e-mails e relatórios offline.
-- [Criar imagens, vídeos e música no PC](https://slashmoon.com/play-pt.html) — Explore ComfyUI, MiniMax H3 e ACE-Step para projetos locais.
-- [Qual modelo de IA roda no meu PC?](https://slashmoon.com/hardware-pt.html) — Compare modelos, motores e contexto por CPU, RAM, GPU e VRAM no Windows, Mac ou Linux.
-- [Instalação](https://slashmoon.com/install-pt.html) — Verifique o PC, confirme o modelo e o espaço, instale e inicie a conversa.
-- [Dúvidas](https://slashmoon.com/faq-pt.html) — Como experimentar o MoliDesk? Preciso de placa de vídeo dedicada? Minhas conversas vão para a nuvem?
-- [O que posso fazer com IA local?](https://slashmoon.com/examples-pt.html) — Os arquivos ficam no seu computador. Algumas tarefas exigem ferramentas ou modelos extras.
-- [Criar música com ACE-Step 1.5](https://slashmoon.com/music-pt.html) — Teste dez segundos no ACE-Step 1.5. Escolha ritmo e clima. Instale o modelo à parte e confira os direitos.
-- [Ajuda e contato](https://slashmoon.com/help-pt.html) — Como podemos ajudar? Pesquise nos guias. A pergunta fica neste dispositivo.
-- [Prévia para Windows](https://slashmoon.com/download-pt.html) — A versão de teste para Windows 10/11 x64 baixa os modelos à parte. Só o MiniCPM5 2B em Q4_K_M ocupa cerca de 1,56 GB. Deixe espaço extra para o mecanismo e arquivos temporários. Confira no aplicativo antes de baixar. No Mac e no Linux, apenas a estimativa pela web está disponível.
-- [Disponibilidade](https://slashmoon.com/verify-pt.html) — O aplicativo para Windows está em teste e ainda não está disponível para download. Veja a demonstração ou consulte os modelos compatíveis com seu computador.
-- [Catálogo de modelos locais](https://slashmoon.com/models-pt.html) — Alterne entre pesos abertos, versões quantizadas e ajustes da comunidade. Importe arquivos compatíveis com a etiqueta “Uncensored”.
-- [Avaliações públicas](https://slashmoon.com/benchmarks-pt.html) — Compare usando o mesmo motor, quantização e tamanho de entrada. A velocidade varia.
-- [Licenças de ícones](https://slashmoon.com/licenses-pt.html) — Licenças de ícones · @lobehub/icons-static-svg · MIT License · LobeHub
-- [Notícias de IA local, modelos e guias práticos](https://slashmoon.com/blog-pt.html) — Novos modelos, motores de inferência e ferramentas criativas. Veja o que muda no seu computador e como aproveitar.
-- [Qual IA roda com 8 GB de VRAM?](https://slashmoon.com/blog-gpu-8gb-pt.html) — Com 16 GB de RAM e 8 GB de VRAM, experimente o Qwen3 8B Q4_K_M. Se os 8 GB forem a memória total do PC, comece com um modelo menor.
-- [IA local é grátis? Três custos diferentes](https://slashmoon.com/blog-local-cost-pt.html) — Resumir com um modelo local gratuito não consome créditos na nuvem. Equipamento, programas e assinaturas são despesas separadas.
-- [OpenAI Voyager e a cena 3D que aceita mudanças](https://slashmoon.com/blog-voyager-pt.html) — O cliente quer mudar a posição da câmera depois da primeira versão. A demonstração da OpenAI mostra o valor de uma cena editável.
-- [Comfy Tatami no Unreal Engine 5. Disco e VRAM](https://slashmoon.com/blog-tatami-pt.html) — O fluxo de criação de materiais no Unreal Engine exige dois tipos de memória. Veja a diferença antes do download.
-- [Como ler os testes de llama.cpp em placas AMD](https://slashmoon.com/blog-amd-speed-pt.html) — O painel de Ryzen e Radeon compara leitura e geração. Procure primeiro o mesmo dispositivo e o mesmo backend.
-- [llama.cpp 1.0, vale atualizar agora?](https://slashmoon.com/blog-llama-version-pt.html) — A versão da biblioteca esclarece a compatibilidade para desenvolvedores. Em um PC estável, descubra qual problema a atualização resolve.
-- [O modelo não abre. Verifico RAM, VRAM ou CPU?](https://slashmoon.com/blog-load-memory-pt.html) — Se o download parou, verifique o disco. Se o erro aparece ao abrir, confira a memória. Para respostas lentas, veja a carga da CPU e da GPU.
-- [Como calcular a memória unificada do Mac para IA local](https://slashmoon.com/blog-mac-memory-pt.html) — Em um Mac com Apple Silicon e 24 GB, informe esses 24 GB uma única vez. A GPU usa a mesma memória.
-- [ROCm ou Vulkan para GPU AMD no Linux?](https://slashmoon.com/blog-amd-linux-pt.html) — Confira o modelo exato da placa e a distribuição Linux. Só a VRAM não revela se a configuração funciona com ROCm.
-- [Leitura e escrita com Mistral 5 Nano na RTX 5070](https://slashmoon.com/blog-prefill-decode-pt.html) — Com STRATA v0.2.44, a RTX 5070 lê 2.385 tokens/s e gera 85,3 no modo normal. O que pesa ao resumir um contrato?
-- [Qwen4 35B A3B em Q4_K_M ou Q6_K?](https://slashmoon.com/blog-gguf-size-pt.html) — A diferença entre esses arquivos GGUF é de 14,18 GiB. Confira a revisão antes de baixar.
-- [Vale atualizar para BASALT v0.12.0?](https://slashmoon.com/blog-engine-upgrade-pt.html) — Acompanhamos 11 versões de mecanismos. A versão publicada do BASALT é v0.12.0, mas o teste na RTX 5080 usou v0.11.0.
-- [Guarde uma imagem de referência antes de atualizar o ComfyUI](https://slashmoon.com/blog-creative-upgrade-pt.html) — Entre 6 aplicativos acompanhados, escolhemos ComfyUI v0.50.0 para verificar projetos em andamento.
+- [IA local no Windows sem pagar por token](https://www.slashmoon.com/pt.html) — O MoliDesk verifica seu PC e instala modelos e motores para conversar sem internet.
+- [Instalar modelos de IA no Windows](https://www.slashmoon.com/features-pt.html) — Importe arquivos, compare motores e compartilhe sua API local.
+- [IA privada para o dia a dia](https://www.slashmoon.com/life-pt.html) — Organize refeições, passeios e fotos com modelos locais.
+- [IA local no trabalho](https://www.slashmoon.com/work-pt.html) — Transforme notas de reunião em tarefas, e-mails e relatórios offline.
+- [Criar imagens, vídeos e música no PC](https://www.slashmoon.com/play-pt.html) — Explore ComfyUI, MiniMax H3 e ACE-Step para projetos locais.
+- [Qual modelo de IA roda no meu PC?](https://www.slashmoon.com/hardware-pt.html) — Compare modelos, motores e contexto por CPU, RAM, GPU e VRAM no Windows, Mac ou Linux.
+- [Instalação](https://www.slashmoon.com/install-pt.html) — Verifique o PC, confirme o modelo e o espaço, instale e inicie a conversa.
+- [Dúvidas](https://www.slashmoon.com/faq-pt.html) — Como experimentar o MoliDesk? Preciso de placa de vídeo dedicada? Minhas conversas vão para a nuvem?
+- [O que posso fazer com IA local?](https://www.slashmoon.com/examples-pt.html) — Os arquivos ficam no seu computador. Algumas tarefas exigem ferramentas ou modelos extras.
+- [Criar música com ACE-Step 1.5](https://www.slashmoon.com/music-pt.html) — Teste dez segundos no ACE-Step 1.5. Escolha ritmo e clima. Instale o modelo à parte e confira os direitos.
+- [Ajuda e contato](https://www.slashmoon.com/help-pt.html) — Como podemos ajudar? Pesquise nos guias. A pergunta fica neste dispositivo.
+- [Prévia para Windows](https://www.slashmoon.com/download-pt.html) — A versão de teste para Windows 10/11 x64 baixa os modelos à parte. Só o MiniCPM5 2B em Q4_K_M ocupa cerca de 1,56 GB. Deixe espaço extra para o mecanismo e arquivos temporários. Confira no aplicativo antes de baixar. No Mac e no Linux, apenas a estimativa pela web está disponível.
+- [Disponibilidade](https://www.slashmoon.com/verify-pt.html) — O aplicativo para Windows está em teste e ainda não está disponível para download. Veja a demonstração ou consulte os modelos compatíveis com seu computador.
+- [Catálogo de modelos locais](https://www.slashmoon.com/models-pt.html) — Alterne entre pesos abertos, versões quantizadas e ajustes da comunidade. Importe arquivos compatíveis com a etiqueta “Uncensored”.
+- [Avaliações públicas](https://www.slashmoon.com/benchmarks-pt.html) — Compare usando o mesmo motor, quantização e tamanho de entrada. A velocidade varia.
+- [Licenças de ícones](https://www.slashmoon.com/licenses-pt.html) — Licenças de ícones · @lobehub/icons-static-svg · MIT License · LobeHub
+- [Notícias de IA local, modelos e guias práticos](https://www.slashmoon.com/blog-pt.html) — Novos modelos, motores de inferência e ferramentas criativas. Veja o que muda no seu computador e como aproveitar.
+- [Qual IA roda com 8 GB de VRAM?](https://www.slashmoon.com/blog-gpu-8gb-pt.html) — Com 16 GB de RAM e 8 GB de VRAM, experimente o Qwen3 8B Q4_K_M. Se os 8 GB forem a memória total do PC, comece com um modelo menor.
+- [IA local é grátis? Três custos diferentes](https://www.slashmoon.com/blog-local-cost-pt.html) — Resumir com um modelo local gratuito não consome créditos na nuvem. Equipamento, programas e assinaturas são despesas separadas.
+- [OpenAI Voyager e a cena 3D que aceita mudanças](https://www.slashmoon.com/blog-voyager-pt.html) — O cliente quer mudar a posição da câmera depois da primeira versão. A demonstração da OpenAI mostra o valor de uma cena editável.
+- [Comfy Tatami no Unreal Engine 5. Disco e VRAM](https://www.slashmoon.com/blog-tatami-pt.html) — O fluxo de criação de materiais no Unreal Engine exige dois tipos de memória. Veja a diferença antes do download.
+- [Como ler os testes de llama.cpp em placas AMD](https://www.slashmoon.com/blog-amd-speed-pt.html) — O painel de Ryzen e Radeon compara leitura e geração. Procure primeiro o mesmo dispositivo e o mesmo backend.
+- [llama.cpp 1.0, vale atualizar agora?](https://www.slashmoon.com/blog-llama-version-pt.html) — A versão da biblioteca esclarece a compatibilidade para desenvolvedores. Em um PC estável, descubra qual problema a atualização resolve.
+- [O modelo não abre. Verifico RAM, VRAM ou CPU?](https://www.slashmoon.com/blog-load-memory-pt.html) — Se o download parou, verifique o disco. Se o erro aparece ao abrir, confira a memória. Para respostas lentas, veja a carga da CPU e da GPU.
+- [Como calcular a memória unificada do Mac para IA local](https://www.slashmoon.com/blog-mac-memory-pt.html) — Em um Mac com Apple Silicon e 24 GB, informe esses 24 GB uma única vez. A GPU usa a mesma memória.
+- [ROCm ou Vulkan para GPU AMD no Linux?](https://www.slashmoon.com/blog-amd-linux-pt.html) — Confira o modelo exato da placa e a distribuição Linux. Só a VRAM não revela se a configuração funciona com ROCm.
+- [Leitura e escrita com Mistral 5 Nano na RTX 5070](https://www.slashmoon.com/blog-prefill-decode-pt.html) — Com STRATA v0.2.44, a RTX 5070 lê 2.385 tokens/s e gera 85,3 no modo normal. O que pesa ao resumir um contrato?
+- [Qwen4 35B A3B em Q4_K_M ou Q6_K?](https://www.slashmoon.com/blog-gguf-size-pt.html) — A diferença entre esses arquivos GGUF é de 14,18 GiB. Confira a revisão antes de baixar.
+- [Vale atualizar para BASALT v0.12.0?](https://www.slashmoon.com/blog-engine-upgrade-pt.html) — Acompanhamos 11 versões de mecanismos. A versão publicada do BASALT é v0.12.0, mas o teste na RTX 5080 usou v0.11.0.
+- [Guarde uma imagem de referência antes de atualizar o ComfyUI](https://www.slashmoon.com/blog-creative-upgrade-pt.html) — Entre 6 aplicativos acompanhados, escolhemos ComfyUI v0.50.0 para verificar projetos em andamento.
