@@ -60,3 +60,16 @@ button.floating-help:focus-visible,#support :focus-visible{outline:2px solid #96
  button.floating-help{width:43px;height:43px;right:12px;bottom:16px}
  body:not(.secondary) .floating-help{bottom:18px}
 }
+
+#support .ticket-type,#support .ticket-send{box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid #ffffff2b;border-radius:11px;font:inherit;background:#15171d;color:#fff;margin:0 0 12px;color-scheme:dark}
+#support .ticket-send{background:#ade2ff;color:#07101b;border:none;margin:0;cursor:pointer;font-weight:650}
+#support .ticket-send:hover{background:#cff1ff}
+#support .ticket-line{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px;border-radius:10px;background:#ffffff0a}
+#support .ticket-error:empty{display:none}
+#support .ticket-error{color:#ffbc99}
+#support button:disabled{opacity:.6;cursor:wait}
+#support textarea{min-height:115px}
+#support .support-body{overscroll-behavior:contain}
+#support .support-nav .ask-choice{overflow-wrap:anywhere}
+#support .support-nav a{text-align:center}
+@media(prefers-reduced-motion:reduce){#support *{animation:none!important;transition:none!important}}

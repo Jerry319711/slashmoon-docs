@@ -1,10 +1,25 @@
 'use strict'
 ;(()=>{
+async function supportRequest(url,init){
+ // Reuse the serialized payload (ticket key / message nonce) on ambiguous network failures.
+ for(let i=0;i<3;i++){
+  if(init.signal.aborted)throw init.signal.reason
+  try{
+   const req={...init}
+   if(AbortSignal.any)req.signal=AbortSignal.any([init.signal,AbortSignal.timeout(url.endsWith('/support')?13500:6500)])
+   const response=await fetch(url,req)
+   if(response.status<500||i===2)return response
+  }catch(err){if(init.signal.aborted||i===2)throw err}
+  await new Promise(done=>setTimeout(done,500*(1+i)+Math.random()*350))
+ }
+}
  const dialog=$('#support')
  if(!dialog)return
  const [l,docs,revision,ai]=JSON.parse($('#help-labels').textContent)
  const form=$('#help-form'),input=form.querySelector('input')
  const answer=$('#help-answer'),nav=$('.support-nav')
+ const loopback=false
+ const api='https://slashmoon-desk.pages.dev/api/support'
  let abort
  const doc=id=>docs.find(row=>row.id===id)
  const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
@@ -142,37 +157,167 @@
    body.scrollTop=body.scrollHeight
    input.focus({preventScroll:true})
  }
- function askMode(){node(answer,'small',l[2])}
- function ask(question,hit){respond(hit)}
+ function askMode(){
+   if(location.protocol!=='https:')return
+   const label=node(answer,'label','','help-mode')
+   const toggle=node(label,'input');toggle.type='checkbox';toggle.id='help-ai';toggle.checked=enabled
+   node(label,'strong',ai[0]+(loopback?' · '+ai[9]:''))
+   const privacy=node(answer,'small',enabled?ai[1]:l[2])
+   readDevice=hardware()
+   const spec=answer.querySelector('.support-spec')
+   spec.hidden=!enabled
+   if(enabled)privacy.textContent=T[19]+' '+ai[1]
+   on(toggle,'change',()=>{enabled=toggle.checked;privacy.textContent=enabled?T[19]+' '+ai[1]:l[2];if(!enabled)resetChat();spec.hidden=!enabled})
+ }
+ let enabled=location.protocol==='https:'
+ async function ask(question,hit){
+   lastQuestion=question
+   if(!enabled||hit?.id==='human'){respond(hit);return}
+   if(/(?:\b(?:sk-|mn-[lw]1\.|ghp_|github_pat_|bearer\s+)\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[a-z]:[\\/]|\/(?:users|home)\/|\b1[3-9]\d{9}\b|(?:password|token|api[_ -]?key|密码|密钥)\s*[=:：]\s*\S+)/i.test(question)){
+    start(ai[5]);button(l[22],home,'ask-contact');return
+   }
+   const device=readDevice?.()
+   if(device===null){input.value=question;return}
+   const prior=turns.slice(-4).map(({q,issue,step})=>({q,issue,step}))
+   abort?.abort()
+   const task=abort=new AbortController()
+   const timer=setTimeout(()=>task.abort(),33000)
+   transcript();node(answer,'div',question,'user-line');node(answer,'small',ai[2],'ai-wait')
+   form.hidden=true;$('.support-body').scrollTop=$('.support-body').scrollHeight;answer.setAttribute('aria-busy','true')
+   button(l[16],()=>{abort=null;task.abort();home()},'ask-contact')
+   try{
+    const res=await supportRequest(api,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:task.signal,body:JSON.stringify({lang:root.lang,question,version:revision,history:prior,device})})
+    if(res.status===422&&dialog.open&&abort===task){start(ai[5]);button(l[22],home,'ask-contact');return}
+    if(!res.ok)throw Error('support')
+    const out=await res.json()
+    if(abort!==task||!dialog.open)return
+    if(out.version!==revision)throw Error('revision')
+    if(out.kind==='human'){contact();return}
+    if(out.kind==='unknown'){respond(null,ai[8]);return}
+    const sources=out.ids.map(doc)
+    if(out.kind!=='ai'||!sources.length||sources.some(x=>!x)||typeof out.answer!=='string'||!out.answer)throw Error('offline')
+    conversation(question,out,sources)
+   }catch{if(abort===task&&dialog.open)respond(hit,ai[4])}
+   finally{clearTimeout(timer);if(!abort||abort===task)answer.removeAttribute('aria-busy')}
+ }
  function topics(){
    for(const id of ['hardware','load','cost','trial'])button(doc(id).q,()=>ask(doc(id).q,doc(id)),'ask-choice')
-   button(l[6],()=>contact(),'ask-contact')
+   button(T[0],()=>contact(),'ask-choice');button(T[1],myTickets,'ask-contact')
  }
  function home(){
+   lastQuestion=''
    resetChat()
    input.value=''
    start(l[1]);askMode();form.hidden=false;topics()
  }
- function contact(topic){
-   resetChat()
-   start(l[6])
-   const endpoint=dialog.dataset.contact
-   node(answer,'p',endpoint?l[20]:l[12])
-   const note=node(answer,'textarea')
-   note.setAttribute('aria-label',l[13]);note.spellcheck=false
-   note.value=['MoliDesk · '+l[13],topic||'',l[17]+' — ',l[18]+' — ',l[19]+' — '].join('\n')
-   node(answer,'small',l[21]+' · '+l[20])
-   const btn=button(l[14],async()=>{
-     try{await navigator.clipboard.writeText(note.value);btn.textContent=l[15]}
-     catch{note.focus();note.select();btn.textContent=l[13]}
-   },'ask-choice')
-   on(note,'input',()=>btn.textContent=l[14])
-   if(endpoint){
-     const a=node(nav,'a',l[23],'ask-choice')
-     a.href=endpoint;a.target='_blank';a.rel='noopener noreferrer'
-   }
-   button(l[16],home,'ask-contact')
+ const phrases={
+ 'zh-CN':'提交工单|我的工单|使用查询码|使用帮助|故障反馈|功能建议|提交后将保存问题、分类和语言，供云端 AI 与客服跟进。本浏览器会记住查询码。请勿填写密码或私人信息。|确认提交|待处理|客服已回复|已解决|补充说明|查询码仅限本人使用，请保存。任何拿到它的人都能查看这张工单。|复制查询码|刷新进度|确认解决|未能提交或读取，请检查网络与查询码。|你|技术支持|使用服务端本地模型。|取回工单|重新打开',
+ 'zh-TW':'提交工單|我的工單|使用查詢碼|使用說明|故障回報|功能建議|僅儲存下方文字與語言供客服跟進。請勿填入密碼或個資。|確認提交|待處理|客服已回覆|已解決|補充說明|請保存查詢碼並保密，持有者可讀取此工單。|複製查詢碼|重新整理|確認解決|請檢查網路或查詢碼。|你|技術支援|使用伺服器端本機模型。|取回工單|重新開啟',
+ en:'Submit a ticket|My tickets|Use a recovery code|Help|Report a bug|Feature request|Only this text and your language are saved for support. Leave out secrets and personal details.|Submit|Open|Support replied|Resolved|Send follow-up|Keep the code private. Anyone with it can read this ticket.|Copy private code|Refresh|Mark resolved|Check the connection or recovery code and retry.|You|Support|Uses a model on our server.|Retrieve ticket|Reopen',
+ de:'Ticket erstellen|Meine Tickets|Zugriffscode|Hilfe|Fehler|Vorschlag|Gespeichert werden nur Text und Sprache. Keine privaten Daten eingeben.|Absenden|Offen|Beantwortet|Gelöst|Ergänzen|Zugriffscode geheim halten. Er ermöglicht das Lesen des Tickets.|Code kopieren|Aktualisieren|Als gelöst markieren|Verbindung und Code prüfen.|Du|Support|Modell auf unserem Server.|Ticket abrufen|Wieder öffnen',
+ fr:'Créer un ticket|Mes tickets|Code privé|Aide|Signaler un bug|Suggestion|Seuls le texte et la langue sont conservés. Aucune donnée privée.|Envoyer|Ouvert|Réponse reçue|Résolu|Compléter|Gardez le code secret. Il donne accès au ticket.|Copier le code|Actualiser|Marquer résolu|Vérifiez la connexion et le code.|Vous|Support|Modèle sur notre serveur.|Retrouver le ticket|Rouvrir',
+ es:'Crear ticket|Mis tickets|Código privado|Ayuda|Error|Sugerencia|Solo se guardan el texto y el idioma. No incluyas datos privados.|Enviar|Abierto|Respondido|Resuelto|Añadir detalles|Guarda el código en secreto. Permite leer el ticket.|Copiar código|Actualizar|Marcar resuelto|Revisa la conexión y el código.|Tú|Soporte|Modelo en nuestro servidor.|Recuperar ticket|Reabrir',
+ pt:'Criar chamado|Meus chamados|Código privado|Ajuda|Erro|Sugestão|Só guardamos o texto e o idioma. Não inclua dados privados.|Enviar|Aberto|Respondido|Resolvido|Complementar|Guarde o código em segredo. Ele permite ler o chamado.|Copiar código|Atualizar|Marcar resolvido|Verifique a conexão e o código.|Você|Suporte|Modelo no nosso servidor.|Recuperar chamado|Reabrir',
+ ja:'チケットを作成|マイチケット|照会コード|使い方|不具合|機能の要望|本文と言語のみ保存します。個人情報は入力しないでください。|送信|対応待ち|返信あり|解決済み|追記|コードで内容を閲覧できます。第三者に教えないでください。|コードをコピー|更新|解決にする|接続とコードをご確認ください。|あなた|サポート|当社サーバーのモデルを利用します。|チケットを取得|再開',
+ ko:'문의 등록|내 문의|조회 코드|이용 안내|오류 신고|기능 제안|내용과 언어만 저장합니다. 개인정보를 제외해 주세요.|제출|처리 중|답변 완료|해결됨|추가 문의|코드로 문의 내용을 볼 수 있습니다. 타인에게 공유하지 마세요.|코드 복사|새로 고침|해결 완료|연결과 코드를 확인하세요.|나|고객 지원|서버의 모델을 사용합니다.|문의 조회|다시 열기'
  }
+ const T=(phrases[root.lang]||phrases.en).split('|');T[19]=({"zh-CN":"问题将发送到云端客服。工单查询码会保存在本浏览器，请勿在公用设备提交。","zh-TW":"問題將傳至雲端客服。請保管好工單查詢碼。","en":"Questions go to our cloud support service.","ko":"질문은 클라우드 지원 서비스로 전송됩니다.","ja":"質問はクラウドサポートへ送信されます。","es":"La consulta se envía al soporte en la nube.","de":"Die Frage wird an unseren Cloud-Support gesendet.","fr":"Question transmise au support en ligne.","pt":"A pergunta é enviada ao suporte na nuvem."})[root.lang]
+ const storeName='sm.tickets.1'
+ let saved=[],lastQuestion=''
+ try{saved=JSON.parse(localStorage.getItem(storeName)||'[]').filter(e=>/^[0-9a-f]{64}$/.test(e.key)&&Number.isInteger(e.id))}catch{}
+ function remember(key,id){
+  saved=[{key,id},...saved.filter(x=>x.key!==key)].slice(0,25)
+  try{localStorage.setItem(storeName,JSON.stringify(saved))}catch{}
+ }
+ function action(title,op,params,done,style='ask-choice'){
+  const feedback=node(answer,'small','','ticket-error')
+  feedback.setAttribute('role','alert')
+  const b=button(title,async()=>{
+   if(b.disabled)return
+   const body=params()
+   if(!body)return
+   b.disabled=true
+   feedback.textContent=''
+   try{
+    const r=await supportRequest('https://slashmoon-desk.pages.dev/api/tickets/'+op,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(26000),body:JSON.stringify(body)})
+    if(!r.ok)throw r.status
+    const data=await r.json()
+    if(!Number.isInteger(data.id))throw Error()
+    remember(body.key,data.id)
+    if(dialog.open&&b.isConnected)done(data,body.key)
+   }catch(e){feedback.textContent=e===422?ai[5]:T[16];feedback.scrollIntoView({block:'nearest'})}
+   finally{b.disabled=false}
+  },style)
+  return b
+ }
+ function editor(label,initial=''){
+  const text=node(answer,'textarea')
+  text.value=initial;text.spellcheck=false;text.maxLength=1800;text.required=true
+  text.placeholder=label;text.setAttribute('aria-label',label)
+  return text
+ }
+ function contact(topic){if(location.protocol!=='https:'){location.assign('https://slashmoon-desk.pages.dev');return}
+  const summary=turns.length?turns.slice(-3).map(t=>t.q).join('\n'):lastQuestion||topic||''
+  resetChat();start(T[0])
+  const type=node(answer,'select','','ticket-type')
+  type.setAttribute('aria-label',T[0])
+  ;['help','bug','request'].forEach((v,i)=>node(type,'option',T[i+3]).value=v)
+  const text=editor(l[18],summary)
+  node(answer,'small',T[6])
+  const key=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('')
+  action(T[7],'create',()=>text.reportValidity()&&{key,lang:root.lang,text:text.value,category:type.value,consent:true},showTicket,'ticket-send')
+  button(T[1],myTickets,'ask-choice')
+  if(dialog.dataset.contact){
+   const a=node(nav,'a',l[23]+' ↗','ask-contact')
+   a.href=dialog.dataset.contact;a.target='_blank';a.rel='noopener noreferrer'
+  }
+  button(l[16],home,'ask-contact')
+ }
+ function myTickets(){if(location.protocol!=='https:'){location.assign('https://slashmoon-desk.pages.dev');return}
+  resetChat();start(T[1])
+  const code=node(answer,'input','','ticket-type')
+  code.type='password';code.placeholder=T[2];code.autocomplete='off';code.maxLength=64;code.required=true;code.pattern='[0-9a-f]{64}'
+  code.setAttribute('aria-label',T[2])
+  action(T[20],'get',()=>code.reportValidity()&&{key:code.value},showTicket)
+  for(const {id,key} of saved)action('SM-'+id,'get',()=>({key}),showTicket)
+  button(l[16],home,'ask-contact')
+ }
+ function showTicket(row,key){
+  resetChat()
+  start('SM-'+row.id+'  ·  '+({open:T[8],waiting:T[9],resolved:T[10]})[row.state])
+  for(const m of row.messages){
+   node(answer,'small',(m.side==='support'?T[18]:m.side==='ai'?ai[3]:m.side==='faq'?T[18]+' · FAQ':T[17])+' · '+new Date(m.at).toLocaleString(root.lang),'ai-state')
+   node(answer,'p',m.body,'ticket-line')
+  }
+  const text=editor(T[11])
+  if(row.state==='open'&&row.messages.at(-1)?.side==='customer'){
+   const notice=node(answer,'small',ai[2],'ai-wait')
+   let tries=0
+   const refresh=async()=>{
+    if(!dialog.open||!text.isConnected||text.value||++tries>22){notice.remove();return}
+    try{
+     const r=await supportRequest('https://slashmoon-desk.pages.dev/api/tickets/get',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key}),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(5000)})
+     if(!r.ok){notice.textContent=T[16];return}
+     const updated=await r.json()
+     if(updated.messages.length>row.messages.length&&text.isConnected&&!text.value&&dialog.open){showTicket(updated,key);return}
+    }catch{}
+    setTimeout(refresh,1700)
+   }
+   setTimeout(refresh,1200)
+  }
+  const nonce=crypto.randomUUID()
+  action(row.state==='resolved'?T[21]:T[11],'reply',()=>text.reportValidity()&&{key,text:text.value,nonce},showTicket,'ticket-send')
+  node(answer,'small',T[12])
+  const copy=button(T[13],async()=>{
+   try{await navigator.clipboard.writeText(key);copy.textContent=l[15]}
+   catch{const c=node(answer,'input','','ticket-type');c.value=key;c.readOnly=true;c.select()}
+  },'ask-choice')
+  action(T[14],'get',()=>({key}),showTicket)
+  if(row.state!=='resolved')action(T[15],'resolve',()=>({key}),showTicket)
+  button(T[1],myTickets,'ask-contact')
+  button(l[16],home,'ask-contact')
+ }
+
  function respond(row,note,sources=[]){
    resetChat()
    if(row?.id==='human'){contact();return}
@@ -202,7 +347,7 @@
  function deepLink(){if(location.hash==='#help')openHelp()}
  on(window,'hashchange',deepLink);deepLink()
  on($('.ask-close'),'click',()=>dialog.close())
- on(dialog,'close',()=>{resetChat();readDevice=null;abort?.abort();abort=null;if(location.hash==='#help')history.replaceState(null,'',location.pathname+location.search);answer.replaceChildren();nav.replaceChildren();input.value=''})
+ on(dialog,'close',()=>{lastQuestion='';resetChat();readDevice=null;abort?.abort();abort=null;if(location.hash==='#help')history.replaceState(null,'',location.pathname+location.search);answer.replaceChildren();nav.replaceChildren();input.value=''})
  on(dialog,'click',e=>{
   if(e.target!==dialog)return
   const r=dialog.getBoundingClientRect()
