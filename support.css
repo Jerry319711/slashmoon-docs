@@ -1,0 +1,62 @@
+button.floating-help{
+ position:fixed;right:clamp(14px,2vw,35px);bottom:max(24px,env(safe-area-inset-bottom));z-index:38;
+ width:48px;height:48px;border-radius:50%;background:#f1f3f6;color:#141619;
+ box-shadow:0 4px 24px #03060942,0 0 0 1px #0001;transition:background .2s,translate .2s
+}
+body:not(.secondary) .cues #motion{margin-right:clamp(0px,calc(68px - 3vw),58px)}
+button.floating-help:hover{background:#fff;translate:0 -3px}
+.touring .floating-help,body:has(dialog[open]) .floating-help{visibility:hidden}
+button.floating-help:focus-visible,#support :focus-visible{outline:2px solid #96c9ff;outline-offset:3px}
+#support{position:fixed;inset:auto 20px 20px auto;margin:0;box-sizing:border-box;width:min(412px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 40px);padding:0;overflow:hidden;
+ background:linear-gradient(152deg,#21232a,#131418 43%,#111216);border:1px solid #ffffff26;border-radius:24px;color:#f8f9fc;text-align:left}
+#support[open]{display:flex;flex-direction:column}
+#support::backdrop{background:#03060c45;backdrop-filter:blur(2px)}
+#support .support-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 23px;border-bottom:1px solid #ffffff16;font-size:15px}
+#support .ask-close{border-radius:50%;width:34px;height:34px;background:#ffffff0d}
+#support .ask-close svg,#help-form svg{width:17px;height:17px}
+.support-body{overflow-y:auto;overscroll-behavior:contain;padding:23px}
+#support h2{margin:0;line-height:1.3;font-size:24px;letter-spacing:-.025em;text-wrap:balance;outline:0}
+#support p{color:#c0c4ce;font-size:15px;line-height:1.75;margin:12px 0 18px}
+#support .ask-link{color:#acd0f5;font-weight:500;font-size:15px}
+#help-form{display:flex;gap:5px;align-items:center;background:#08090b;border:1px solid #ffffff25;border-radius:14px;padding:5px}
+#help-form:focus-within{border-color:#b3c9ee}
+#help-form input{background:transparent;border:none;width:100%;padding-left:9px;outline:none;color:white;font-size:15px;min-width:0}
+#help-form button.primary{min-height:36px;padding:0;width:36px;flex:none;height:36px;min-width:0;border-radius:11px;background:#f5f6f9;color:#07080a}
+.support-nav{display:grid;gap:8px;margin-top:20px}
+#support .ask-choice,#support .ask-contact{display:flex;justify-content:space-between;padding:12px 15px;color:#e8e9ec;border-radius:12px;font-size:14px;line-height:1.5;text-align:left;gap:8px;min-height:44px}
+#support .ask-choice{border:1px solid #ffffff1a;background:#ffffff05}
+#support #help-answer h2:focus,#support #help-form input:focus{outline:none}
+#support .ask-choice:after{content:"›";font-size:20px;line-height:1;color:#aaa}
+#support .ask-choice:hover,#support .ask-close:hover{background:#ffffff14}
+#support .ask-contact{justify-content:center;color:#bcc8d8}
+#support .ask-contact:hover{text-decoration:underline}
+#support textarea{width:100%;min-height:193px;background:#0d0e12;color:white;border-radius:12px;padding:13px;border:1px solid #ffffff24;font:inherit;font-size:15px;line-height:1.75;resize:vertical;box-sizing:border-box}
+#support .help-mode{display:flex;align-items:center;gap:9px;font-size:14px;margin-top:16px;cursor:pointer}
+#support .help-mode input{width:17px;height:17px;accent-color:#b4d7fa;margin:0}
+#support .help-mode+small{margin-bottom:15px;color:#b7bcc6}
+#support .ai-state{color:#a7cced}
+#support [hidden]{display:none!important}
+#support .support-spec{font-size:13px;margin:12px 0 16px;line-height:1.45;color:#ccd7eb}
+#support .support-spec summary{cursor:pointer;width:fit-content;padding:5px 0}
+#support .spec-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;color:#b9c1cf;font-size:12px;margin-top:10px}
+#support .spec-fields :is(select,input){width:100%;min-width:0;display:block;font:inherit;font-size:15px;background:#101217;color:#f6f7ff;border:1px solid #ffffff28;border-radius:9px;padding:8px;margin-top:4px;box-sizing:border-box}
+#support.talking .support-nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between}
+#support.talking .support-nav button{font-size:13px;padding:9px;align-items:center}
+#support .user-line{width:fit-content;max-width:92%;margin:16px 0 14px auto;background:#303746;color:#f3f7ff;padding:10px 14px;border-radius:17px 17px 4px 17px;line-height:1.55;font-size:15px}
+#support .user-line:first-child{margin-top:0}
+#support.talking #help-answer{overflow-wrap:anywhere}
+#support.talking p{white-space:pre-line;color:#e0e3ec;margin:7px 0 14px}
+#support.talking .ask-link{font-size:13px}
+#support.talking #help-form{position:sticky;bottom:0;box-shadow:0 5px 12px #111216}
+#support.talking .ai-wait{color:#ccdbf4}
+#support.talking .ai-wait::before{content:'•';margin-right:7px}
+@media(prefers-reduced-motion:no-preference){#support.talking .ai-wait{animation:ai-thinking 1.5s infinite alternate ease-in-out}@keyframes ai-thinking{to{opacity:.55}}}
+#support .ask-link{display:flex;justify-content:flex-start;margin:8px 0}
+#support small{display:block;font-size:12px;line-height:1.65;color:#c1b4a7;margin-top:9px}
+@media(max-width:760px){
+ #support{inset:auto 8px 8px;width:calc(100vw - 16px);max-height:calc(100dvh - 26px)}
+ #support .support-body{padding:18px}
+ #help-form input,#support textarea{font-size:16px}
+ button.floating-help{width:43px;height:43px;right:12px;bottom:16px}
+ body:not(.secondary) .floating-help{bottom:18px}
+}

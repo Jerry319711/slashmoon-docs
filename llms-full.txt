@@ -1,0 +1,2604 @@
+# MoliDesk
+
+> Windows 10 / 11 x64 desktop app for running local AI. The Windows app is in testing and is not yet available for download. Free-to-use local models require no token purchases. Cloud API providers may charge separately. macOS and Linux installers are not available.
+
+## zh-CN · [本地大模型一键部署，Windows 离线 AI 助手](https://slashmoon.com/zh-CN.html)
+
+MoliDesk 在 Windows 上检测电脑配置，推荐本地大模型，自动安装推理引擎并调优。看会议纪要、PDF 摘要、图片和短片实录。使用免费的本地模型，离线对话不收 Token 费。
+提示词可复制。示例使用虚构资料，结果摘编自本机实录。
+散会后，谁来跟进？
+周五发春季画册，首批印 300 份。小林周三中午交终稿，阿哲周四下班前核报价。快递还没定，预算等财务回复。请整理成待办清单，没人认领的单独列出。
+春季画册 · 首印 300 份
+周三中午｜小林交终稿
+周四下班前｜阿哲核对报价
+待确认｜快递负责人、预算上限
+把一页预约须知，改成一条家庭群消息
+把下面这份预约须知改写成一条发给家人的提醒，保留集合时间、入口、必带物品和雨天安排。不要添加原文没有的信息。
+周六 · 科学馆
+09:40｜东门集合，迟到超过 10 分钟不能入场
+带好｜预约二维码、学生证、水杯
+下雨｜改到二楼星空厅，时间和入口不变
+让小火车驶进雪夜
+竖屏，5 秒。微缩雪村的窗户亮着暖黄的灯，一列红色蒸汽火车沿着弯曲的铁轨驶近，白烟慢慢融进飘落的雪里。
+本机生成的原片
+视频模型需单独下载，使用前请核对显卡要求和地区许可。
+
+### [把会议录音变成待办](https://slashmoon.com/zh-CN.html#use-minutes)
+先用 Whisper 把录音转成文字，再交给本地对话模型整理分工。核对人名和时间，别让猜测变成承诺。
+把这份转写稿整理为任务、负责人、期限和对应原话。没提到的留空。
+[Whisper](https://github.com/openai/whisper)
+
+### [让扫描件能搜索](https://slashmoon.com/zh-CN.html#use-scan)
+OCRmyPDF 可以给扫描 PDF 添加文字层。处理完老发票，按商家或日期就能搜到原页。
+先复制一张发票，选择匹配的识别语言。处理后搜索票号，回到原图核对金额。
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [比较两份报价](https://slashmoon.com/zh-CN.html#use-quotes)
+将两份报价中有关的条款贴给本地模型，列出差价、未含项目和要追问的细节。
+按含税价、运费、安装、保修对比 A 和 B。每项引用原文，把缺失信息列成提问。
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [做一张活动海报](https://slashmoon.com/zh-CN.html#use-poster)
+用 ComfyUI 生成背景图，留出标题和活动时间的位置。文字最后在排版软件中添加。
+清晨的海面，橙色日出，远山剪影，颗粒质感的旅行海报，上方留白，没有文字。
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [为短片配一段乐曲](https://slashmoon.com/zh-CN.html#use-score)
+用 ACE-Step 1.5 生成不同节奏的配乐草稿。对齐剪辑点，发布前检查模型和素材许可。
+清晨出发，轻快的木吉他，柔和的鼓点，纯器乐，结尾自然收束。
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [把教程变成旁白](https://slashmoon.com/zh-CN.html#use-narrate)
+用本地语音合成把操作步骤读出来。先听一段，确认专有名词和停顿，再批量制作。
+先试听这一句。打开模型商店，选择适合电脑的版本，然后点击安装。
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## zh-CN · [本地 AI 软件功能，模型管理、引擎测速与 API 共享](https://slashmoon.com/features-zh-CN.html)
+
+不用手动搭建开发环境。用 MoliDesk 导入已有模型，对比预填与生成速度，管理引擎，在局域网共享本地 API，按需接入云端模型。
+提示词可复制。示例使用虚构资料，结果摘编自本机实录。
+散会后，谁来跟进？
+周五发春季画册，首批印 300 份。小林周三中午交终稿，阿哲周四下班前核报价。快递还没定，预算等财务回复。请整理成待办清单，没人认领的单独列出。
+春季画册 · 首印 300 份
+周三中午｜小林交终稿
+周四下班前｜阿哲核对报价
+待确认｜快递负责人、预算上限
+把一页预约须知，改成一条家庭群消息
+把下面这份预约须知改写成一条发给家人的提醒，保留集合时间、入口、必带物品和雨天安排。不要添加原文没有的信息。
+周六 · 科学馆
+09:40｜东门集合，迟到超过 10 分钟不能入场
+带好｜预约二维码、学生证、水杯
+下雨｜改到二楼星空厅，时间和入口不变
+让小火车驶进雪夜
+竖屏，5 秒。微缩雪村的窗户亮着暖黄的灯，一列红色蒸汽火车沿着弯曲的铁轨驶近，白烟慢慢融进飘落的雪里。
+本机生成的原片
+视频模型需单独下载，使用前请核对显卡要求和地区许可。
+
+## zh-CN · [本地 AI 读 PDF、安排晚餐和家庭出行](https://slashmoon.com/life-zh-CN.html)
+
+看 MoliDesk 如何把预约 PDF 的文字整理成家庭群提醒，再用冰箱里的三样食材安排晚餐。附示例文件、可复制的提示词和实测耗时。
+
+## zh-CN · [本地 AI 办公，整理会议纪要、客户邮件和周报](https://slashmoon.com/work-zh-CN.html)
+
+把会议记录整理成负责人、任务和期限。用本地大模型起草客户邮件、汇总工作周报，减少重复录入，让内部资料留在自己的电脑上。
+
+## zh-CN · [本地 AI 创作，生成图片、短视频、音乐和字幕](https://slashmoon.com/play-zh-CN.html)
+
+查看 MoliDesk 的实际生成样片。从 ComfyUI 生图、MiniMax H3 短视频到 ACE-Step 1.5 音乐、配音和 SRT 字幕，了解各步骤和设备要求。
+
+## zh-CN · [电脑能跑什么大模型？显存、内存和硬盘容量估算](https://slashmoon.com/hardware-zh-CN.html)
+
+选择 Windows、macOS 或 Linux，填写 CPU、内存、显卡型号和显存，查看本地大模型、量化、引擎、上下文和磁盘需求。苹果芯片只需填写芯片和统一内存。
+
+## zh-CN · [一键安装](https://slashmoon.com/install-zh-CN.html)
+
+第一次打开时，先检测电脑。确认模型和所需空间后再安装，准备完成就可以开始对话。
+中文客户端实录，等待过程已缩短。51 秒是片长，实际下载时间取决于网速和模型大小。
+检测电脑 — 点「一键检测电脑」。处理器、内存和显卡，软件自己查。
+挑选模型 — 先看推荐，再看下载大小。这里选能用 CPU 运行的轻量方案。
+一键安装 — 点「一键安装并调优」，引擎和模型一起下载。等待时就能输入问题。
+自动调优 — 软件实测了 6 线程和 3 线程的速度，选用 6 线程启动模型。排队的问题自动发出。
+收到回答 — 带孩子露营要带什么？电脑直接列出清单。接着问，也不按字数收费。
+免费模型的本地推理不按 Token 收费。安装包不含模型，首次下载需要联网。
+
+## zh-CN · [常见问题](https://slashmoon.com/faq-zh-CN.html)
+
+如何体验 MoliDesk？ 没有独立显卡也能用吗？ 我的对话会发送到云端吗？
+
+## zh-CN · [本地 AI 能帮我做什么？](https://slashmoon.com/examples-zh-CN.html)
+
+把任务交给电脑，文件留在自己手里。下面是可在本机完成的工作流，部分需要另装工具或模型。
+
+## zh-CN · [生成音乐](https://slashmoon.com/music-zh-CN.html)
+
+用 ACE-Step 1.5 生成音乐草稿，从十秒开始试速度和气氛。音乐模型需要单独安装，发布作品前要确认使用许可。
+
+## zh-CN · [帮助与联系](https://slashmoon.com/help-zh-CN.html)
+
+有什么可以帮你？ 查找站内解答，问题只在本机处理。
+
+## zh-CN · [Windows 预览](https://slashmoon.com/download-zh-CN.html)
+
+安装包不含模型。例如 MiniCPM5 2B 的 Q4_K_M 文件约 1.56 GB，还需要给引擎和临时文件留空间。下载前请查看客户端的空间提示。Mac 和 Linux 目前仅提供网页配置估算。
+
+## zh-CN · [发布进度](https://slashmoon.com/verify-zh-CN.html)
+
+Windows 版正在测试，尚未开放下载。你可以先看实机演示，或估算电脑能运行哪些模型。
+
+## zh-CN · [模型目录](https://slashmoon.com/models-zh-CN.html)
+
+官方开放权重、节省内存的量化版、社区微调版，都可以按需切换。已有的兼容「无审核」模型也能导入，是否拒答取决于具体模型。
+
+## zh-CN · [公开评测](https://slashmoon.com/benchmarks-zh-CN.html)
+
+不同环境的测试结果仅供参考，请对比相同的引擎、量化和输入长度。
+
+## zh-CN · [图标许可](https://slashmoon.com/licenses-zh-CN.html)
+
+图标许可 · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## zh-CN · [本地大模型新闻、引擎更新与 AI 使用教程](https://slashmoon.com/blog-zh-CN.html)
+
+模型、推理引擎与创作工具的最新消息。我们把对电脑配置和日常使用的影响讲清楚。
+
+## zh-CN · [8 GB 显存能跑什么模型？](https://slashmoon.com/blog-gpu-8gb-zh-CN.html)
+
+16 GB 内存搭配 8 GB 独显，可以从 Qwen3 8B Q4_K_M 开始试。只有 8 GB 内存、没有独显的办公机，建议先试 MiniCPM5 1B。
+
+在 Windows 任务管理器里打开「性能」。内存页给出系统总内存，GPU 页要看专用 GPU 内存的总容量。共享 GPU 内存通常来自系统内存，别把同一份空间加两遍。苹果芯片的 Mac 同样只填一次统一内存。
+拿 16 GB 内存、8 GB 独显举例。目录里的 Qwen3 8B Q4_K_M 文件约 4.68 GiB。加上运行时和上下文缓存，页面按 8K 起步时估算约需 7.3 GiB 显存。这里的 8K 是试跑起点。写长文需要再检查剩余空间。
+拿一段自己熟悉的材料，让它列出三个要点，回头逐条对照原文。如果载入失败，先关掉占显存的程序。能载入但长文容易卡住，先缩短上下文，再比较另一种量化。没有独显的 8 GB 办公机，可以从 MiniCPM5 1B 试起。
+
+## zh-CN · [本地大模型真的免费吗？先分清三笔账](https://slashmoon.com/blog-local-cost-zh-CN.html)
+
+把周报和会议纪要交给本地模型处理，可以不消耗云端 Token。软件、模型授权和电脑的运行成本要分开看。
+
+免费开放模型下载后，推理由自己的 CPU 或显卡完成。假设每天处理 5 万 Token，30 天就是 150 万 Token。只要这些请求都由本地免费模型完成，对应的云端调用费就是零。
+电脑运行仍会用电，模型也会占用存储空间。不同模型对商用、再分发和使用地区可能有不同规定。在把工具用于公司项目之前，先查具体版本的模型卡和许可。MoliDesk 目前在 Windows 上测试。
+把最常写的邮件、翻译和周报先搬到本地，保留专用云模型处理少量需要它的任务。用一周的真实账单对比。固定月费订阅如果没有取消，单纯少用几次并不会降低这笔费用。
+
+## zh-CN · [OpenAI 展示可编辑的 3D 动画，创作者该看什么？](https://slashmoon.com/blog-voyager-zh-CN.html)
+
+OpenAI 公开了 Voyager 项目的一组动画实验。看演示时，除了最后的画面，更值得注意的是创作者可以回到三维场景里修改什么。
+
+官方展示中，GPT‑Ada 可以写代码，使用专业三维工具组织角色、环境和镜头。画面与网格之间的对照，让人看清一段动画背后保留了哪些可编辑的结构。
+设想客户只想把镜头向右移一点。保留三维场景，创作者就可以调整摄影机、灯光和材质，重新检查遮挡关系。评估工具时，可以要求做一次这样的局部修改，再比较花掉的时间。
+官方介绍的是向部分机构开放的早期能力。当前没有把这项能力列为 MoliDesk 的本地下载项。希望现在就开始做短片，可以先用本地模型写分镜，再试做一个短镜头。
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## zh-CN · [Comfy Tatami 接入 Unreal，先看安装空间和显存](https://slashmoon.com/blog-tatami-zh-CN.html)
+
+Comfy 介绍了把工作流接入 Unreal Engine 5 的方式。希望用本地电脑做游戏材质的人，最好在下载之前先算两笔容量。
+
+石墙除了表面颜色，还有凹凸、粗糙度和光照下的细节。官方示例可以把工作流结果带回编辑器，继续调节材质参数。测试时让灯光从侧面扫过，接缝通常更容易看出来。
+Comfy 的文章提到，本地运行 Tatami 要下载约 80 GB 的模型。作者在一张 16 GB 显存的 RTX 4080 上完成了 512 × 512 的试跑。一个数字对应硬盘下载量，另一个对应显卡容量。这组测试不保证其他设备表现相同。
+先挑一块石头或木板，检查接缝和细节，再逐步提高分辨率。MoliDesk 的 ComfyUI 生图入口和这套 Unreal 插件是两件独立工具，安装前要分别核对版本。
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## zh-CN · [AMD 的本地推理速度，怎么查才有参考价值？](https://slashmoon.com/blog-amd-speed-zh-CN.html)
+
+llama.cpp 团队公布了面向 AMD Ryzen 和 Radeon 的基准面板。拿网上的数字估算自己的速度前，先核对三个细节。
+
+同为 Radeon，独显和共享系统内存的处理器，数据搬运方式就有区别。优先找和你同型号、同后端的记录。找不到时，把结果当成区间参考，别把别人的跑分当成承诺。
+预填速度表示模型读入提示词的速度，生成速度表示它输出新文字的速度。总结长报告时读入很重要，边问边答更容易感受到生成速度。两个数字都可能使用 Token 每秒这个单位。
+选相同模型、量化和引擎版本，再看测试开始时已经有多少上下文。空白对话的数据不一定能代表几十轮以后的速度。升级引擎前记下旧结果，升级后用同一段材料复测。
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## zh-CN · [llama.cpp 1.0 发布，普通用户需要立刻升级吗？](https://slashmoon.com/blog-llama-version-zh-CN.html)
+
+这次 1.0 的重点是开发库版本管理。对一台已经稳定工作的电脑，先查新版本有没有解决你正在遇到的问题。
+
+维护者介绍了 llama.cpp 与 ggml 库的版本兼容规则。用户还可能看到带 b 前缀的构建编号。比较两份测速记录时，要记下实际的构建编号和运行后端，光写 1.0 不够。
+遇到新架构无法加载、某块显卡异常或确实需要的新功能时，先看更新记录有没有对应条目。保留原来的引擎、模型路径和参数。不要同时更换模型、量化和引擎。
+用同一份材料比较启动、读取和生成三个阶段。重复运行后再检查答案是否完整，最后确认原来的工作流可用。上游发布并不表示客户端已经验证了所有设备。
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## zh-CN · [模型加载失败，先查内存、显存还是 CPU？](https://slashmoon.com/blog-load-memory-zh-CN.html)
+
+先看失败发生在哪一步。下载到一半停住，先查安装盘。点击启动就报错，核对内存和显存。已经开始回答但速度很慢，再看 CPU 和显卡负载。
+
+选模型要填显卡的总容量。真正启动时，要看此刻还能分配多少。假设显卡共 16 GB，另一个模型用了 10 GB，剩下最多 6 GB。即便新模型文件只有 5 GB，运行引擎和对话缓存也可能放不下。打开任务管理器的「性能」页，分别查看可用内存和专用 GPU 内存。
+在 MoliDesk 的引擎管理里找到不用的模型。确认它没有生成任务、同事也没有通过 API 调用，再点「停止模型」。等显存占用回落后重试。停止运行会保留模型文件。如果其他程序占用较高，请先保存工作再自行关闭。
+用同一段问题开新对话。如果短对话正常，先减少上下文或同时运行的会话数。CPU 使用率高时，等其他计算任务结束再比较。不要反复清理缓存或结束系统进程。客户端部分启动流程会检查余量，目前没有能保证腾出足够资源的全局清理按钮。
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## zh-CN · [苹果电脑跑本地大模型，统一内存怎么算？](https://slashmoon.com/blog-mac-memory-zh-CN.html)
+
+一台 24 GB 的 Apple 芯片 Mac 只有一份 24 GB 的统一内存。选型时填写芯片和内存两项即可，不要再加一遍显存。
+
+容量决定能否放下模型，芯片、内存带宽、引擎和上下文都会影响速度。在苹果菜单的「关于本机」里找到完整芯片名称，保留 Pro、Max 或 Ultra 后缀。网页只做容量估算，无法从这些信息推出实测速度。
+以 24 GB 为例，假如系统与常用软件需要 6 GB，计划给模型和运行环境的空间就剩 18 GB。还要从中给对话缓存留位置。第一次尝试先用短文，再换成长文，观察「活动监视器」内存页里的内存压力和交换空间用量。
+保持浏览器和日常软件打开，连续问三次相同的问题。如果内存压力持续上升、切换应用明显变慢，就先缩短上下文，再比较更小的量化文件。这里展示的是 Metal 容量参考，目前没有 MoliDesk 的 macOS 安装包。
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## zh-CN · [Linux 上用 AMD 显卡，ROCm 和 Vulkan 怎么选？](https://slashmoon.com/blog-amd-linux-zh-CN.html)
+
+先确认显卡完整型号和 Linux 发行版，再核对驱动与推理引擎支持的后端。只知道「AMD、16 GB」无法判断 ROCm 能否工作。
+
+RX 7900 XT 和 RX 7900 XTX 是两张不同的卡。先核对系统显示的具体型号与单卡显存。集成显卡共享的内存不再计入独立显存。填写 Windows 或 Linux 时，系统内存和独立显存分开填。
+核对 AMD 兼容表中的显卡、系统版本以及 ROCm 版本。如果没有对应组合，可以检查当前驱动和引擎是否支持 Vulkan。后端需要引擎构建本身支持。网页显示 Vulkan 只代表估算时采用的运行方式。
+固定模型文件、量化、上下文和提问，预热后再对比输入处理和生成速度。还要检查引擎日志是否真的把计算交给了显卡。MoliDesk 目前在 Windows 上测试，Linux 页面可用于部署前估算。
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## zh-CN · [读长文还是写长文？RTX 5070 跑 Mistral 5 Nano 的两种速度](https://slashmoon.com/blog-prefill-decode-zh-CN.html)
+
+STRATA v0.2.44 在 RTX 5070 上测得预填 2,385、普通生成 85.3 Token/s。用同一组数据算一遍，读合同与写初稿，时间都花在哪？
+
+项目方用 60–64K 长提示测试 IQ3_S。按公布的吞吐量折算，读入 8,000 个 Token 约需 3.35 秒，接着写 500 个 Token 约需 5.86 秒。两项来自同一测试表的不同阶段，不能当成一次对话的秒表记录。
+将输入设为 500，输出改为 2,000。这个任务中，输入只占很小一部分，逐字生成的速度更值得看。图表仅对比同版本、模型、量化、上下文和模式匹配的记录，切换其他设备时请重新核对条件。 换个任务，结果就反过来了。按表中速度估算，读入 32,000 个 Token 再写 500 个，AI PRO R9700 约需 18.5 秒，Apple M5 Max 约需 25.4 秒。改成读 500 个、写 2,000 个，两者分别约需 24.7 秒和 22.5 秒。这是线性估算，短提示的实际速度可能不同。
+普通生成和推测解码是两种模式。默认聊天可能使用草稿模型。复测时先记录草稿开关和采样设置，再用一份没读过的文档跑第一轮，避免把缓存命中当成读入加速。
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## zh-CN · [Qwen4 35B A3B 的 Q4_K_M 和 Q6_K，少下载多少？](https://slashmoon.com/blog-gguf-size-zh-CN.html)
+
+同一仓库的两份 GGUF，相差 14.18 GiB。空间紧张时，先确认手里的文件来自哪个版本。
+
+lmstudio-community/Qwen4-35B-A3B-GGUF 的 Q4_K_M 文件为 33.6 GiB，Q6_K 为 47.79 GiB。选较小的文件可以少下载约 29.7%。这里按文件字节数换算，1 GiB 等于 1,073,741,824 字节。
+两份都保留要用 81.39 GiB，尚未计入引擎。运行时还要给上下文缓存和系统留余量。即使文件小于显存，也不能据此保证整份模型都能放进显卡。
+先用小文件处理一份真实周报，列出不能漏掉的日期、金额和人名。保持提示词、采样和上下文一致，再用大文件复核。只有错误减少值得多占的空间时，再留下大文件。下载量只代表各平台的记录，不能证明质量。
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## zh-CN · [BASALT v0.12.0 值得升级吗？先核对测速版本](https://slashmoon.com/blog-engine-upgrade-zh-CN.html)
+
+追踪到 11 个引擎版本。BASALT 的发布记录是 v0.12.0，这组 RTX 5080 测试用的是 v0.11.0。
+
+这份 Qwen4 35B-A3B 社区报告使用 RTX 5080、NVFP4 和 32K 上下文。报告中 v0.11.0 的预填为 10,293，生成为 143.9 Token/s。数字只对应表中这一行，新版本需要单独验证。
+保留旧版和同一份模型文件，固定上下文、并发数和采样参数。先预热，再各跑三轮。分别记下读入和生成的中位数，同时检查答案有没有截断。 这份报告还记录了同一台 Windows 电脑在 v0.8.0 下的生成均值 316.4 Token/s。到 v0.11.0 变化了 -54.5%。这台机器配有 64 GB 内存。报告里的另一台同型号显卡机器有 128 GB 内存，表现不同，不能据此推断整款显卡的速度。
+若新版只改善了你的工作流用不到的功能，可以先保留旧版。留意安全修复和兼容性说明。下方列的是上游发布版本，MoliDesk 的适配和可安装状态以客户端为准。
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## zh-CN · [升级 ComfyUI 前，先留一张基准图](https://slashmoon.com/blog-creative-upgrade-zh-CN.html)
+
+本期收录 6 款应用的发布信息。用 ComfyUI v0.50.0 作例子，怎样判断一次更新会不会破坏手头的项目？
+
+导出一份可运行的工作流，记录模型文件、节点版本、提示词、分辨率、采样器和随机种子。把原图一起保存。只备份图片，很难定位究竟哪一步发生了变化。 这个版本更新了工作流模板，并调整了便携版发布流程。可以先用旧模板打开同一个项目，再用新模板重做，分辨变化来自模板还是运行环境。
+在独立环境中打开工作流，先检查缺失节点。把第一次加载单独计时，再生成两次，记录峰值显存与单张耗时。即使种子相同，换了后端也可能出现像素差异，重点核对构图、文字和人物细节。 给自己的项目设一道验收标准。例如，封面人物的五官保持一致、没有缺失节点、单张耗时在交付预算内。先在副本上验证再迁移。
+给语音工具留一段带人名和数字的短录音，逐项核对错字和时间戳。做配乐时保留同样的时长与节奏要求。版本表只证明项目发布过，无法替代你自己的验收。
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## zh-TW · [本機大模型一鍵安裝與 Windows 離線 AI 助理](https://slashmoon.com/zh-TW.html)
+
+MoliDesk 偵測電腦、推薦模型、安裝推論引擎並自動調校。選用免費開放模型撰稿、摘要、產生圖片和音樂，本機推論不收 Token 費用。
+示範資料，可複製提示詞。成果依實錄整理。
+會議結束，誰來跟進？
+週五發行春季型錄，首批印 300 份。小林週三中午交完稿，阿哲週四下班前核對報價。快遞未定，預算等財務回覆。請整理成待辦清單，未指派的另外列出。
+春季型錄 · 首印 300 份
+週三中午｜小林交完稿
+週四下班前｜阿哲核對報價
+待確認｜快遞負責人、預算上限
+把整頁通知縮成一則家庭訊息。
+把以下預約須知改成給家人的提醒，保留集合時間、入口、必帶物品及雨天安排。不要補充原文沒有的資訊。
+週六 · 科學館
+09:40｜東門集合，遲到超過 10 分鐘不得入場
+攜帶｜預約 QR Code、學生證、水壺
+下雨｜改到二樓星空廳，時間與入口不變
+讓小火車駛進雪夜。
+直式，5 秒。微縮雪村的窗戶亮著暖黃的燈，紅色蒸汽火車沿彎曲的鐵軌駛近，白煙融入落雪。
+本機生成原片
+影片模型須另行下載。使用前請確認顯示卡需求和當地授權。
+
+### [把會議錄音變成待辦事項](https://slashmoon.com/zh-TW.html#use-minutes)
+先用 Whisper 轉錄，再請本機模型整理分工。記得核對人名和時間。
+列出工作、負責人、期限和原話。未提及的欄位請留白。
+[Whisper](https://github.com/openai/whisper)
+
+### [搜尋掃描文件](https://slashmoon.com/zh-TW.html#use-scan)
+OCRmyPDF 可以為掃描 PDF 加上文字層，讓你依店名或日期搜尋發票。
+先複製一張發票，選擇辨識語言。搜尋發票號碼並對照原圖核對金額。
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [比較兩份報價](https://slashmoon.com/zh-TW.html#use-quotes)
+貼上兩份報價的條款，找出差額、未包含的服務與待確認細節。
+比較含稅價、運費、安裝和保固。引用原文，列出待確認的問題。
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [設計活動海報](https://slashmoon.com/zh-TW.html#use-poster)
+用 ComfyUI 製作背景，預留標題和日期的位置，最後再排版。
+清晨海面、橘色日出、遠山剪影，復古旅遊海報，上方留白，不要文字。
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [為短片配樂](https://slashmoon.com/zh-TW.html#use-score)
+用 ACE-Step 1.5 嘗試不同節奏。發佈前請核對模型與素材授權。
+清晨出發，輕快木吉他、柔和鼓點、純器樂、自然收尾。
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [為教學影片配音](https://slashmoon.com/zh-TW.html#use-narrate)
+在本機合成旁白，先聽一小段，確認專有名詞和停頓。
+開啟模型商店，選擇適合電腦的版本，然後按下安裝。
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## zh-TW · [本機 AI 功能、模型管理、引擎測速與 API 分享](https://slashmoon.com/features-zh-TW.html)
+
+不用手動建置開發環境。匯入現有模型，比較讀取提示詞與生成的速度，在區域網路分享本機 API，也能連線至雲端模型。
+示範資料，可複製提示詞。成果依實錄整理。
+會議結束，誰來跟進？
+週五發行春季型錄，首批印 300 份。小林週三中午交完稿，阿哲週四下班前核對報價。快遞未定，預算等財務回覆。請整理成待辦清單，未指派的另外列出。
+春季型錄 · 首印 300 份
+週三中午｜小林交完稿
+週四下班前｜阿哲核對報價
+待確認｜快遞負責人、預算上限
+把整頁通知縮成一則家庭訊息。
+把以下預約須知改成給家人的提醒，保留集合時間、入口、必帶物品及雨天安排。不要補充原文沒有的資訊。
+週六 · 科學館
+09:40｜東門集合，遲到超過 10 分鐘不得入場
+攜帶｜預約 QR Code、學生證、水壺
+下雨｜改到二樓星空廳，時間與入口不變
+讓小火車駛進雪夜。
+直式，5 秒。微縮雪村的窗戶亮著暖黃的燈，紅色蒸汽火車沿彎曲的鐵軌駛近，白煙融入落雪。
+本機生成原片
+影片模型須另行下載。使用前請確認顯示卡需求和當地授權。
+
+## zh-TW · [個人 AI 助理，離線規劃菜單、行程和家庭相簿](https://slashmoon.com/life-zh-TW.html)
+
+用自己的電腦安排晚餐、週末出遊與家庭相簿。複製繁體中文提示詞，依照家人的口味與時間修改，私人回憶可以離線處理。
+
+## zh-TW · [本機 AI 辦公，整理會議紀錄、客戶郵件與週報](https://slashmoon.com/work-zh-TW.html)
+
+把會議紀錄整理成負責人、工作與期限。使用本機大模型擬定客戶郵件和週報，減少重複輸入，讓內部資料留在自己的電腦上。
+
+## zh-TW · [本機 AI 創作，產生圖片、短片、音樂和字幕](https://slashmoon.com/play-zh-TW.html)
+
+查看實際生成的範例。從 ComfyUI 圖片、MiniMax H3 短片到 ACE-Step 1.5 音樂、配音與 SRT 字幕，了解操作方式及硬體需求。
+
+## zh-TW · [電腦能跑哪些模型？試算顯示記憶體與磁碟容量](https://slashmoon.com/hardware-zh-TW.html)
+
+選擇 Windows、macOS 或 Linux，輸入 CPU、記憶體、顯示卡型號與 VRAM，試算模型、量化、推論引擎和磁碟需求。Apple 晶片只需填寫晶片及統一記憶體。
+
+## zh-TW · [一鍵安裝](https://slashmoon.com/install-zh-TW.html)
+
+首次開啟請先偵測電腦，確認模型和空間後安裝，再開始對話。
+簡體中文介面實錄，已縮短等待時間。51 秒是影片長度，實際下載時間依網速與模型大小而定。
+偵測電腦 — 按一下就能讀取處理器、記憶體和顯示卡規格。
+挑選模型 — 比較推薦方案和下載大小。這裡選擇能用 CPU 執行的輕量模型。
+一鍵安裝 — 引擎和模型一起下載。等待時就能輸入問題。
+自動調校 — 程式實測了 6 與 3 個執行緒的速度，選用 6 個啟動模型。排隊的問題自動送出。
+收到回答 — 帶孩子露營要帶什麼？電腦直接列出清單。在本機繼續問，也不按字數計費。
+免費模型在本機執行不按 Token 計費。安裝程式不含模型，首次下載需要網路。
+
+## zh-TW · [常見問題](https://slashmoon.com/faq-zh-TW.html)
+
+如何體驗 MoliDesk？ 沒有獨立顯示卡也能用嗎？ 我的對話會送到雲端嗎？
+
+## zh-TW · [本機 AI 可以做什麼？](https://slashmoon.com/examples-zh-TW.html)
+
+讓電腦處理任務，檔案留在手邊。部分流程需要另外安裝工具或模型。
+
+## zh-TW · [生成音樂](https://slashmoon.com/music-zh-TW.html)
+
+用 ACE-Step 1.5 生成音樂草稿，從十秒開始試速度和氣氛。音樂模型需要單獨安裝，發布作品前要確認使用許可。
+
+## zh-TW · [說明與聯絡](https://slashmoon.com/help-zh-TW.html)
+
+需要什麼協助？ 搜尋站內解答，問題只在本機處理。
+
+## zh-TW · [Windows 預覽](https://slashmoon.com/download-zh-TW.html)
+
+安裝檔不含模型，例如 MiniCPM5 2B 的 Q4_K_M 檔案約 1.56 GB，另需預留引擎和暫存檔的空間。下載前請查看軟體提示。Mac 和 Linux 目前僅提供網頁規格估算。
+
+## zh-TW · [發行進度](https://slashmoon.com/verify-zh-TW.html)
+
+Windows 版正在測試，尚未開放下載。你可以先觀看操作示範，或估算電腦可執行哪些模型。
+
+## zh-TW · [模型目錄](https://slashmoon.com/models-zh-TW.html)
+
+可選官方開放權重、節省記憶體的量化版或社群微調版。也能匯入相容的「無審核」模型，是否拒答取決於個別模型。
+
+## zh-TW · [公開評測](https://slashmoon.com/benchmarks-zh-TW.html)
+
+測試結果僅供參考，請比較相同的引擎、量化和輸入長度。
+
+## zh-TW · [圖標許可](https://slashmoon.com/licenses-zh-TW.html)
+
+圖標許可 · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## zh-TW · [本機大模型新聞、引擎更新與 AI 使用教程](https://slashmoon.com/blog-zh-TW.html)
+
+模型、推理引擎與創作工具的最新消息。我們把對電腦配置和日常使用的影響講清楚。
+
+## zh-TW · [8 GB 顯示記憶體能跑哪些模型？](https://slashmoon.com/blog-gpu-8gb-zh-TW.html)
+
+16 GB 記憶體搭配 8 GB 獨立顯示卡，可從 Qwen3 8B Q4_K_M 試起。只有 8 GB 記憶體且沒有獨立顯示卡，建議先試 MiniCPM5 1B。
+
+在 Windows 工作管理員里打開「效能」。記憶體頁給出系統總記憶體，GPU 頁要看專用 GPU 記憶體的總容量。共享 GPU 記憶體通常來自系統記憶體，別把同一份空間加兩遍。蘋果晶片的 Mac 同樣只填一次統一記憶體。
+拿 16 GB 記憶體、8 GB 獨立顯示卡舉例。目錄里的 Qwen3 8B Q4_K_M 檔案約 4.68 GiB。加上執行時和上下文快取，頁面按 8K 起步時估算約需 7.3 GiB 顯示記憶體。這里的 8K 是試跑起點。寫長文需要再檢查剩余空間。
+拿一段自己熟悉的材料，讓它列出三個要點，回頭逐條對照原文。如果載入失敗，先關掉占顯示記憶體的程式。能載入但長文容易卡住，先縮短上下文，再比較另一種量化。沒有獨立顯示卡的 8 GB 辦公機，可以從 MiniCPM5 1B 試起。
+
+## zh-TW · [本機大模型真的免費嗎？先分清三筆賬](https://slashmoon.com/blog-local-cost-zh-TW.html)
+
+把周報和會議紀要交給本機模型處理，可以不消耗云端 Token。軟體、模型授權和電腦的執行成本要分開看。
+
+免費開放模型下載後，推理由自己的 CPU 或顯示卡完成。假設每天處理 5 萬 Token，30 天就是 150 萬 Token。只要這些請求都由本機免費模型完成，對應的云端調用費就是零。
+電腦執行仍會用電，模型也會占用存儲空間。不同模型對商用、再分發和使用地區可能有不同規定。在把工具用于公司項目之前，先查具體版本的模型卡和許可。MoliDesk 當前提供 Windows 預覽。
+把最常寫的郵件、翻譯和周報先搬到本機，保留專用云模型處理少量需要它的任務。用一周的真實賬單對比。固定月費訂閱如果沒有取消，單純少用幾次并不會降低這筆費用。
+
+## zh-TW · [OpenAI 展示可編輯的 3D 動畫，創作者該看什麼？](https://slashmoon.com/blog-voyager-zh-TW.html)
+
+OpenAI 公開了 Voyager 項目的一組動畫實驗。看演示時，除了最後的畫面，更值得注意的是創作者可以回到三維場景里修改什麼。
+
+官方展示中，GPT‑Ada 可以寫程式碼，使用專業三維工具組織角色、環境和鏡頭。畫面與網格之間的對照，讓人看清一段動畫背後保留了哪些可編輯的結構。
+設想客戶只想把鏡頭向右移一點。保留三維場景，創作者就可以調整攝影機、燈光和材質，重新檢查遮擋關系。評估工具時，可以要求做一次這樣的局部修改，再比較花掉的時間。
+官方介紹的是向部分機構開放的早期能力。當前沒有把這項能力列為 MoliDesk 的本機下載項。希望現在就開始做短片，可以先用本機模型寫分鏡，再試做一個短鏡頭。
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## zh-TW · [Comfy Tatami 接入 Unreal，先看安裝空間和顯示記憶體](https://slashmoon.com/blog-tatami-zh-TW.html)
+
+Comfy 介紹了把工作流接入 Unreal Engine 5 的方式。希望用本機電腦做游戲材質的人，最好在下載之前先算兩筆容量。
+
+石墻除了表面顏色，還有凹凸、粗糙度和光照下的細節。官方示例可以把工作流結果帶回編輯器，繼續調節材質參數。測試時讓燈光從側面掃過，接縫通常更容易看出來。
+Comfy 的文章提到，本機執行 Tatami 要下載約 80 GB 的模型。作者在一張 16 GB 顯示記憶體的 RTX 4080 上完成了 512 × 512 的試跑。一個數字對應硬碟下載量，另一個對應顯示卡容量。這組測試不保證其他設備表現相同。
+先挑一塊石頭或木板，檢查接縫和細節，再逐步提高分辨率。MoliDesk 的 ComfyUI 生圖入口和這套 Unreal 插件是兩件獨立工具，安裝前要分別核對版本。
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## zh-TW · [AMD 的本機推理速度，怎麼查才有參考價值？](https://slashmoon.com/blog-amd-speed-zh-TW.html)
+
+llama.cpp 團隊公布了面向 AMD Ryzen 和 Radeon 的基準面板。拿網上的數字估算自己的速度前，先核對三個細節。
+
+同為 Radeon，獨立顯示卡和共享系統記憶體的處理器，資料搬運方式就有區別。優先找和你同型號、同後端的記錄。找不到時，把結果當成區間參考，別把別人的跑分當成承諾。
+預填速度表示模型讀入提示詞的速度，生成速度表示它輸出新文字的速度。總結長報告時讀入很重要，邊問邊答更容易感受到生成速度。兩個數字都可能使用 Token 每秒這個單位。
+選相同模型、量化和引擎版本，再看測試開始時已經有多少上下文。空白對話的資料不一定能代表幾十輪以後的速度。升級引擎前記下舊結果，升級後用同一段材料復測。
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## zh-TW · [llama.cpp 1.0 發佈，普通使用者需要立刻升級嗎？](https://slashmoon.com/blog-llama-version-zh-TW.html)
+
+這次 1.0 的重點是開發庫版本管理。對一臺已經穩定工作的電腦，先查新版本有沒有解決你正在遇到的問題。
+
+維護者介紹了 llama.cpp 與 ggml 庫的版本相容規則。使用者還可能看到帶 b 前綴的構建編號。比較兩份測速記錄時，要記下實際的構建編號和執行後端，光寫 1.0 不夠。
+遇到新架構無法載入、某塊顯示卡異常或確實需要的新功能時，先看更新記錄有沒有對應條目。保留原來的引擎、模型路徑和參數。不要同時更換模型、量化和引擎。
+用同一份材料比較啟動、讀取和生成三個階段。重復執行後再檢查答案是否完整，最後確認原來的工作流可用。上游發佈并不表示用戶端已經驗證了所有設備。
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## zh-TW · [模型載入失敗，先看記憶體、顯示記憶體還是 CPU？](https://slashmoon.com/blog-load-memory-zh-TW.html)
+
+下載中斷先看磁碟，啟動時出錯先查記憶體與 VRAM。若能回答但很慢，再看 CPU 和顯示卡負載。
+
+選型用總容量，啟動看可用空間。另一個模型若佔了 10 GB，最多只剩 6 GB。即使檔案只有 5 GB，還需要引擎與對話快取。請在工作管理員的「效能」查看可用記憶體及專用 GPU 記憶體。
+確認沒有正在生成的工作，也沒有同事透過 API 使用，在引擎管理中停止閒置模型。等待佔用下降後重試。檔案仍在。關閉其他程式前先儲存工作。
+開新對話測試相同問題。短對話正常就先縮短上下文或減少並行工作。CPU 忙碌時等其他計算完成。不要結束系統程序。部分啟動流程會檢查餘量，目前沒有能保證釋放足夠空間的全域清理按鈕。
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## zh-TW · [Apple 晶片 Mac 跑本機模型，統一記憶體怎麼算？](https://slashmoon.com/blog-mac-memory-zh-TW.html)
+
+24 GB 統一記憶體只算一次。輸入晶片與容量即可，不必再加一次 VRAM。
+
+記憶體頻寬、晶片、引擎和上下文都會影響速度。在「關於這台 Mac」中查詢完整晶片名稱，保留 Pro、Max 或 Ultra。網頁只估算容量。
+假設 24 GB 中系統和軟體佔用 6 GB，模型、引擎與快取可規劃使用 18 GB。先試短文，再放入長文，查看「活動監視器」的記憶體壓力和交換空間。
+保留常用軟體，重複測試三次。若切換程式變慢且記憶體壓力持續升高，先縮短上下文，再嘗試更小的量化檔案。Metal 為容量參考，目前無 macOS 安裝程式。
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## zh-TW · [Linux 的 AMD 顯示卡該用 ROCm 還是 Vulkan？](https://slashmoon.com/blog-amd-linux-zh-TW.html)
+
+先確認顯示卡型號、Linux 發行版及驅動程式，再查推論引擎的支援範圍。只知道 AMD 和 16 GB 還不夠。
+
+RX 7900 XT 和 XTX 是不同型號。請分開輸入系統記憶體和單卡專用顯示記憶體。內顯共用記憶體不要重複計算。
+在 AMD 相容性表比對顯示卡、系統和 ROCm 版本。若沒有這個組合，可查驅動程式和引擎是否支援 Vulkan。網頁上的 Vulkan 僅是估算採用的後端。
+固定模型、量化、上下文和問題。預熱後分開量測讀取和生成速度，並查看日誌確認 GPU 確實運作。Linux 僅提供容量試算，目前只有 Windows 預覽。
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## zh-TW · [RTX 5070 跑 Mistral 5 Nano，讀長文和寫長文有多快？](https://slashmoon.com/blog-prefill-decode-zh-TW.html)
+
+STRATA v0.2.44 在 RTX 5070 的預填速度為 2,385，一般生成為 85.3 Token/s。整理合約和起草長文，該看哪一個？
+
+開發團隊以 60–64K 長提示測試 IQ3_S。等比例推算，讀入 8,000 個 Token 約 3.35 秒，生成 500 個約 5.86 秒。兩段來自同一張測試表，並非一次對話的總耗時。
+輸入改為 500、輸出改為 2,000，這時生成速度更重要。圖表固定版本、模型、量化、上下文和模式。切換紀錄時請重新核對。 換個任務，結果就反過來了。依表中速度估算，讀入 32,000 個 Token 再寫 500 個，AI PRO R9700 約需 18.5 秒，Apple M5 Max 約需 25.4 秒。改成讀 500 個、寫 2,000 個，兩者分別約需 24.7 秒和 22.5 秒。這是線性估算，短提示的實際速度可能不同。
+預設聊天可能使用草稿模型加速。重測時記下開關和取樣參數，並用沒讀過的文件開始，避免把快取當成預填加速。
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## zh-TW · [Qwen4 35B A3B 選 Q4_K_M 或 Q6_K，容量差多少？](https://slashmoon.com/blog-gguf-size-zh-TW.html)
+
+兩份 GGUF 相差 14.18 GiB，下載前先確認版本。
+
+lmstudio-community/Qwen4-35B-A3B-GGUF 中的 Q4_K_M 為 33.6 GiB，Q6_K 為 47.79 GiB。選小檔可少下載約 29.7%。每 GiB 為 1,073,741,824 位元組。
+兩份都保留要 81.39 GiB，尚未計入引擎。系統與上下文快取也需要記憶體。檔案小於顯示記憶體仍可能載入失敗。
+先用小檔整理週報，列出日期、金額和人名。再固定提示詞、取樣和上下文測試大檔，對照漏掉幾項。各平台下載量統計方式不同，不能代表準確率。
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## zh-TW · [BASALT v0.12.0 值得升級嗎？先核對測試版本](https://slashmoon.com/blog-engine-upgrade-zh-TW.html)
+
+本次追蹤 11 筆引擎版本。BASALT 發布了 v0.12.0，這份 RTX 5080 測試用的是 v0.11.0。
+
+Qwen4 35B-A3B 社群報告使用 RTX 5080、NVFP4 和 32K 上下文。v0.11.0 的預填為 10,293、生成為 143.9 Token/s。這行數據僅適用於該版本。
+保留舊版與同一份模型，固定上下文、並行數及取樣參數。預熱後各跑三次，分開看兩項速度的中位數，也檢查回答是否截斷。 同一台 Windows 電腦在 v0.8.0 的平均生成速度為 316.4 Token/s，到 v0.11.0 改變了 -54.5%。這台機器有 64 GB 記憶體，另一台同顯示卡、128 GB 記憶體的結果不同，不能推論整個系列。
+若新功能用不到，先查看安全性修正與相容性說明。上游版本僅供追蹤，支援狀態請查 MoliDesk 用戶端。
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## zh-TW · [更新 ComfyUI 前，先保存基準圖](https://slashmoon.com/blog-creative-upgrade-zh-TW.html)
+
+這次收錄 6 款工具。以 ComfyUI v0.50.0 為例，如何確認舊專案能正常執行？
+
+匯出可執行的工作流程，記錄模型、節點版本、提示詞、解析度、取樣器和種子，連同原圖一起保存。 這一版更新了工作流程範本，也調整了可攜版的發布流程。先用舊範本測一次，再換新範本比較。
+在另一個環境檢查缺失的節點。首次載入獨立計時，再產生兩張，記下顯示記憶體峰值和每張耗時。相同種子也可能有像素差異，重點看構圖與文字。 事先列出驗收條件，例如封面人物的細節一致、節點齊全、每張耗時符合預算。在副本測試完成後再轉移正式專案。
+保留一段含人名與數字的錄音，核對轉寫和時間碼。配樂則固定時長及節奏。版本紀錄無法保證專案相容。
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## en · [Run local AI models on Windows without token fees](https://slashmoon.com/en.html)
+
+MoliDesk checks your PC, matches local models and sets up the inference engine. Write, summarize and create offline with free open weights and no per-token charge.
+Sample prompts to copy. Results adapted from a recorded run in Chinese.
+The meeting’s over. Who’s doing what?
+Our spring catalog goes out Friday. First run of 300 copies. Lin will send the final draft by noon Wednesday. Zhe checks the quote by close of business Thursday. Courier unassigned. Waiting on Finance for the budget. List the tasks and flag anything unassigned.
+Spring catalog · 300 copies
+Wed, noon｜Lin sends the final draft
+Thu, end of day｜Zhe checks the quote
+Open｜Courier contact and budget cap
+One message for the family chat.
+Turn the booking notice below into a short family reminder. Keep the meeting time, entrance, packing list and rainy-day plan. Only use details from the notice.
+Saturday · Science museum
+9:40 am｜East entrance. No entry over 10 minutes late.
+Bring｜Booking QR code, student ID and water bottle
+Rain plan｜Star Hall, second floor. Same time and entrance.
+A tiny train on a snowy night.
+A five-second vertical shot. Warm light spills from the windows of a miniature village. A red steam train rounds a bend toward the camera. White steam melts into the falling snow.
+Original local clip
+The video model is a separate download. Check its GPU requirements and regional license before use.
+
+### [Turn meetings into action items](https://slashmoon.com/en.html#use-minutes)
+Transcribe a recording with Whisper. Ask a local chat model to extract commitments, then verify names and dates.
+List the task, owner, deadline and exact quote. Leave missing details blank.
+[Whisper](https://github.com/openai/whisper)
+
+### [Search scanned paperwork](https://slashmoon.com/en.html#use-scan)
+OCRmyPDF adds searchable text to scanned PDFs. Find old invoices by vendor or date.
+Work on a copy. Set the document language, search for the invoice number and verify the amount against the scan.
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [Compare two quotes](https://slashmoon.com/en.html#use-quotes)
+Paste the relevant terms into a local model to find exclusions and questions to ask before buying.
+Compare tax, delivery, installation and warranty. Quote each source and flag gaps.
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [Design an event poster](https://slashmoon.com/en.html#use-poster)
+Generate a backdrop in ComfyUI. Leave space for the title and add type in a layout editor.
+A vintage travel print, orange sunrise over the ocean, distant peaks, clear space above, no lettering.
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [Score a short film](https://slashmoon.com/en.html#use-score)
+Try instrumental drafts at different tempos with ACE-Step 1.5. Check model and asset licenses before publishing.
+An early morning departure, bright acoustic guitar, soft drums, no vocals, gentle ending.
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [Narrate a tutorial](https://slashmoon.com/en.html#use-narrate)
+Synthesize a short passage locally. Check unfamiliar names and pauses before rendering every step.
+Open the model store, select a version that fits your computer, then choose Install.
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## en · [Manage local models, benchmark engines and share an API](https://slashmoon.com/features-en.html)
+
+Import existing model files, compare prefill and generation speed, manage engines and connect a local API to devices on your network with MoliDesk.
+Sample prompts to copy. Results adapted from a recorded run in Chinese.
+The meeting’s over. Who’s doing what?
+Our spring catalog goes out Friday. First run of 300 copies. Lin will send the final draft by noon Wednesday. Zhe checks the quote by close of business Thursday. Courier unassigned. Waiting on Finance for the budget. List the tasks and flag anything unassigned.
+Spring catalog · 300 copies
+Wed, noon｜Lin sends the final draft
+Thu, end of day｜Zhe checks the quote
+Open｜Courier contact and budget cap
+One message for the family chat.
+Turn the booking notice below into a short family reminder. Keep the meeting time, entrance, packing list and rainy-day plan. Only use details from the notice.
+Saturday · Science museum
+9:40 am｜East entrance. No entry over 10 minutes late.
+Bring｜Booking QR code, student ID and water bottle
+Rain plan｜Star Hall, second floor. Same time and entrance.
+A tiny train on a snowy night.
+A five-second vertical shot. Warm light spills from the windows of a miniature village. A red steam train rounds a bend toward the camera. White steam melts into the falling snow.
+Original local clip
+The video model is a separate download. Check its GPU requirements and regional license before use.
+
+## en · [Summarize PDFs and plan meals with local AI](https://slashmoon.com/life-en.html)
+
+See how MoliDesk turns text from a booking PDF into a reminder and plans dinner with three ingredients. Includes a sample file, prompts and recorded processing times.
+
+## en · [Local AI for meeting notes, client email and weekly reports](https://slashmoon.com/work-en.html)
+
+Turn meeting notes into owners and deadlines, draft client emails and compile weekly reports on your own computer with practical prompts for work.
+
+## en · [Create images, video, music and captions with local AI](https://slashmoon.com/play-en.html)
+
+See real image and video examples. Explore ComfyUI, MiniMax H3, ACE-Step 1.5, narration and SRT captions, with hardware notes and example prompts.
+
+## en · [Which local LLM fits my PC? VRAM and RAM calculator](https://slashmoon.com/hardware-en.html)
+
+Choose Windows, macOS or Linux, then enter CPU, RAM, GPU and VRAM. Compare local models, engines, context and storage. Apple silicon uses unified memory.
+
+## en · [Quick setup](https://slashmoon.com/install-en.html)
+
+Check your PC, confirm the model and available space, then install and start a chat.
+Recorded in the Chinese Windows app. Waits are shortened. The video lasts 51 seconds. Download time depends on model size and connection speed.
+Check your PC — One click checks your processor, memory and graphics card.
+Pick a model — Compare recommendations and download sizes. Here we pick a small model that runs on the CPU.
+Install in one click — Download the engine and model together. Type your question while you wait.
+Automatic setup — MoliDesk tests 6 and 3 CPU threads, picks 6 on this PC and sends the queued question.
+Get a local reply — What should we pack for camping with kids? Your PC writes the list. Follow up with no per-token fees.
+Free local models have no per-token fees. Models download separately, so you’ll need an internet connection the first time.
+
+## en · [FAQ](https://slashmoon.com/faq-en.html)
+
+How can I try MoliDesk? Do I need a dedicated GPU? Do my chats go to the cloud?
+
+## en · [What can local AI do?](https://slashmoon.com/examples-en.html)
+
+Keep the files on your computer. Try these local workflows with compatible models. Some require separate tools.
+
+## en · [Make music](https://slashmoon.com/music-en.html)
+
+Start with ten seconds of music in ACE-Step 1.5. Try a mood and tempo. Install the music model separately and check usage rights before release.
+
+## en · [Help & contact](https://slashmoon.com/help-en.html)
+
+How can we help? Search our guides. Your question stays on this device.
+
+## en · [Windows preview](https://slashmoon.com/download-en.html)
+
+The Windows 10/11 x64 trial downloads models separately. As an example, MiniCPM5 2B in Q4_K_M uses about 1.56 GB for the model alone. Allow extra room for the engine and temporary files. Check the app before downloading. Mac and Linux users can try the web estimator only.
+
+## en · [Release status](https://slashmoon.com/verify-en.html)
+
+The Windows app is in testing. Downloads are not open yet. Watch the walkthrough or see which models fit your computer.
+
+## en · [Model catalog](https://slashmoon.com/models-en.html)
+
+Switch between official open weights, compact quantizations and community fine-tunes. Import compatible files labeled “uncensored” by their authors. Responses depend on the model.
+
+## en · [Public evaluations](https://slashmoon.com/benchmarks-en.html)
+
+Compare results for the same engine, quantization and input length. Actual speeds vary.
+
+## en · [Icon licenses](https://slashmoon.com/licenses-en.html)
+
+Icon licenses · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## en · [Local AI news, model releases and practical guides](https://slashmoon.com/blog-en.html)
+
+Model releases, inference engines and creative tools, with notes on what changes for your computer.
+
+## en · [What can you run with 8 GB of VRAM?](https://slashmoon.com/blog-gpu-8gb-en.html)
+
+With 16 GB of RAM and 8 GB of dedicated VRAM, try Qwen3 8B Q4_K_M. With 8 GB of RAM and no dedicated GPU, start with MiniCPM5 1B.
+
+Open Performance in Windows Task Manager. Read total RAM under Memory and dedicated capacity under GPU. Shared graphics memory usually comes from system RAM. Avoid counting it twice. On Apple silicon, enter unified memory once.
+Consider a PC with 16 GB of RAM and 8 GB of VRAM. The catalog lists a Qwen3 8B Q4_K_M file at about 4.68 GiB. With runtime space and an 8K context cache, the capacity estimate rises to roughly 7.3 GiB. Use this as a starting point and check headroom before feeding it long documents.
+Ask for three points from a paragraph you know well. Check each point. If loading fails, close applications using the GPU. If only long prompts fail, try a shorter context before changing quantization. For a CPU-only PC with 8 GB of RAM, start with MiniCPM5 1B.
+
+## en · [Are local AI models free? Three costs to separate](https://slashmoon.com/blog-local-cost-en.html)
+
+Running summaries on a free local model does not consume cloud credits. Your software, hardware and optional subscriptions are separate expenses.
+
+Suppose you process 50,000 tokens a day. That is 1.5 million in 30 days. When your own processor handles this work with a free-to-use model, those requests add zero to your cloud API bill.
+Your PC uses electricity and the files occupy storage. Check the specific license for commercial projects, distribution and regional use. MoliDesk currently offers a Windows trial.
+Move routine drafts and translations to your PC for a week. Compare usage invoices and review where a proprietary model still helps. A flat monthly subscription will not shrink just because you use it less.
+
+## en · [OpenAI previews editable 3D animation. What can artists actually change?](https://slashmoon.com/blog-voyager-en.html)
+
+New Voyager studies invite a practical question. After a first render, what can the artist still change without redoing the scene?
+
+OpenAI describes GPT‑Ada writing code and working with professional 3D tools to arrange characters, scenery and cameras. The mesh comparisons let viewers see which parts of the world remain editable.
+Imagine a client asking to move the camera a little to the right. With a retained scene, the artist can adjust the shot, review occlusion and tune lighting separately. Time that revision when comparing tools.
+OpenAI describes early access for selected organizations. MoliDesk does not offer this as a downloadable model. To start a local film project, try a storyboard and one short shot first.
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## en · [Comfy Tatami in Unreal Engine. Budget for storage and VRAM](https://slashmoon.com/blog-tatami-en.html)
+
+Comfy showed how its workflow can produce materials inside Unreal Engine 5. Plan for two different kinds of memory before the download.
+
+A stone wall includes depth and roughness that change as the light moves. In the published example, artists can bring results back into the editor and adjust material properties. Side lighting makes seams easier to spot.
+Comfy describes roughly 80 GB of model downloads. The author also reports a 512 × 512 run on an RTX 4080 with 16 GB of VRAM. One number describes files on disk. The other describes the test card. Other setups can behave differently.
+Check a single stone or wood tile before raising the resolution. The Unreal plugin is separate from the ComfyUI image workflow in MoliDesk. Check both versions before installing.
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## en · [How to read llama.cpp benchmarks for AMD graphics](https://slashmoon.com/blog-amd-speed-en.html)
+
+A benchmark dashboard for Ryzen and Radeon lets you compare prompt processing and generation. Three checks make the numbers more useful.
+
+Integrated graphics and discrete cards move data differently. Find the same device and backend first. When no exact match exists, treat a neighboring result as a rough guide.
+Prefill measures how fast the model consumes your input. Generation measures how fast it produces new text. For long reports, prefill matters. In conversation, generation speed is often more noticeable.
+Match model, quantization and build. Look at how much context was already in use. A result from an empty chat may tell you little about turn fifty. Test the same passage before and after an upgrade.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## en · [llama.cpp 1.0 is here. Should you upgrade today?](https://slashmoon.com/blog-llama-version-en.html)
+
+The library release gives developers a clearer compatibility signal. On a working PC, start by asking what problem the update solves.
+
+The maintainers explain how llama.cpp and ggml signal incompatible library changes. You may also see builds with a b prefix. For benchmark comparisons record that build and backend as well.
+Check the release notes if a new architecture fails to load or your GPU has a known issue. Save the old engine path and settings. Change one variable at a time.
+Compare startup, prefill and generation with the same document. Repeat and check answer quality. An upstream release does not confirm compatibility with every device in a desktop app.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## en · [Local model won’t load? Check RAM, VRAM and CPU usage](https://slashmoon.com/blog-load-memory-en.html)
+
+A stalled download calls for a disk check. A failure at launch calls for a look at memory. If answers arrive slowly, inspect CPU and GPU load before changing models.
+
+Choose a model using total capacity. For launch, check available memory. A second model using 10 GB on a 16 GB card leaves at most 6 GB. A 5 GB file may still fail once the engine and conversation cache need space. Check available RAM and dedicated GPU memory in Task Manager under Performance.
+Check that nobody is generating a reply or using its API. Stop the idle model in engine management, wait for memory use to drop and retry. The files stay on disk. Save work before closing other applications.
+Start a fresh chat with the same question. If it helps, shorten the context or reduce parallel sessions. Wait for other CPU jobs to finish. Avoid ending system processes. Some launch paths check headroom. There is no universal cleanup button that guarantees enough memory.
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## en · [How much unified memory does a local LLM need on a Mac?](https://slashmoon.com/blog-mac-memory-en.html)
+
+On a 24 GB Apple silicon Mac, count 24 GB once. Enter the chip and unified memory. Adding another 24 GB for graphics would double the estimate.
+
+Chip, memory bandwidth, engine and context all matter. Copy the chip name from About This Mac, including Pro, Max or Ultra. The calculator estimates capacity only.
+If macOS and your usual apps occupy 6 GB of 24 GB, that leaves an illustrative budget of 18 GB for weights, engine and cache. Start with one paragraph, then try a long document. Watch Memory Pressure and Swap Used in Activity Monitor.
+Keep your everyday apps open. Repeat one question three times. If pressure stays high and switching apps slows down, try less context and then a smaller quantization. Metal figures are estimates. There is no MoliDesk macOS installer yet.
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## en · [ROCm or Vulkan for AMD GPUs on Linux?](https://slashmoon.com/blog-amd-linux-en.html)
+
+Identify the exact GPU and Linux distribution before comparing backends. The vendor and VRAM alone cannot tell you whether a particular ROCm setup will work.
+
+The RX 7900 XT and XTX are different cards. Check the dedicated capacity of one card. Enter system RAM separately and avoid counting shared integrated memory twice.
+Look up the GPU, OS and ROCm release in AMD’s matrix. If you cannot find the combination, check Vulkan support in both your driver and engine build. Vulkan on this page is an estimate, not a driver test.
+Use the same model, quantization, context and prompt. Warm up, then time prompt processing and generation separately. Inspect the engine log for actual GPU use. MoliDesk offers a Windows trial. Linux results are for planning only.
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## en · [Reading vs. writing on a RTX 5070 with Mistral 5 Nano](https://slashmoon.com/blog-prefill-decode-en.html)
+
+With STRATA v0.2.44, the RTX 5070 processed 2,385 input tokens/s and generated 85.3 tokens/s in plain decoding. Which matters more for a contract or a first draft?
+
+The project tested IQ3_S with a 60–64K prompt. At those rates, 8,000 input tokens would take about 3.35 seconds and 500 output tokens about 5.86 seconds. These are separate phases in a benchmark, not an end-to-end chat measurement.
+Try 500 input tokens and 2,000 output tokens. Here, writing speed matters more than reading speed. The chart holds the version, model, quantization, context and mode constant. Check those fields again when selecting another run. The order flips with the task. For 32,000 tokens in and 500 out, the table implies 18.5 s on AI PRO R9700 and 25.4 s on Apple M5 Max. For 500 in and 2,000 out the estimates are 24.7 s and 22.5 s respectively. This linear projection assumes constant throughput, which can vary with prompt length.
+Plain and speculative decoding are different modes. A chat preset may use a draft model. Record that switch and the sampling settings. Start with an unseen document so a cached prefix does not look like faster prefill.
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## en · [How much space can Q4_K_M save over Q6_K for Qwen4 35B A3B?](https://slashmoon.com/blog-gguf-size-en.html)
+
+The gap between these GGUF files is 14.18 GiB. Check the exact revision before choosing a download.
+
+In lmstudio-community/Qwen4-35B-A3B-GGUF, Q4_K_M takes 33.6 GiB and Q6_K takes 47.79 GiB. The smaller file cuts the download by about 29.7%. We divide file bytes by 1,073,741,824 to get GiB.
+Keeping both takes 81.39 GiB before the engine. At runtime the context cache and system also need memory. A file smaller than your VRAM can still fail to fit entirely on the GPU.
+Start with the small file and a real weekly report. List the dates, amounts and names it must preserve. Repeat with identical prompts, sampling and context. Keep the larger one if it fixes errors worth the extra space. Download counts use each hub’s own rules and say little about accuracy.
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## en · [Should you upgrade to BASALT v0.12.0? Check the test version](https://slashmoon.com/blog-engine-upgrade-en.html)
+
+We tracked 11 engine releases. The BASALT release is v0.12.0, while this RTX 5080 run used v0.11.0.
+
+The community report for Qwen4 35B-A3B uses a RTX 5080, NVFP4 and 32K context. Its v0.11.0 row shows 10,293 input and 143.9 output tokens/s. Those figures belong to that row alone. Measure any new version separately.
+Keep the previous binary and the same weights. Fix context, concurrency and sampling. Warm up, then run three trials per version. Compare median prefill and generation separately, and check for truncated answers. On this Windows PC, mean generation was 316.4 tokens/s with v0.8.0. The change to v0.11.0 was -54.5%. It had 64 GB of RAM. A second machine with the same GPU and 128 GB behaved differently, so this is not a rating for the card.
+If the new feature misses your workflow, keeping the working version may make sense. Check security fixes and compatibility notes first. The list tracks upstream releases. Check MoliDesk for actual install support.
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## en · [Save a reference image before upgrading ComfyUI](https://slashmoon.com/blog-creative-upgrade-en.html)
+
+We tracked releases for 6 apps. Take ComfyUI v0.50.0. How can you spot a broken workflow before starting a client project?
+
+Export a working graph. Note the model file, node versions, prompt, resolution, sampler and seed. Save the image alongside it. A finished image alone rarely tells you which step changed. This release updates workflow templates and fixes the portable release pipeline. Test the old graph first, then try the new template to isolate what changed.
+Load the graph in a separate environment and check for missing nodes. Time the cold start separately. Render twice and note peak VRAM and time per image. Even with a fixed seed, backends can differ. Check framing, lettering and faces. Write down what would block delivery, such as a missing node, a changed face or a render over budget. Migrate a copy first.
+Keep a short recording with names and numbers. Check transcription errors and timestamps. For music, hold duration and tempo constant. A release entry confirms availability upstream. It cannot validate your project.
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## ja · [Windows でローカル AI を導入、トークン課金なしで使う](https://slashmoon.com/ja.html)
+
+MoliDesk が PC の構成を調べ、モデルの選択から推論エンジンの導入までサポート。無料で使えるモデルで文章作成や要約、画像生成をオフラインで。
+コピーして使える入力例です。中国語の実演結果を翻訳・編集しています。
+会議の後、誰が何をする？
+春のカタログは金曜発行、初版300部。林さんが水曜正午までに最終稿を提出。哲さんが木曜終業までに見積もりを確認。配送担当は未定、予算は経理の返答待ち。タスクを整理し、担当未定の項目を分けて。
+春のカタログ · 初版300部
+水曜正午｜林さんが最終稿を提出
+木曜終業まで｜哲さんが見積もりを確認
+未定｜配送担当と予算上限
+家族に伝える要点だけを一通に。
+次の予約案内を家族向けの短いメッセージにして。集合時間、入口、持ち物、雨天時の予定を残し、原文にない情報は加えないで。
+土曜日 · 科学館
+9:40｜東口集合。10分を超える遅刻は入場不可
+持ち物｜予約QRコード、学生証、水筒
+雨天時｜2階の星空ホール。時間と入口は同じ
+雪の夜を走る小さな汽車。
+縦長の5秒動画。ミニチュアの村の窓から暖かな光がこぼれる。赤い蒸気機関車がカーブを曲がって近づき、白い煙が降る雪に溶け込む。
+PCで生成した映像
+動画モデルは別途ダウンロードが必要です。GPU要件と地域ごとのライセンスをご確認ください。
+
+### [会議の録音からタスクを抽出](https://slashmoon.com/ja.html#use-minutes)
+Whisper で文字起こしし、ローカルモデルで担当を整理。人名と日付を確認します。
+作業、担当、期限、発言の原文を表にしてください。不明な項目は空欄に。
+[Whisper](https://github.com/openai/whisper)
+
+### [スキャンした書類を検索](https://slashmoon.com/ja.html#use-scan)
+OCRmyPDF で PDF に文字情報を追加。取引先や日付で請求書を探せます。
+コピーを使い、認識言語を選択。請求書番号を検索して原本の金額と照合します。
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [見積書を比較](https://slashmoon.com/ja.html#use-quotes)
+必要な条項を貼り付けて、別途費用や確認事項を探します。
+税、送料、設置、保証を比較し、根拠を引用。不明点を質問にしてください。
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [イベントのポスター制作](https://slashmoon.com/ja.html#use-poster)
+ComfyUI で背景を生成し、文字はデザインツールで追加します。
+レトロな旅行ポスター、橙色の朝日、海と遠い山影、上に余白、文字なし。
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [短編映像の音楽制作](https://slashmoon.com/ja.html#use-score)
+ACE-Step 1.5 でテンポを試し、公開前にライセンスを確認します。
+早朝の出発、明るいアコースティックギター、柔らかいドラム、歌なし、穏やかな終わり。
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [手順をナレーションに](https://slashmoon.com/ja.html#use-narrate)
+端末で短い音声を作り、専門用語の読みと間を確認します。
+モデルストアを開き、お使いのパソコンに合うバージョンを選んでインストールします。
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## ja · [ローカルモデル管理、推論速度の比較と API 共有](https://slashmoon.com/features-ja.html)
+
+手持ちのモデルを取り込み、入力と生成の速度を比較。推論エンジンを管理し、LAN 内でローカル API を共有する方法を紹介します。
+コピーして使える入力例です。中国語の実演結果を翻訳・編集しています。
+会議の後、誰が何をする？
+春のカタログは金曜発行、初版300部。林さんが水曜正午までに最終稿を提出。哲さんが木曜終業までに見積もりを確認。配送担当は未定、予算は経理の返答待ち。タスクを整理し、担当未定の項目を分けて。
+春のカタログ · 初版300部
+水曜正午｜林さんが最終稿を提出
+木曜終業まで｜哲さんが見積もりを確認
+未定｜配送担当と予算上限
+家族に伝える要点だけを一通に。
+次の予約案内を家族向けの短いメッセージにして。集合時間、入口、持ち物、雨天時の予定を残し、原文にない情報は加えないで。
+土曜日 · 科学館
+9:40｜東口集合。10分を超える遅刻は入場不可
+持ち物｜予約QRコード、学生証、水筒
+雨天時｜2階の星空ホール。時間と入口は同じ
+雪の夜を走る小さな汽車。
+縦長の5秒動画。ミニチュアの村の窓から暖かな光がこぼれる。赤い蒸気機関車がカーブを曲がって近づき、白い煙が降る雪に溶け込む。
+PCで生成した映像
+動画モデルは別途ダウンロードが必要です。GPU要件と地域ごとのライセンスをご確認ください。
+
+## ja · [献立やお出かけ、家族のアルバムに使うオフライン AI](https://slashmoon.com/life-ja.html)
+
+冷蔵庫の食材で作る夕食、週末のお出かけ、写真に添える一言。自分の PC で試せる日本語のプロンプトを紹介します。
+
+## ja · [会議メモやメール、週報に使えるローカル AI](https://slashmoon.com/work-ja.html)
+
+議事録から担当者と期限を整理し、顧客向けメールや週報を下書き。仕事のメモを自分の PC で処理するためのプロンプトを紹介します。
+
+## ja · [画像、動画、音楽、字幕をローカル AI で作る](https://slashmoon.com/play-ja.html)
+
+ComfyUI による画像、MiniMax H3 の動画、ACE-Step 1.5 の音楽、音声や SRT 字幕の作成例と必要な環境を紹介します。
+
+## ja · [ローカル LLM の必要メモリと VRAM を試算](https://slashmoon.com/hardware-ja.html)
+
+Windows、macOS、Linux から選び、CPU、メモリ、GPU、VRAM でモデルとエンジンを試算。Apple シリコンではチップと統合メモリを入力します。
+
+## ja · [簡単セットアップ](https://slashmoon.com/install-ja.html)
+
+PC を診断し、モデルと空き容量を確認してインストールしたら、会話を始めましょう。
+中国語版 Windows アプリの録画です。待ち時間を短縮した51秒の映像です。ダウンロード時間は回線やモデルのサイズで変わります。
+パソコンを診断 — ワンクリックで CPU、メモリ、グラフィックカードを確認します。
+モデルを選択 — おすすめと容量を見比べて、今回は CPU で動く軽量モデルを選びます。
+一括インストール — エンジンとモデルをまとめてダウンロード。待っている間に質問を入力できます。
+自動で設定 — MiniCPM5 の設定と起動が終わると、入力済みの質問を自動で送信します。
+回答を確認 — 子連れキャンプの持ち物は？ パソコンがリストを作成。追加で質問してもトークン料金はかかりません。
+無料のローカルモデルはトークン課金なし。モデルは別途ダウンロードするため、初回はネット接続が必要です。
+
+## ja · [よくある質問](https://slashmoon.com/faq-ja.html)
+
+MoliDesk を試すには？ 専用 GPU は必要ですか？ 会話はクラウドに送られますか？
+
+## ja · [ローカル AI で何ができる？](https://slashmoon.com/examples-ja.html)
+
+ファイルは手元のパソコンに。別途ツールやモデルが必要な作業もあります。
+
+## ja · [音楽を作る](https://slashmoon.com/music-ja.html)
+
+ACE-Step 1.5 でまず10秒の曲を試します。モデルの導入と公開前の権利確認が必要です。
+
+## ja · [ヘルプと連絡先](https://slashmoon.com/help-ja.html)
+
+何にお困りですか？ サイト内の回答を検索します。質問は端末に残ります。
+
+## ja · [Windows プレビュー](https://slashmoon.com/download-ja.html)
+
+Windows 10/11 x64 体験版ではモデルを別途ダウンロードします。例えば MiniCPM5 2B の Q4_K_M 版だけで約 1.56 GB です。エンジンや一時ファイルの分も必要なので、ダウンロード前にアプリでご確認ください。Mac と Linux は現在ウェブでの構成見積もりのみ対応しています。
+
+## ja · [公開状況](https://slashmoon.com/verify-ja.html)
+
+Windows 版はテスト中で、まだダウンロードできません。操作デモや機種別のモデル診断をご利用ください。
+
+## ja · [モデル一覧](https://slashmoon.com/models-ja.html)
+
+公式の公開モデル、省メモリの量子化版、コミュニティ版を切り替えられます。「無検閲」と表示された互換ファイルも読み込めます。回答はモデルによります。
+
+## ja · [公開評価](https://slashmoon.com/benchmarks-ja.html)
+
+同じエンジン、量子化、入力長で比較してください。実際の速度は異なります。
+
+## ja · [アイコンのライセンス](https://slashmoon.com/licenses-ja.html)
+
+アイコンのライセンス · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## ja · [ローカル AI ニュースとモデル・エンジンの使い方](https://slashmoon.com/blog-ja.html)
+
+新モデル、推論エンジン、制作ツールの動きを、手元の PC で何が変わるかとともに紹介します。
+
+## ja · [VRAM 8 GB で動くモデルは？](https://slashmoon.com/blog-gpu-8gb-ja.html)
+
+メモリ 16 GB と専用 VRAM 8 GB なら Qwen3 8B Q4_K_M、メモリ 8 GB で専用 GPU がなければ MiniCPM5 1B から試してみましょう。
+
+Windows のタスクマネージャーのパフォーマンスで、メモリの合計と GPU の専用メモリを確認。共有分は二重に数えません。Apple シリコンでは統合メモリを一度だけ入力します。
+RAM 16 GB、VRAM 8 GB を例にします。Qwen3 8B Q4_K_M は約 4.68 GiB。実行領域と 8K のキャッシュ込みで約 7.3 GiB と試算できます。長文の前に空きも確認しましょう。
+内容を知っている短文から要点を三つ抽出し、原文と照合します。長文で遅くなる場合はコンテキストを短くします。CPU のみでメモリ 8 GB なら MiniCPM5 1B から試せます。
+
+## ja · [ローカル AI は無料？ 三つの費用を整理](https://slashmoon.com/blog-local-cost-ja.html)
+
+無料モデルで議事録を要約してもクラウドの利用枠は消費しません。機器代や契約は別に確認します。
+
+毎日 5 万トークンなら30日で150万。無料で利用できるモデルで全て手元の PC で処理すれば、この分のクラウド API 料金はゼロです。
+電力と保存領域は必要です。仕事で使う際はモデルごとに商用利用や配布、地域の条件を確認します。MoliDesk は Windows プレビューを提供しています。
+メールと翻訳を一週間ローカルで処理して、従量課金の明細を比べます。定額プランの料金は利用回数を減らすだけでは変わりません。
+
+## ja · [OpenAI が編集可能な 3D アニメを公開。何を直せる？](https://slashmoon.com/blog-voyager-ja.html)
+
+Voyager の制作例で注目したいのは、最初のレンダーの後でシーンのどこまで手を入れられるかです。
+
+公式の説明では GPT‑Ada がコードと 3D ツールを使い、キャラクターや背景、カメラを配置します。メッシュと完成映像を見比べられます。
+カメラだけ少し右に動かしてほしいと頼まれた場合を考えます。シーンが残れば、遮蔽や照明を個別に確認できます。修正に要する時間も比較しましょう。
+発表は一部組織向けの先行提供です。MoliDesk のダウンロード対象には含まれません。手元で始めるなら絵コンテと短いカットから。
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## ja · [Comfy Tatami と Unreal、空き容量と VRAM の違い](https://slashmoon.com/blog-tatami-ja.html)
+
+Comfy は Unreal Engine 5 の中で素材を作る方法を紹介しました。導入前に二種類の容量を確認しましょう。
+
+石壁は凹凸や粗さで見え方が変わります。エディターに結果を戻して調節し、横から光を当てると継ぎ目を確認しやすくなります。
+公式記事ではモデルのダウンロードは約 80 GB。筆者は VRAM 16 GB の RTX 4080 で 512 × 512 の画像をテストしました。前者はディスク、後者はテストした機器の容量です。
+小さなタイルで継ぎ目を見てから解像度を上げます。Unreal 用プラグインは MoliDesk の ComfyUI 画像機能とは別途確認してください。
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## ja · [AMD の llama.cpp ベンチマークを読む方法](https://slashmoon.com/blog-amd-speed-ja.html)
+
+Ryzen と Radeon の公開ダッシュボードを参考にする際、三つの条件を確認します。
+
+内蔵と専用 GPU ではデータの移動方法が違います。同じ機器とバックエンドを優先し、別の機器の結果は目安にします。
+プリフィルは入力を読む速さ、生成は出力を書く速さです。長い報告書は前者、会話では後者の影響を感じやすくなります。
+モデル、量子化、ビルドと開始時の履歴をそろえます。更新前後で同じ文書を処理し、会話が続いた状態でも確認しましょう。
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## ja · [llama.cpp 1.0、今すぐ更新すべき？](https://slashmoon.com/blog-llama-version-ja.html)
+
+開発ライブラリの互換性に関する発表です。安定している PC では何が改善するかを先に確認します。
+
+llama.cpp と ggml の互換性に関わる変更を識別できるようにする発表です。性能比較には b で始まるビルド番号とバックエンドも記録しましょう。
+新しい構造を読み込めない場合や GPU の問題がある場合は修正履歴を確認。古いエンジンと設定を保存します。
+同じ素材で起動、読み込み、生成を比べます。回答の質や普段の作業も確認。上流の公開だけでは全機器の対応は分かりません。
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## ja · [モデルが起動しないとき、RAM・VRAM・CPU のどれを見る？](https://slashmoon.com/blog-load-memory-ja.html)
+
+ダウンロード中なら空きディスク、起動時ならメモリを確認します。回答が遅い場合は CPU と GPU の負荷を見ます。
+
+選定には総容量、起動には空き容量を使います。別のモデルが 10 GB 使用中なら残りは最大 6 GB。5 GB のファイルでもエンジンと会話キャッシュが収まらない場合があります。タスク マネージャーのパフォーマンスで確認します。
+生成中の処理や API 利用者がいないことを確認し、エンジン管理で不要なモデルを停止します。使用量が下がったら再試行します。他のアプリは作業を保存してから閉じます。
+新しい会話で同じ質問を試し、改善するならコンテキストや同時実行数を減らします。CPU の処理が終わるまで待ち、システムのプロセスは終了しないでください。空き容量を確認する起動経路はありますが、必要量を必ず確保できる一括操作はありません。
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## ja · [Mac でローカル LLM を使うときの統合メモリの考え方](https://slashmoon.com/blog-mac-memory-ja.html)
+
+Apple シリコン搭載の 24 GB Mac は 24 GB として計算します。チップと統合メモリだけを入力し、GPU 用に再加算しません。
+
+チップ、帯域幅、エンジン、コンテキストで変わります。「この Mac について」で Pro、Max、Ultra を含む名前を確認します。ここでは容量のみ試算します。
+24 GB 中 6 GB を OS とアプリに使う例なら、残る 18 GB に重み、エンジン、キャッシュが必要です。短文から長文へと試し、アクティビティモニタのメモリプレッシャーとスワップを確認します。
+普段のアプリを開いたまま同じ質問を 3 回試します。画面の切り替えが遅くなれば、まずコンテキストを短くし、次に小さい量子化を試します。Metal は参考値で macOS 版は未提供です。
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## ja · [Linux の AMD GPU には ROCm と Vulkan のどちらを使う？](https://slashmoon.com/blog-amd-linux-ja.html)
+
+まず GPU の型番と Linux のディストリビューションを確認します。容量だけで ROCm の互換性は判断できません。
+
+RX 7900 XT と XTX は別製品です。専用 VRAM は 1 枚分だけ入力し、統合 GPU の共有メモリを二重に数えません。
+AMD の表で GPU、OS、ROCm の版を照合します。載っていない場合はドライバーとエンジンの両方が Vulkan を使えるか確認します。サイトの表示は推定です。
+量子化、コンテキスト、入力を固定します。ウォームアップ後に読み込みと生成を別々に測り、ログで GPU 利用を確認します。試用版は Windows 用で、Linux は容量試算のみです。
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## ja · [RTX 5070 で Mistral 5 Nano を使う時、読む速さと書く速さはどう違う？](https://slashmoon.com/blog-prefill-decode-ja.html)
+
+STRATA v0.2.44 の RTX 5070 では入力 2,385、通常生成 85.3 トークン毎秒。契約書の要約と執筆では見るべき数字が違います。
+
+開発元の IQ3_S、60–64K の長文テストから換算すると、入力8,000トークンで約3.35秒、出力500で約5.86秒。別々の指標で、会話全体の実測ではありません。
+入力500、出力2,000にすると生成の比重が増します。グラフでは版、モデル、量子化、長さ、動作モードを揃えています。別の記録では条件を再確認してください。 用途によって順位が逆転します。入力32,000、出力500トークンなら、表の速度からの推計はAI PRO R9700が18.5秒、Apple M5 Maxが25.4秒です。入力500、出力2,000なら、それぞれ24.7秒、22.5秒です。速度を一定と仮定した概算で、短い入力では実測値が異なる場合があります。
+チャットでは投機的デコードが有効な場合があります。ドラフトモデルやサンプリング設定を記録し、未使用の文書でキャッシュの影響を除きましょう。
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## ja · [Qwen4 35B A3B の Q4_K_M と Q6_K の容量差](https://slashmoon.com/blog-gguf-size-ja.html)
+
+GGUF ファイルの差は 14.18 GiB。ダウンロード前にリビジョンを確認しましょう。
+
+lmstudio-community/Qwen4-35B-A3B-GGUF の Q4_K_M は 33.6 GiB、Q6_K は 47.79 GiB。小さい方なら約 29.7% 削減できます。1 GiB は 1,073,741,824 バイトです。
+両方を保存するとエンジンを除いて 81.39 GiB。実行時はコンテキストキャッシュや OS もメモリを使います。VRAM に収まるかはファイルだけでは判断できません。
+週報から日付、金額、氏名を抽出し、同じ指示と設定で抜けを比べます。サイトごとに集計が異なるダウンロード数は精度の指標にはなりません。
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## ja · [BASALT v0.12.0 に更新する前に測定版を確認](https://slashmoon.com/blog-engine-upgrade-ja.html)
+
+エンジン 11 件を追跡。BASALT は v0.12.0、この RTX 5080 の記録は v0.11.0 です。
+
+Qwen4 35B-A3B の報告は RTX 5080、NVFP4、32K。v0.11.0 は入力 10,293、生成 143.9 トークン毎秒です。他の版は別途測定します。
+旧版と同じモデルを残し、コンテキスト、並列数、サンプリングを固定。準備運転後に各3回測り、中央値と回答の途切れを確認します。 同じ Windows PC の v0.8.0 の平均生成速度は毎秒 316.4 トークンで、v0.11.0 への変化率は -54.5% です。同じ GPU でも RAM が64 GB ではなく128 GB の別の機体では挙動が異なりました。
+新機能を使わない場合でもセキュリティ修正を確認。開発元のリリースと MoliDesk の導入対応は別途ご確認ください。
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## ja · [ComfyUI 更新前に基準画像を残す](https://slashmoon.com/blog-creative-upgrade-ja.html)
+
+アプリ 6 件のリリースから ComfyUI v0.50.0 を例に、制作環境の確認方法を紹介します。
+
+動くワークフローを出力し、モデル、ノードの版、指示、解像度、サンプラー、シードを画像と保存します。 この版はワークフローテンプレートの更新とポータブル版の配布処理の修正を含みます。まず旧グラフ、次に新テンプレートを試します。
+別環境で不足ノードを確認。初回読み込みを別に測り、2枚生成して VRAM のピークと所要時間を記録。シードが同じでも構図や文字を見直します。 顔の一貫性、ノードの不足、1枚あたりの上限時間など、納品の条件を先に決めます。コピーで試してから本番に移行しましょう。
+氏名と数字の入った短い録音で誤字や時刻を照合。音楽なら長さとテンポを揃えます。配布開始だけでは互換性は判断できません。
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## ko · [Windows 로컬 AI 모델 설치와 토큰 비용 없는 추론](https://slashmoon.com/ko.html)
+
+MoliDesk가 PC 사양을 확인하고 모델과 추론 엔진을 준비합니다. 무료 사용이 가능한 모델로 글쓰기와 요약, 이미지 생성을 오프라인에서 시작하세요.
+복사해서 쓸 수 있는 예시입니다. 중국어 시연 결과를 번역해 정리했습니다.
+회의가 끝나면 누가 뭘 해야 할까요?
+금요일에 봄 카탈로그 300부 발행. 린은 수요일 정오까지 최종 원고 제출. 저우는 목요일 퇴근 전 견적 확인. 배송 담당은 미정이고 예산은 재무팀 답변 대기 중. 할 일을 정리하고 담당자가 없는 일은 따로 표시해 줘.
+봄 카탈로그 · 초판 300부
+수요일 정오｜린이 최종 원고 제출
+목요일 퇴근 전｜저우가 견적 확인
+확인 필요｜배송 담당자와 예산 한도
+가족에게 꼭 필요한 내용만 한 번에.
+아래 예약 안내문을 가족에게 보낼 짧은 메시지로 요약해 줘. 모임 시간, 입구, 준비물, 비가 올 때의 계획을 포함하고 원문에 없는 내용은 넣지 마.
+토요일 · 과학관
+오전 9:40｜동문 집합. 10분 초과 지각 시 입장 불가
+준비물｜예약 QR 코드, 학생증, 물병
+우천 시｜2층 별빛홀. 시간과 입구는 동일
+눈 내리는 밤의 작은 기차.
+5초 세로 영상. 눈 덮인 미니어처 마을 창문에 따뜻한 불빛이 보인다. 빨간 증기 기관차가 곡선을 따라 다가오고 하얀 연기가 눈발에 섞인다.
+PC에서 만든 원본 영상
+영상 모델은 별도 다운로드가 필요합니다. GPU 사양과 해당 지역의 라이선스를 확인하세요.
+
+### [회의 녹음을 할 일로](https://slashmoon.com/ko.html#use-minutes)
+Whisper로 녹취한 뒤 로컬 모델로 업무를 정리하세요. 이름과 날짜를 확인하세요.
+업무, 담당자, 기한, 원문을 표로 정리해 줘. 없는 내용은 빈칸으로 남겨 줘.
+[Whisper](https://github.com/openai/whisper)
+
+### [스캔 문서 검색](https://slashmoon.com/ko.html#use-scan)
+OCRmyPDF로 스캔한 PDF에 텍스트를 추가하면 업체명이나 날짜로 청구서를 찾을 수 있습니다.
+복사본에서 언어를 선택하세요. 청구서 번호를 검색하고 원본 금액과 비교하세요.
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [견적서 두 장 비교](https://slashmoon.com/ko.html#use-quotes)
+관련 조항을 붙여 넣고 빠진 비용과 확인할 내용을 찾으세요.
+세금, 배송, 설치, 보증을 비교하고 출처를 인용해 줘. 빠진 내용은 질문으로 정리해 줘.
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [행사 포스터 만들기](https://slashmoon.com/ko.html#use-poster)
+ComfyUI에서 배경을 만들고 편집 도구로 제목을 넣으세요.
+복고풍 여행 포스터, 바다 위 주황빛 일출, 먼 산, 위쪽 여백, 글자 없음.
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [단편 영상에 음악 넣기](https://slashmoon.com/ko.html#use-score)
+ACE-Step 1.5로 여러 템포를 시험하세요. 공개 전 라이선스를 확인하세요.
+이른 아침의 출발, 밝은 어쿠스틱 기타, 부드러운 드럼, 보컬 없이 잔잔한 마무리.
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [튜토리얼에 내레이션 넣기](https://slashmoon.com/ko.html#use-narrate)
+짧은 음성을 로컬에서 합성해 용어 발음과 호흡을 확인하세요.
+모델 스토어를 열고 컴퓨터에 맞는 버전을 골라 설치를 누르세요.
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## ko · [로컬 모델 관리, 추론 엔진 속도 비교와 API 공유](https://slashmoon.com/features-ko.html)
+
+기존 모델을 가져와 입력 처리와 생성 속도를 비교하세요. 엔진 관리부터 내부망에서 로컬 API를 공유하는 방법까지 알아보세요.
+복사해서 쓸 수 있는 예시입니다. 중국어 시연 결과를 번역해 정리했습니다.
+회의가 끝나면 누가 뭘 해야 할까요?
+금요일에 봄 카탈로그 300부 발행. 린은 수요일 정오까지 최종 원고 제출. 저우는 목요일 퇴근 전 견적 확인. 배송 담당은 미정이고 예산은 재무팀 답변 대기 중. 할 일을 정리하고 담당자가 없는 일은 따로 표시해 줘.
+봄 카탈로그 · 초판 300부
+수요일 정오｜린이 최종 원고 제출
+목요일 퇴근 전｜저우가 견적 확인
+확인 필요｜배송 담당자와 예산 한도
+가족에게 꼭 필요한 내용만 한 번에.
+아래 예약 안내문을 가족에게 보낼 짧은 메시지로 요약해 줘. 모임 시간, 입구, 준비물, 비가 올 때의 계획을 포함하고 원문에 없는 내용은 넣지 마.
+토요일 · 과학관
+오전 9:40｜동문 집합. 10분 초과 지각 시 입장 불가
+준비물｜예약 QR 코드, 학생증, 물병
+우천 시｜2층 별빛홀. 시간과 입구는 동일
+눈 내리는 밤의 작은 기차.
+5초 세로 영상. 눈 덮인 미니어처 마을 창문에 따뜻한 불빛이 보인다. 빨간 증기 기관차가 곡선을 따라 다가오고 하얀 연기가 눈발에 섞인다.
+PC에서 만든 원본 영상
+영상 모델은 별도 다운로드가 필요합니다. GPU 사양과 해당 지역의 라이선스를 확인하세요.
+
+## ko · [저녁 메뉴와 나들이, 가족 앨범을 위한 개인 AI](https://slashmoon.com/life-ko.html)
+
+냉장고 재료로 저녁을 준비하고 주말 일정을 짜거나 사진에 짧은 설명을 붙이세요. PC에서 쓸 수 있는 한국어 프롬프트를 제공합니다.
+
+## ko · [회의록과 고객 메일, 주간 보고를 위한 로컬 AI](https://slashmoon.com/work-ko.html)
+
+회의록에서 담당자와 기한을 정리하고 고객 메일과 주간 보고서를 작성하세요. 업무 자료를 PC 안에서 다룰 수 있는 프롬프트입니다.
+
+## ko · [로컬 AI 이미지와 음악 생성, 영상 예시와 자막 제작](https://slashmoon.com/play-ko.html)
+
+ComfyUI 이미지와 영상 생성 샘플, ACE-Step 1.5 음악과 SRT 자막에 필요한 환경 및 모델별 지역 제한을 살펴보세요.
+
+## ko · [내 PC에 맞는 로컬 LLM 메모리와 VRAM 계산기](https://slashmoon.com/hardware-ko.html)
+
+Windows, macOS, Linux를 선택하고 CPU, RAM, GPU, VRAM으로 모델과 엔진을 비교하세요. Apple Silicon은 칩과 통합 메모리만 입력합니다.
+
+## ko · [빠른 설치](https://slashmoon.com/install-ko.html)
+
+PC를 검사하고 모델과 공간을 확인한 뒤 설치하고 대화를 시작하세요.
+중국어 Windows 앱에서 녹화하고 대기 시간을 줄인 51초 영상입니다. 다운로드 시간은 모델 크기와 인터넷 속도에 따라 달라집니다.
+PC 진단 — 한 번의 클릭으로 CPU와 메모리, 그래픽 카드를 확인합니다.
+모델 선택 — 추천과 다운로드 크기를 비교해 CPU에서 실행할 수 있는 경량 모델을 고릅니다.
+한 번에 설치 — 엔진과 모델을 함께 받습니다. 기다리는 동안 질문을 입력하세요.
+자동 설정 — MiniCPM5를 설정하고 로컬 엔진을 시작한 뒤 미리 입력한 질문을 보냅니다.
+답변 확인 — 아이와 캠핑 갈 때 뭘 챙길까요? PC가 목록을 만듭니다. 계속 질문해도 토큰 요금은 없습니다.
+무료 로컬 모델은 토큰 요금이 없습니다. 모델은 별도로 받으며 첫 다운로드에는 인터넷이 필요합니다.
+
+## ko · [자주 묻는 질문](https://slashmoon.com/faq-ko.html)
+
+MoliDesk를 체험하려면 어떻게 하나요? 외장 GPU가 필요한가요? 대화가 클라우드로 전송되나요?
+
+## ko · [로컬 AI로 무엇을 할 수 있나요?](https://slashmoon.com/examples-ko.html)
+
+파일을 PC에 보관한 채 작업합니다. 일부 기능은 별도 도구나 모델이 필요합니다.
+
+## ko · [음악 생성](https://slashmoon.com/music-ko.html)
+
+ACE-Step 1.5에서 10초 길이로 분위기와 빠르기를 시험하세요. 음악 모델은 따로 설치하고 공개 전 권리를 확인하세요.
+
+## ko · [도움말 및 문의](https://slashmoon.com/help-ko.html)
+
+어떤 도움이 필요하세요? 사이트에서 답을 찾습니다. 질문은 기기에만 남습니다.
+
+## ko · [Windows 미리 보기](https://slashmoon.com/download-ko.html)
+
+Windows 10/11 x64 체험판은 모델을 따로 다운로드합니다. 예를 들어 MiniCPM5 2B의 Q4_K_M 파일만 약 1.56 GB입니다. 엔진과 임시 파일 공간도 필요하니 다운로드 전에 앱에서 확인하세요. Mac과 Linux는 현재 웹에서 사양만 확인할 수 있습니다.
+
+## ko · [출시 현황](https://slashmoon.com/verify-ko.html)
+
+Windows 앱은 테스트 중이며 아직 다운로드할 수 없습니다. 사용 영상을 보거나 내 컴퓨터에 맞는 모델을 확인하세요.
+
+## ko · [모델 목록](https://slashmoon.com/models-ko.html)
+
+공식 공개 가중치와 메모리를 아끼는 양자화 버전, 커뮤니티 버전을 전환하세요. 제작자가 무검열로 표시한 호환 파일도 불러올 수 있습니다. 답변은 모델에 따라 다릅니다.
+
+## ko · [공개 평가](https://slashmoon.com/benchmarks-ko.html)
+
+같은 엔진, 양자화, 입력 길이로 비교하세요. 실제 속도는 다를 수 있습니다.
+
+## ko · [아이콘 라이선스](https://slashmoon.com/licenses-ko.html)
+
+아이콘 라이선스 · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## ko · [로컬 AI 뉴스와 모델 및 추론 엔진 가이드](https://slashmoon.com/blog-ko.html)
+
+새 모델과 추론 엔진, 제작 도구가 내 컴퓨터 사용에 어떤 변화를 가져오는지 알아보세요.
+
+## ko · [VRAM 8 GB로 어떤 모델을 돌릴 수 있을까?](https://slashmoon.com/blog-gpu-8gb-ko.html)
+
+RAM 16 GB에 전용 VRAM 8 GB라면 Qwen3 8B Q4_K_M, 전용 GPU 없이 RAM 8 GB라면 MiniCPM5 1B부터 시작하세요.
+
+Windows 작업 관리자의 성능에서 총 메모리와 GPU 전용 메모리를 확인하세요. 공유 메모리를 두 번 더하지 마세요. Apple 칩은 통합 메모리만 입력합니다.
+RAM 16 GB와 VRAM 8 GB를 예로 들어 봅니다. Qwen3 8B Q4_K_M은 약 4.68 GiB입니다. 실행 공간과 8K 캐시를 더하면 약 7.3 GiB입니다. 긴 글을 넣기 전에 여유 공간을 확인하세요.
+잘 아는 문단에서 핵심 세 가지를 추출해 원문과 비교하세요. 긴 문서가 느리면 컨텍스트부터 줄이세요. 외장 GPU 없이 RAM 8 GB라면 MiniCPM5 1B부터 시도해 보세요.
+
+## ko · [로컬 AI는 MoliDesk를 체험하려면 어떻게 하나요? 세 가지 비용](https://slashmoon.com/blog-local-cost-ko.html)
+
+무료 모델로 회의록을 요약할 때 클라우드 할당량은 줄지 않습니다. 기기와 구독료는 따로 확인하세요.
+
+하루 5만 토큰이면 30일에 150만입니다. 무료로 쓸 수 있는 모델을 PC에서 직접 실행한다면 이 요청에 대한 클라우드 API 비용은 0입니다.
+전기와 저장 공간은 필요합니다. 업무에 도입하기 전에 버전별 상업적 이용과 배포, 지역 조건을 확인하세요. MoliDesk는 Windows 미리 보기을 제공합니다.
+메일과 번역을 일주일간 로컬에서 처리한 뒤 종량제 청구서를 비교하세요. 정액 요금은 사용 횟수가 줄었다고 내려가지 않습니다.
+
+## ko · [OpenAI가 공개한 편집 가능한 3D 애니메이션](https://slashmoon.com/blog-voyager-ko.html)
+
+Voyager 공개 사례에서 주목할 부분은 첫 렌더링 이후 장면을 얼마나 수정할 수 있는가입니다.
+
+공식 설명에 따르면 GPT‑Ada는 코드와 3D 도구로 캐릭터와 배경, 카메라를 배치합니다. 메시와 결과 영상을 비교할 수 있습니다.
+고객이 카메라를 오른쪽으로 조금 옮겨 달라고 한다고 생각해 보세요. 장면이 남아 있으면 가려짐과 조명을 개별적으로 확인할 수 있습니다. 수정 시간도 비교해 보세요.
+일부 기관에 조기 제공되는 기능입니다. MoliDesk의 로컬 다운로드 항목이 아닙니다. 직접 시작하려면 스토리보드와 한 장면부터 만들어 보세요.
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## ko · [Comfy Tatami와 Unreal, 디스크와 VRAM 구분하기](https://slashmoon.com/blog-tatami-ko.html)
+
+Comfy는 Unreal Engine 5에서 재질을 제작하는 흐름을 소개했습니다. 두 가지 용량부터 점검하세요.
+
+돌벽은 요철과 거칠기에 따라 다르게 보입니다. 편집기로 결과를 가져와 속성을 조정하고 옆에서 빛을 비춰 이음새를 확인하세요.
+공식 글의 모델 다운로드는 약 80 GB입니다. 작성자는 VRAM 16 GB인 RTX 4080으로 512 × 512 테스트를 했습니다. 첫 숫자는 디스크이고 두 번째는 테스트한 GPU입니다.
+타일 한 장의 이음새를 보고 해상도를 높이세요. Unreal 플러그인은 MoliDesk의 ComfyUI 이미지 도구와 별도로 확인해야 합니다.
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## ko · [AMD용 llama.cpp 벤치마크 읽는 법](https://slashmoon.com/blog-amd-speed-ko.html)
+
+Ryzen과 Radeon의 성능 대시보드를 볼 때 세 가지를 확인하세요.
+
+내장 그래픽과 외장 그래픽의 데이터 전송 방식은 다릅니다. 같은 장치와 백엔드를 먼저 찾고 비슷한 기기의 수치는 참고만 하세요.
+프리필은 입력을 읽는 속도, 생성은 답을 쓰는 속도입니다. 긴 보고서라면 전자가, 대화에서는 후자가 더 크게 느껴집니다.
+모델과 양자화, 빌드, 시작 시 대화 길이를 맞추세요. 빈 채팅의 결과만으로 긴 대화의 성능을 알 수 없습니다. 업데이트 전후에 같은 문서를 시험하세요.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## ko · [llama.cpp 1.0, 바로 업데이트해야 할까요?](https://slashmoon.com/blog-llama-version-ko.html)
+
+이번 발표의 핵심은 개발 라이브러리 호환성입니다. 안정적으로 쓰고 있다면 어떤 문제가 해결되는지 먼저 보세요.
+
+llama.cpp와 ggml의 호환성 변경을 표시하는 방식에 대한 발표입니다. 속도를 비교할 때는 b로 시작하는 빌드 번호와 백엔드도 적어 두세요.
+새 아키텍처를 읽지 못하거나 특정 GPU에 오류가 있다면 수정 내역을 확인합니다. 기존 엔진과 설정을 보관하고 하나씩 바꾸세요.
+같은 문서로 시작과 읽기, 생성 속도를 비교합니다. 답변 품질과 자주 쓰는 기능도 확인하세요. 새 릴리스가 모든 장치의 지원을 뜻하지는 않습니다.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## ko · [모델이 안 열릴 때 RAM, VRAM, CPU 중 무엇을 확인할까?](https://slashmoon.com/blog-load-memory-ko.html)
+
+다운로드가 멈추면 디스크를, 실행 중 오류가 나면 메모리를 먼저 확인하세요. 답변이 느릴 때는 CPU와 GPU 부하를 살펴보세요.
+
+모델을 고를 때는 전체 용량을, 실행할 때는 가용량을 봅니다. 다른 모델이 10 GB를 쓰면 최대 6 GB가 남습니다. 파일이 5 GB여도 엔진과 대화 캐시가 들어갈 자리가 부족할 수 있습니다. 작업 관리자 성능 탭에서 확인하세요.
+생성 작업이나 API 사용자가 없는지 확인하고 엔진 관리에서 유휴 모델을 중지하세요. 사용량이 줄면 다시 시도하세요. 다른 앱은 작업을 저장한 후 닫으세요.
+새 대화에서 같은 질문을 해 보세요. 빨라지면 컨텍스트나 동시 세션 수를 줄이세요. 다른 CPU 작업이 끝날 때까지 기다리고 시스템 프로세스는 종료하지 마세요. 일부 시작 절차는 여유 공간을 확인하지만 필요한 공간을 보장하는 일괄 정리 기능은 없습니다.
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## ko · [Mac에서 로컬 LLM용 통합 메모리를 계산하는 법](https://slashmoon.com/blog-mac-memory-ko.html)
+
+Apple Silicon Mac의 통합 메모리가 24 GB라면 한 번만 입력하세요. GPU 용량을 따로 더하지 않습니다.
+
+칩, 메모리 대역폭, 엔진과 컨텍스트가 모두 영향을 줍니다. 이 Mac에 관하여에서 Pro, Max, Ultra까지 확인하세요. 여기서는 용량만 추정합니다.
+24 GB 중 시스템과 앱이 6 GB를 쓴다고 가정하면 가중치, 엔진, 캐시에 18 GB가 남습니다. 짧은 글에서 긴 문서로 바꿔 가며 활성 상태 보기에서 메모리 압력과 스왑을 확인하세요.
+평소 쓰는 앱을 켠 채 같은 질문을 세 번 해 보세요. 앱 전환이 느려지면 컨텍스트부터 줄이고 더 작은 양자화를 시험하세요. Metal은 참고값이며 macOS 설치 파일은 아직 없습니다.
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## ko · [Linux에서 AMD GPU를 쓸 때 ROCm과 Vulkan 중 무엇을 고를까?](https://slashmoon.com/blog-amd-linux-ko.html)
+
+GPU의 정확한 모델과 Linux 배포판을 확인하세요. VRAM 용량만으로 ROCm 호환성을 알 수 없습니다.
+
+RX 7900 XT와 XTX는 다른 카드입니다. 카드 한 장의 전용 VRAM과 시스템 RAM을 구분하고 내장 그래픽의 공유 메모리는 중복해서 더하지 마세요.
+AMD 표에서 GPU, OS, ROCm 버전을 찾아보세요. 해당 조합이 없으면 드라이버와 엔진 빌드가 모두 Vulkan을 지원하는지 확인하세요. 웹 결과는 추정치입니다.
+모델, 양자화, 컨텍스트, 질문을 고정하세요. 예열 후 입력 처리와 생성을 따로 재고 로그에서 GPU 사용을 확인하세요. 현재 Windows 미리 보기만 제공하며 Linux 결과는 계획용입니다.
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## ko · [RTX 5070에서 Mistral 5 Nano로 긴 글을 읽고 쓰는 속도](https://slashmoon.com/blog-prefill-decode-ko.html)
+
+STRATA v0.2.44의 RTX 5070 기록은 입력 2,385, 일반 생성 85.3 토큰/초입니다. 계약서 요약과 초안 작성에 중요한 지표는 다릅니다.
+
+개발팀의 IQ3_S, 60–64K 긴 입력 테스트를 환산하면 8,000토큰을 읽는 데 약 3.35초, 500토큰을 쓰는 데 약 5.86초입니다. 한 번의 전체 대화 실측은 아닙니다.
+입력 500, 출력 2,000으로 바꾸면 생성 속도의 비중이 커집니다. 그래프는 버전, 모델, 양자화, 컨텍스트와 모드가 같은 조건만 비교합니다. 작업에 따라 순위가 바뀝니다. 표의 속도로 입력 32,000토큰에 출력 500토큰이면 AI PRO R9700는 약 18.5초, Apple M5 Max는 약 25.4초입니다. 입력 500토큰에 출력 2,000토큰으로 바꾸면 각각 약 24.7초와 22.5초입니다. 속도를 일정하게 가정한 추정치라 짧은 입력에서는 달라질 수 있습니다.
+채팅에는 초안 모델을 이용한 추측 디코딩이 적용될 수 있습니다. 설정을 기록하고 처음 읽는 문서로 캐시 영향을 줄이세요.
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## ko · [Qwen4 35B A3B의 Q4_K_M와 Q6_K는 얼마나 차이 날까?](https://slashmoon.com/blog-gguf-size-ko.html)
+
+두 GGUF 파일 차이는 14.18 GiB입니다. 다운로드 전에 리비전을 확인하세요.
+
+lmstudio-community/Qwen4-35B-A3B-GGUF의 Q4_K_M는 33.6 GiB, Q6_K는 47.79 GiB입니다. 작은 파일은 약 29.7%를 절약합니다. 1 GiB는 1,073,741,824바이트입니다.
+둘 다 저장하면 엔진을 제외하고 81.39 GiB입니다. 시스템과 컨텍스트 캐시도 메모리를 쓰므로 파일만 보고 GPU 탑재를 판단하기 어렵습니다.
+같은 주간 보고서에서 날짜와 금액, 이름을 뽑아 보세요. 프롬프트와 설정을 고정해 누락을 비교하세요. 플랫폼별 다운로드 수는 정확도를 보여 주지 않습니다.
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## ko · [BASALT v0.12.0 업데이트 전 테스트 버전 확인](https://slashmoon.com/blog-engine-upgrade-ko.html)
+
+엔진 11개를 추적했습니다. BASALT은 v0.12.0, 이 RTX 5080 기록은 v0.11.0입니다.
+
+Qwen4 35B-A3B 커뮤니티 기록은 RTX 5080, NVFP4, 32K 조건입니다. v0.11.0에서 입력 10,293, 생성 143.9 토큰/초였습니다. 다른 버전은 따로 확인하세요.
+기존 버전과 모델을 보관하고 컨텍스트, 동시 요청 수, 샘플링을 고정하세요. 예열 후 각 3회 측정해 중앙값과 답변 잘림을 비교하세요. 같은 Windows PC에서 v0.8.0의 평균 생성은 초당 316.4토큰이었고 v0.11.0까지 변화율은 -54.5%였습니다. 같은 GPU에 64 GB 대신 128 GB 메모리를 쓴 다른 컴퓨터는 결과가 달랐습니다.
+새 기능이 불필요해도 보안 수정 내역은 확인하세요. 프로젝트 출시와 MoliDesk 설치 지원은 별도입니다.
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## ko · [ComfyUI 업데이트 전에 기준 이미지 남기기](https://slashmoon.com/blog-creative-upgrade-ko.html)
+
+앱 6개의 출시 기록 중 ComfyUI v0.50.0를 예로 기존 작업을 확인합니다.
+
+워크플로를 내보내고 모델, 노드 버전, 프롬프트, 해상도, 샘플러와 시드를 이미지와 함께 저장하세요. 이 버전은 워크플로 템플릿을 업데이트하고 포터블 배포 과정을 수정했습니다. 기존 그래프와 새 템플릿을 따로 시험하세요.
+별도 환경에서 누락된 노드를 확인하세요. 초기 로딩을 따로 재고 두 장을 생성해 최대 VRAM과 장당 시간을 기록하세요. 구도와 글자도 확인하세요. 얼굴 일관성, 누락된 노드, 장당 제한 시간처럼 납품 기준을 정하고 복사본에서 먼저 확인하세요.
+이름과 숫자가 들어간 짧은 녹음으로 오타와 시간을 확인하세요. 음악은 길이와 템포를 고정합니다. 출시만으로 프로젝트 호환성을 알 수 없습니다.
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## de · [Lokale KI auf Windows ohne Tokengebühren](https://slashmoon.com/de.html)
+
+MoliDesk prüft den PC, empfiehlt lokale Modelle und richtet die Engine für Offline-Chats ein.
+Beispielprompts zum Kopieren. Ergebnisse aus einer chinesischen Demo, übersetzt und gekürzt.
+Das Meeting ist vorbei. Wer macht was?
+Der Frühjahrskatalog erscheint Freitag, Auflage 300 Stück. Lin liefert die Endfassung bis Mittwochmittag. Zhe prüft das Angebot bis Donnerstagabend. Versand noch offen, Budget bei der Finanzabteilung. Liste alle Aufgaben und kennzeichne fehlende Zuständigkeiten.
+Frühjahrskatalog · 300 Stück
+Mi., mittags｜Lin liefert die Endfassung
+Do., abends｜Zhe prüft das Angebot
+Offen｜Versand und Budgetobergrenze
+Eine kurze Nachricht für die Familie.
+Fasse die Buchungsbestätigung für den Familienchat zusammen. Nenne Treffpunkt, Uhrzeit, Mitbringsel und Plan bei Regen. Ergänze nichts.
+Samstag · Wissenschaftsmuseum
+09:40 Uhr｜Osteingang. Kein Einlass bei mehr als 10 Minuten Verspätung.
+Mitnehmen｜Buchungs-QR-Code, Schülerausweis und Trinkflasche
+Bei Regen｜Sternensaal im zweiten Stock. Zeit und Eingang bleiben gleich.
+Ein kleiner Zug im Schnee.
+Hochformat, fünf Sekunden. Aus den Fenstern eines verschneiten Miniaturdorfs leuchtet warmes Licht. Eine rote Dampflok fährt um die Kurve auf die Kamera zu. Der Dampf vermischt sich mit den Schneeflocken.
+Lokal erzeugter Originalclip
+Das Videomodell wird separat geladen. Prüfe die GPU-Anforderungen und die Lizenz für deine Region.
+
+### [Aufgaben aus Besprechungen](https://slashmoon.com/de.html#use-minutes)
+Whisper transkribiert die Aufnahme. Ein lokales Modell ordnet Aufgaben zu. Prüfen Sie Namen und Termine.
+Liste Aufgabe, Person, Frist und wörtliches Zitat auf. Fehlende Angaben bleiben leer.
+[Whisper](https://github.com/openai/whisper)
+
+### [Scans durchsuchbar machen](https://slashmoon.com/de.html#use-scan)
+OCRmyPDF ergänzt gescannte PDFs um Text. So finden Sie Rechnungen nach Händler oder Datum.
+Nutzen Sie eine Kopie. Sprache wählen, Rechnungsnummer suchen und Betrag mit dem Scan vergleichen.
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [Zwei Angebote vergleichen](https://slashmoon.com/de.html#use-quotes)
+Fügen Sie die relevanten Klauseln ein und finden Sie Kosten, die im Angebot fehlen.
+Vergleiche Steuern, Versand, Montage und Garantie. Zitiere die Quellen und markiere Lücken.
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [Ein Plakat gestalten](https://slashmoon.com/de.html#use-poster)
+Erstellen Sie den Hintergrund in ComfyUI und ergänzen Sie die Schrift im Layoutprogramm.
+Reiseplakat im Retrolook, oranger Sonnenaufgang am Meer, Berge, oben Platz lassen, ohne Text.
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [Musik für einen Kurzfilm](https://slashmoon.com/de.html#use-score)
+Testen Sie mit ACE-Step 1.5 verschiedene Tempi. Prüfen Sie vor Veröffentlichung die Lizenzen.
+Aufbruch am Morgen, helle Akustikgitarre, sanftes Schlagzeug, instrumental, ruhiges Ende.
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [Eine Anleitung vertonen](https://slashmoon.com/de.html#use-narrate)
+Hören Sie sich einen kurzen Abschnitt an. Prüfen Sie Fachbegriffe und Pausen vor dem Export.
+Öffnen Sie den Modellkatalog. Wählen Sie die passende Version und klicken Sie auf Installieren.
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## de · [KI-Modelle auf Windows installieren](https://slashmoon.com/features-de.html)
+
+Modelle importieren, Engines vergleichen, Updates prüfen und lokale APIs teilen.
+Beispielprompts zum Kopieren. Ergebnisse aus einer chinesischen Demo, übersetzt und gekürzt.
+Das Meeting ist vorbei. Wer macht was?
+Der Frühjahrskatalog erscheint Freitag, Auflage 300 Stück. Lin liefert die Endfassung bis Mittwochmittag. Zhe prüft das Angebot bis Donnerstagabend. Versand noch offen, Budget bei der Finanzabteilung. Liste alle Aufgaben und kennzeichne fehlende Zuständigkeiten.
+Frühjahrskatalog · 300 Stück
+Mi., mittags｜Lin liefert die Endfassung
+Do., abends｜Zhe prüft das Angebot
+Offen｜Versand und Budgetobergrenze
+Eine kurze Nachricht für die Familie.
+Fasse die Buchungsbestätigung für den Familienchat zusammen. Nenne Treffpunkt, Uhrzeit, Mitbringsel und Plan bei Regen. Ergänze nichts.
+Samstag · Wissenschaftsmuseum
+09:40 Uhr｜Osteingang. Kein Einlass bei mehr als 10 Minuten Verspätung.
+Mitnehmen｜Buchungs-QR-Code, Schülerausweis und Trinkflasche
+Bei Regen｜Sternensaal im zweiten Stock. Zeit und Eingang bleiben gleich.
+Ein kleiner Zug im Schnee.
+Hochformat, fünf Sekunden. Aus den Fenstern eines verschneiten Miniaturdorfs leuchtet warmes Licht. Eine rote Dampflok fährt um die Kurve auf die Kamera zu. Der Dampf vermischt sich mit den Schneeflocken.
+Lokal erzeugter Originalclip
+Das Videomodell wird separat geladen. Prüfe die GPU-Anforderungen und die Lizenz für deine Region.
+
+## de · [Private KI für den Alltag](https://slashmoon.com/life-de.html)
+
+Plane Essen und Ausflüge und schreibe Bildtexte mit lokalen Modellen.
+
+## de · [Lokale KI fürs Büro](https://slashmoon.com/work-de.html)
+
+Formuliere Protokolle, Kundenmails und Wochenberichte offline.
+
+## de · [Bilder, Videos und Musik lokal erstellen](https://slashmoon.com/play-de.html)
+
+Entdecke ComfyUI, MiniMax H3 und ACE-Step für deinen PC.
+
+## de · [Welches Sprachmodell läuft auf meinem PC?](https://slashmoon.com/hardware-de.html)
+
+Prüfe CPU, RAM, GPU und VRAM für Windows, Mac oder Linux und vergleiche Kontext und Engines.
+
+## de · [MoliDesk unter Windows installieren](https://slashmoon.com/install-de.html)
+
+Prüfe deinen PC, bestätige Modell und Speicherplatz und starte nach der Installation einen Chat.
+Aufnahme der chinesischen Windows-App mit gekürzten Wartezeiten. Der Film dauert 51 Sekunden. Der Download hängt von Modellgröße und Internetverbindung ab.
+PC prüfen — Ein Klick ermittelt Prozessor, Arbeitsspeicher und Grafikkarte.
+Modell wählen — Vergleiche Vorschläge und Dateigrößen. Hier wählen wir ein kleines Modell für die CPU.
+Installieren — Ein Klick lädt Engine und Modell. Tippe schon während des Downloads deine Frage ein.
+Automatisch einrichten — MoliDesk richtet MiniCPM5 ein, startet die lokale Engine und sendet die wartende Frage.
+Antwort lesen — Was brauchen wir zum Zelten mit Kindern? Der PC schreibt die Packliste. Auch Rückfragen kosten keine Tokengebühren.
+Kostenlose lokale Modelle kosten nichts pro Token. Die Modelle werden separat heruntergeladen. Dafür brauchst du Internet.
+
+## de · [Fragen](https://slashmoon.com/faq-de.html)
+
+Wie kann ich MoliDesk ausprobieren? Brauche ich eine Grafikkarte? Gehen Chats in die Cloud?
+
+## de · [Was kann lokale KI?](https://slashmoon.com/examples-de.html)
+
+Die Dateien bleiben auf Ihrem Rechner. Einige Abläufe erfordern zusätzliche Werkzeuge oder Modelle.
+
+## de · [Musik](https://slashmoon.com/music-de.html)
+
+Teste zehn Sekunden in ACE-Step 1.5. Wähle Stimmung und Tempo. Modell separat installieren und Nutzungsrechte prüfen.
+
+## de · [Hilfe & Kontakt](https://slashmoon.com/help-de.html)
+
+Wie können wir helfen? Lokale Suche in unseren Anleitungen. Deine Frage bleibt auf dem Gerät.
+
+## de · [Windows-Vorschau](https://slashmoon.com/download-de.html)
+
+Die Testversion für Windows 10/11 x64 lädt Modelle separat. MiniCPM5 2B in Q4_K_M belegt allein etwa 1,56 GB. Plane mehr Platz für die Engine und temporäre Dateien ein. Prüfe den Bedarf vor dem Download in der App. Für Mac und Linux gibt es vorerst nur den Webrechner.
+
+## de · [Verfügbarkeit](https://slashmoon.com/verify-de.html)
+
+Die Windows-App wird getestet und steht noch nicht zum Download bereit. Sieh dir die Demo an oder prüfe, welche Modelle auf deinem PC laufen.
+
+## de · [Modellkatalog](https://slashmoon.com/models-de.html)
+
+Wechsle zwischen offenen Gewichten, kompakten Varianten und Anpassungen der Community. Auch kompatible „Uncensored“-Dateien lassen sich importieren.
+
+## de · [Öffentliche Tests](https://slashmoon.com/benchmarks-de.html)
+
+Vergleiche dieselbe Engine, Quantisierung und Eingabelänge. Die Leistung kann abweichen.
+
+## de · [Symbolrechte](https://slashmoon.com/licenses-de.html)
+
+Symbolrechte · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## de · [Lokale KI, neue Modelle und praktische Anleitungen](https://slashmoon.com/blog-de.html)
+
+Welche Modelle und Engines sind neu und was ändert sich für deinen PC? Hier findest du Tests, Anleitungen und Meldungen der Entwickler.
+
+## de · [Welche KI läuft mit 8 GB Grafikspeicher?](https://slashmoon.com/blog-gpu-8gb-de.html)
+
+Bei 16 GB RAM und 8 GB VRAM ist Qwen3 8B Q4_K_M ein möglicher Start. Ein Büro-PC mit nur 8 GB Arbeitsspeicher braucht ein kleineres Modell.
+
+Im Task-Manager unter Leistung stehen Arbeitsspeicher und dedizierter GPU-Speicher getrennt. Geteilten Speicher nicht addieren. Bei Apple Silicon den gemeinsamen Speicher nur einmal zählen.
+Die Datei belegt rund 4,68 GiB. Mit Laufzeit und Cache ergeben sich geschätzt 7,3 GiB. Prüfe die Reserve bei langen Dokumenten und schließe andere GPU-Anwendungen vor dem Test.
+Lass drei Fakten aus einem bekannten Absatz nennen. Scheitern nur lange Anfragen, verkürze zuerst den Kontext. Bei 8 GB RAM ohne eigene GPU starte mit MiniCPM5 1B.
+
+## de · [Ist lokale KI kostenlos? Drei Kosten im Blick](https://slashmoon.com/blog-local-cost-de.html)
+
+Bei einem kostenlosen Modell entstehen lokal keine API-Gebühren. Strom, Programme und laufende Abos solltest du separat prüfen.
+
+50.000 Token am Tag ergeben 1,5 Millionen in 30 Tagen. Auf dem eigenen PC erhöhen diese lokalen Anfragen die Cloud-Rechnung um null Euro.
+Modelle brauchen Platz und der Rechner Strom. Prüfe die Lizenz etwa für Kundenprojekte und Weitergabe. MoliDesk bietet derzeit einen Windows-Test.
+Schreibe und übersetze eine Woche lokal. Vergleiche dann die Rechnungen. Bei einer Pauschale spart geringere Nutzung allein kein Geld.
+
+## de · [OpenAI Voyager und die veränderbare 3D-Szene](https://slashmoon.com/blog-voyager-de.html)
+
+Was passiert, wenn der Kunde nach dem ersten Entwurf eine andere Kameraposition braucht? OpenAIs Beispiel zeigt, warum eine bearbeitbare Szene wichtig ist.
+
+GPT-Ada nutzt Code und 3D-Werkzeuge, um Figuren, Kulissen und Kameras zu platzieren. Die Drahtgitter zeigen, welche Teile einzeln bearbeitbar bleiben.
+Versetze die Kamera ein Stück nach rechts und prüfe verdeckte Objekte und Schatten. Vergleiche bei der Werkzeugwahl auch die Zeit für diese Korrektur.
+OpenAI beschreibt einen frühen Zugang für ausgewählte Organisationen. MoliDesk bietet keinen Download. Beginne lokal mit einem Storyboard und einer kurzen Einstellung.
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## de · [Comfy Tatami in Unreal Engine 5. Wie viel Platz braucht es?](https://slashmoon.com/blog-tatami-de.html)
+
+Texturen in Unreal Engine erfordern Speicher auf dem Laufwerk und auf der GPU. Die zwei Zahlen im Beispiel haben unterschiedliche Aufgaben.
+
+Bei einer Steinwand machen Tiefe und Rauheit einen Unterschied. Im Editor kannst du mit seitlichem Licht Übergänge prüfen.
+Comfy nennt rund 80 GB Modelldownloads. Der Test mit 512 × 512 lief laut Autor auf einer RTX 4080 mit 16 GB VRAM. Das ist keine allgemeine Mindestanforderung.
+Teste Stein oder Holz bei kleiner Auflösung. Das Unreal-Plug-in ist vom ComfyUI-Ablauf in MoliDesk getrennt. Prüfe beide Versionen.
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## de · [AMD und llama.cpp. So liest du die Messwerte](https://slashmoon.com/blog-amd-speed-de.html)
+
+Vergleiche auf dem Ryzen- und Radeon-Dashboard zuerst dieselbe GPU und dasselbe Backend. Danach lohnt sich der Blick auf die Geschwindigkeit.
+
+Integrierte und separate Grafikkarten greifen unterschiedlich auf Speicher zu. Ähnliche Geräte liefern nur einen Anhaltspunkt.
+Prefill ist das Einlesen der Anfrage. Bei langen Berichten zählt es besonders. Für den laufenden Chat ist die Geschwindigkeit neuer Wörter oft spürbarer.
+Vergleiche Modell, Quantisierung und Build sowie den belegten Kontext. Ein leerer Chat ist kein Maß für Runde fünfzig. Teste vor und nach dem Update denselben Absatz.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## de · [llama.cpp 1.0. Lohnt sich das Update?](https://slashmoon.com/blog-llama-version-de.html)
+
+Version 1.0 gibt Entwicklern mehr Orientierung zur Kompatibilität. Für deinen PC zählt, welches Problem die neue Version löst.
+
+llama.cpp und ggml kennzeichnen inkompatible Bibliotheksänderungen. Notiere für Vergleiche auch die Build-Nummer mit b und das Backend.
+Suche nach Hinweisen auf Probleme mit deiner GPU oder einer neuen Architektur. Bewahre alten Pfad und Einstellungen auf. Ändere nur eine Sache gleichzeitig.
+Miss Start, Prefill und Ausgabe mehrmals am selben Dokument und prüfe die Antwort. Eine neue Bibliothek garantiert noch keine Unterstützung in jeder App.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## de · [Modell startet nicht. RAM, VRAM oder CPU prüfen?](https://slashmoon.com/blog-load-memory-de.html)
+
+Bei abgebrochenen Downloads prüfe das Laufwerk, beim Start den Speicher und bei langsamen Antworten die Auslastung von CPU und GPU.
+
+Für die Auswahl zählt die Gesamtkapazität, beim Start der freie Speicher. Belegt ein anderes Modell 10 GB, bleiben höchstens 6 GB. Eine 5-GB-Datei kann samt Engine und Cache zu groß sein. Prüfe im Task-Manager unter Leistung RAM und dedizierten Grafikspeicher.
+Prüfe laufende Antworten und API-Zugriffe. Stoppe ein ungenutztes Modell in der Engine-Verwaltung. Warte, bis die Belegung sinkt. Speichere deine Arbeit, bevor du andere Programme schließt.
+Teste dieselbe Frage in einem neuen Chat. Hilft das, verkürze den Kontext oder reduziere parallele Sitzungen. Warte andere CPU-Aufgaben ab. Beende keine Systemprozesse. Einzelne Startvorgänge prüfen den Speicher. Eine automatische Freigabe mit Erfolgsgarantie gibt es nicht.
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## de · [Lokale KI am Mac. Wie zählt der gemeinsame Speicher?](https://slashmoon.com/blog-mac-memory-de.html)
+
+Bei einem Mac mit Apple Silicon und 24 GB gibst du die 24 GB einmal ein. Addiere keinen weiteren Grafikspeicher.
+
+Chip, Bandbreite, Engine und Kontext beeinflussen das Tempo. Lies unter „Über diesen Mac“ den Chip samt Pro, Max oder Ultra ab. Hier schätzen wir nur die Kapazität.
+Brauchen System und Apps zum Beispiel 6 GB von 24 GB, bleiben 18 GB für Gewichte, Engine und Cache. Teste einen Absatz und dann ein Dokument. Beobachte Speicherdruck und Swap in der Aktivitätsanzeige.
+Lass normale Apps offen und stelle dreimal dieselbe Frage. Wenn der Wechsel zwischen Apps stockt, verkürze erst den Kontext und probiere dann eine kleinere Quantisierung. Metal ist eine Schätzung. Es gibt noch keine macOS-App.
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## de · [AMD-Grafikkarten unter Linux. ROCm oder Vulkan?](https://slashmoon.com/blog-amd-linux-de.html)
+
+Prüfe GPU-Modell und Linux-Distribution. Der Speicher allein sagt wenig über die ROCm-Unterstützung aus.
+
+RX 7900 XT und XTX sind verschiedene Karten. Erfasse den dedizierten Speicher einer Karte getrennt vom RAM. Geteilten Speicher nicht doppelt zählen.
+Gleiche GPU, System und ROCm-Version mit der AMD-Tabelle ab. Fehlt die Kombination, prüfe Vulkan im Treiber und im Engine-Build. Die Website gibt eine Schätzung aus.
+Halte Modell, Quantisierung, Kontext und Anfrage konstant. Miss nach dem Aufwärmen Prefill und Ausgabe getrennt. Prüfe die GPU-Nutzung im Protokoll. Der Test ist für Windows verfügbar, Linux nur als Schätzung.
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## de · [Mistral 5 Nano auf der RTX 5070 beim Lesen und Schreiben](https://slashmoon.com/blog-prefill-decode-de.html)
+
+STRATA v0.2.44 erreicht auf der RTX 5070 beim Einlesen 2.385 und bei normaler Ausgabe 85,3 Token/s. Was zählt für einen langen Vertrag?
+
+Im Test des Projekts mit IQ3_S und 60–64K entsprechen 8.000 Eingabe-Token rund 3,35 Sekunden und 500 Ausgabe-Token 5,86 Sekunden. Das sind zwei getrennte Hochrechnungen.
+Stelle 500 Token Eingabe und 2.000 Ausgabe ein. Jetzt zählt vor allem die Generierung. Das Diagramm hält Version, Modell, Quantisierung, Kontext und Modus konstant. Je nach Aufgabe kehrt sich die Reihenfolge um. Für 32.000 Token Eingabe und 500 Ausgabe ergeben sich aus der Tabelle 18,5 s auf AI PRO R9700 und 25,4 s auf Apple M5 Max. Bei 500 Token Eingabe und 2.000 Ausgabe sind es 24,7 s bzw. 22,5 s. Die Rechnung setzt konstanten Durchsatz voraus. Bei kurzen Eingaben kann er abweichen.
+Ein Entwurfsmodell kann die Ausgabe beschleunigen. Notiere die Sampling-Einstellungen und beginne mit einem unbekannten Dokument, um Cache-Treffer zu vermeiden.
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## de · [Qwen4 35B A3B als Q4_K_M oder Q6_K?](https://slashmoon.com/blog-gguf-size-de.html)
+
+Zwischen den beiden GGUF-Dateien liegen 14,18 GiB. Prüfe zuerst die Revision.
+
+Bei lmstudio-community/Qwen4-35B-A3B-GGUF belegt Q4_K_M 33,6 GiB, Q6_K dagegen 47,79 GiB. Der kleinere Download spart rund 29,7%. Ein GiB entspricht 1.073.741.824 Byte.
+Beide Dateien brauchen zusammen 81,39 GiB ohne Engine. System und Kontext-Cache benötigen zusätzlichen Speicher. Die Dateigröße allein garantiert keinen Platz im VRAM.
+Extrahiere aus einem Wochenbericht Namen, Daten und Beträge. Vergleiche fehlende Angaben bei gleichen Einstellungen. Downloadzahlen der Plattformen messen keine Genauigkeit.
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## de · [Lohnt sich BASALT v0.12.0? Prüfe die Messversion](https://slashmoon.com/blog-engine-upgrade-de.html)
+
+Wir verfolgen 11 Engine-Versionen. Für BASALT gibt es v0.12.0, die Messung auf der RTX 5080 nutzt v0.11.0.
+
+Der Community-Test für Qwen4 35B-A3B verwendet RTX 5080, NVFP4 und 32K. Bei v0.11.0 sind es 10.293 Token/s beim Einlesen und 143,9 bei der Ausgabe. Andere Versionen separat testen.
+Behalte Modell und alte Version. Fixiere Kontext, Parallelität und Sampling. Nach dem Aufwärmen dreimal testen und die Medianwerte sowie abgeschnittene Antworten vergleichen. Mit v0.8.0 lieferte derselbe Windows-PC 316,4 Token/s. Die Änderung zu v0.11.0 betrug -54,5 %. Ein zweiter PC mit derselben GPU und 128 statt 64 GB RAM verhielt sich anders.
+Prüfe Sicherheitskorrekturen, auch wenn du neue Funktionen nicht brauchst. Ob MoliDesk die Version unterstützt, siehst du im Client.
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## de · [Vor dem ComfyUI-Update ein Referenzbild sichern](https://slashmoon.com/blog-creative-upgrade-de.html)
+
+Wir beobachten 6 Apps. Am Beispiel ComfyUI v0.50.0 zeigen wir, wie du alte Projekte prüfst.
+
+Exportiere den funktionierenden Graphen. Sichere Bild, Modell, Knotenversionen, Prompt, Auflösung, Sampler und Seed. Diese Version aktualisiert die Vorlagen und korrigiert den portablen Release-Prozess. Prüfe erst den alten Graphen und dann die neue Vorlage.
+Prüfe fehlende Knoten in einer getrennten Umgebung. Miss den Kaltstart separat. Erzeuge zwei Bilder und notiere VRAM-Spitze und Zeit pro Bild. Prüfe Bildaufbau, Schrift und Gesichter. Lege Kriterien fest, etwa vollständige Knoten, gleiche Gesichter und ein Zeitlimit. Migriere zuerst eine Kopie.
+Vergleiche Namen, Zahlen und Zeitmarken mit einer kurzen Aufnahme. Halte bei Musik Tempo und Dauer konstant. Eine Veröffentlichung garantiert keine Kompatibilität.
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## es · [IA local en Windows sin pagar por token](https://slashmoon.com/es.html)
+
+MoliDesk revisa tu equipo y prepara modelos y motores para conversar sin conexión.
+Ejemplos para copiar. Resultados adaptados de una demostración en chino.
+Terminó la reunión. ¿Quién hace qué?
+El catálogo de primavera sale el viernes. Tirada inicial de 300 ejemplares. Lin entregará el original el miércoles al mediodía. Zhe revisará el presupuesto el jueves al cierre. Falta asignar el envío y Finanzas debe confirmar el límite de gasto. Enumera las tareas y señala las que no tienen responsable.
+Catálogo de primavera · 300 ejemplares
+Miércoles al mediodía｜Lin entrega el original
+Jueves al cierre｜Zhe revisa el presupuesto
+Pendiente｜Responsable del envío y límite de gasto
+Un solo mensaje para toda la familia.
+Resume esta reserva para el chat familiar. Conserva la hora, la entrada, qué llevar y el plan si llueve. No añadas datos.
+Sábado · Museo de ciencias
+9:40｜Entrada este. No se admite un retraso superior a 10 minutos.
+Llevar｜Código QR, tarjeta de estudiante y botella de agua
+Si llueve｜Sala de las estrellas, segundo nivel. Misma hora y entrada.
+Un tren en miniatura bajo la nieve.
+Plano vertical de cinco segundos. Luz cálida en las ventanas de un pueblo en miniatura. Un tren de vapor rojo toma la curva hacia la cámara. El vapor blanco se mezcla con la nieve que cae.
+Clip original generado en local
+El modelo de vídeo se descarga aparte. Comprueba los requisitos de la GPU y la licencia en tu región.
+
+### [De reunión a tareas](https://slashmoon.com/es.html#use-minutes)
+Transcribe el audio con Whisper y pide al modelo local que extraiga compromisos. Comprueba nombres y fechas.
+Indica tarea, responsable, plazo y cita exacta. Deja en blanco los datos ausentes.
+[Whisper](https://github.com/openai/whisper)
+
+### [Buscar en documentos escaneados](https://slashmoon.com/es.html#use-scan)
+OCRmyPDF añade texto a los PDF escaneados. Encuentra facturas por fecha o proveedor.
+Usa una copia, elige el idioma, busca el número y verifica el importe en el original.
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [Comparar presupuestos](https://slashmoon.com/es.html#use-quotes)
+Pega las condiciones relevantes para descubrir gastos excluidos y dudas pendientes.
+Compara impuestos, envío, instalación y garantía. Cita las fuentes y marca lo que falta.
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [Diseñar un cartel](https://slashmoon.com/es.html#use-poster)
+Crea el fondo en ComfyUI y añade el título en un editor de diseño.
+Cartel de viaje retro, amanecer naranja sobre el mar, montañas al fondo, espacio arriba, sin texto.
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [Música para un corto](https://slashmoon.com/es.html#use-score)
+Prueba varios ritmos con ACE-Step 1.5. Revisa las licencias antes de publicar.
+Viaje al amanecer, guitarra acústica alegre, percusión suave, instrumental, final tranquilo.
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [Narrar un tutorial](https://slashmoon.com/es.html#use-narrate)
+Genera una muestra de voz local. Revisa la pronunciación y las pausas antes de exportar.
+Abre el catálogo, elige la versión adecuada para tu equipo y pulsa Instalar.
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## es · [Cómo instalar modelos de IA en Windows](https://slashmoon.com/features-es.html)
+
+Importa modelos, compara motores, actualiza y comparte una API local.
+Ejemplos para copiar. Resultados adaptados de una demostración en chino.
+Terminó la reunión. ¿Quién hace qué?
+El catálogo de primavera sale el viernes. Tirada inicial de 300 ejemplares. Lin entregará el original el miércoles al mediodía. Zhe revisará el presupuesto el jueves al cierre. Falta asignar el envío y Finanzas debe confirmar el límite de gasto. Enumera las tareas y señala las que no tienen responsable.
+Catálogo de primavera · 300 ejemplares
+Miércoles al mediodía｜Lin entrega el original
+Jueves al cierre｜Zhe revisa el presupuesto
+Pendiente｜Responsable del envío y límite de gasto
+Un solo mensaje para toda la familia.
+Resume esta reserva para el chat familiar. Conserva la hora, la entrada, qué llevar y el plan si llueve. No añadas datos.
+Sábado · Museo de ciencias
+9:40｜Entrada este. No se admite un retraso superior a 10 minutos.
+Llevar｜Código QR, tarjeta de estudiante y botella de agua
+Si llueve｜Sala de las estrellas, segundo nivel. Misma hora y entrada.
+Un tren en miniatura bajo la nieve.
+Plano vertical de cinco segundos. Luz cálida en las ventanas de un pueblo en miniatura. Un tren de vapor rojo toma la curva hacia la cámara. El vapor blanco se mezcla con la nieve que cae.
+Clip original generado en local
+El modelo de vídeo se descarga aparte. Comprueba los requisitos de la GPU y la licencia en tu región.
+
+## es · [IA privada para el día a día](https://slashmoon.com/life-es.html)
+
+Organiza cenas, paseos y fotos familiares con IA local.
+
+## es · [IA local para el trabajo](https://slashmoon.com/work-es.html)
+
+Convierte notas en tareas, correos e informes sin conexión.
+
+## es · [Crear imágenes, vídeos y música en tu PC](https://slashmoon.com/play-es.html)
+
+Explora ComfyUI, MiniMax H3 y ACE-Step para proyectos locales.
+
+## es · [¿Qué modelo de IA puede ejecutar mi PC?](https://slashmoon.com/hardware-es.html)
+
+Compara modelos y motores según CPU, RAM, GPU y VRAM en Windows, Mac y Linux.
+
+## es · [Instalación](https://slashmoon.com/install-es.html)
+
+Analiza el PC, confirma el modelo y el espacio disponible, instala y empieza a chatear.
+Grabación de la aplicación de Windows en chino con las esperas acortadas. El vídeo dura 51 segundos. La descarga depende del tamaño del modelo y de tu conexión.
+Analizar el PC — Un clic detecta el procesador, la memoria y la tarjeta gráfica.
+Elegir modelo — Compara las recomendaciones y el tamaño de descarga. Aquí elegimos un modelo ligero para CPU.
+Instalar en un clic — Descarga el motor y el modelo juntos. Escribe tu pregunta mientras esperas.
+Ajuste automático — MoliDesk configura MiniCPM5, inicia el motor local y envía la pregunta pendiente.
+Leer la respuesta — ¿Qué llevamos de camping con niños? El PC prepara la lista. Sigue preguntando sin pagar por token.
+Los modelos locales gratuitos no cobran por token. Se descargan aparte y la primera descarga requiere internet.
+
+## es · [Preguntas](https://slashmoon.com/faq-es.html)
+
+¿Cómo puedo probar MoliDesk? ¿Necesito una tarjeta gráfica dedicada? ¿Se envían mis chats a la nube?
+
+## es · [¿Qué puedes hacer con IA local?](https://slashmoon.com/examples-es.html)
+
+Los archivos se quedan en tu equipo. Algunas tareas requieren herramientas o modelos adicionales.
+
+## es · [Crear música con ACE-Step 1.5](https://slashmoon.com/music-es.html)
+
+Prueba diez segundos en ACE-Step 1.5. Elige ambiente y ritmo. Instala el modelo aparte y verifica los derechos de uso.
+
+## es · [Ayuda y contacto](https://slashmoon.com/help-es.html)
+
+¿Cómo podemos ayudarte? Busca en las guías. Tu pregunta se queda en tu equipo.
+
+## es · [Vista previa para Windows](https://slashmoon.com/download-es.html)
+
+La versión de prueba para Windows 10/11 x64 descarga los modelos aparte. MiniCPM5 2B en Q4_K_M ocupa unos 1,56 GB. Reserva espacio adicional para el motor y los archivos temporales. Comprueba los requisitos antes de descargar. En Mac y Linux solo está disponible la calculadora web.
+
+## es · [Disponibilidad](https://slashmoon.com/verify-es.html)
+
+La aplicación para Windows está en pruebas y aún no se puede descargar. Mira la demo o comprueba qué modelos admite tu equipo.
+
+## es · [Catálogo de modelos locales](https://slashmoon.com/models-es.html)
+
+Alterna entre pesos abiertos, versiones cuantizadas y ajustes de la comunidad. Importa archivos compatibles marcados como «Uncensored».
+
+## es · [Evaluaciones públicas](https://slashmoon.com/benchmarks-es.html)
+
+Compara el mismo motor, cuantización y longitud de entrada. La velocidad varía.
+
+## es · [Licencias de iconos](https://slashmoon.com/licenses-es.html)
+
+Licencias de iconos · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## es · [Noticias de IA local, modelos y guías prácticas](https://slashmoon.com/blog-es.html)
+
+Nuevos modelos, motores de inferencia y herramientas creativas. Qué cambia para tu equipo y cómo aprovecharlo.
+
+## es · [¿Qué IA funciona con 8 GB de VRAM?](https://slashmoon.com/blog-gpu-8gb-es.html)
+
+Con 16 GB de RAM y 8 GB de VRAM puedes empezar por Qwen3 8B Q4_K_M. Si esos 8 GB son la memoria total del PC, conviene un modelo menor.
+
+En Rendimiento del Administrador de tareas consulta la RAM total y la memoria dedicada de la GPU. No sumes la compartida. En Apple Silicon cuenta la memoria unificada una vez.
+Los pesos ocupan unos 4,68 GiB. Con el motor y la caché para 8K de contexto, el cálculo ronda los 7,3 GiB. Comprueba el margen antes de cargar documentos largos.
+Pide tres datos de un párrafo conocido y compruébalos. Cierra programas que usen la gráfica si falla la carga. Si solo fallan textos largos, acorta el contexto. Con 8 GB de RAM sin gráfica dedicada, prueba MiniCPM5 1B.
+
+## es · [¿Es gratis la IA local? Tres costes distintos](https://slashmoon.com/blog-local-cost-es.html)
+
+Resumir con un modelo gratuito local no consume saldo de la nube. El equipo, el software y las suscripciones tienen costes independientes.
+
+50.000 tokens al día suman 1,5 millones en 30 días. Al procesarlos en tu PC con un modelo gratuito, esas solicitudes añaden cero a tu factura de API.
+Los archivos ocupan espacio y el PC usa electricidad. Revisa las condiciones comerciales, territoriales y de distribución. MoliDesk ofrece una prueba para Windows.
+Prueba una semana de borradores y traducciones locales. Compara facturas y revisa dónde sigues necesitando la nube. Una tarifa fija no baja por usarla menos.
+
+## es · [OpenAI Voyager y la escena 3D que puedes retocar](https://slashmoon.com/blog-voyager-es.html)
+
+Mover la cámara después de enseñar un primer borrador puede resultar más útil que generar otra toma desde cero. El ejemplo de OpenAI permite ver por qué.
+
+GPT-Ada utiliza código y herramientas 3D para situar personajes, decorados y cámaras. Las mallas muestran qué elementos se pueden modificar.
+Mueve la cámara a la derecha y observa qué objetos quedan ocultos. Ajusta la luz aparte y mide cuánto tarda esa revisión al comparar herramientas.
+OpenAI describe un acceso temprano para organizaciones seleccionadas. MoliDesk no ofrece este modelo. En local, empieza por un guion gráfico y una toma corta.
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## es · [Comfy Tatami en Unreal Engine 5. Disco y VRAM](https://slashmoon.com/blog-tatami-es.html)
+
+El flujo de creación de materiales en Unreal Engine necesita dos presupuestos de memoria. Conviene distinguirlos antes de descargar.
+
+La profundidad y rugosidad de una pared cambian su aspecto al mover la luz. En el editor puedes localizar las juntas con luz lateral.
+Comfy habla de unos 80 GB de descargas. El autor probó 512 × 512 con una RTX 4080 de 16 GB de VRAM. La primera cifra corresponde al disco y la segunda a la tarjeta probada.
+Prueba una piedra o una tabla antes de subir la resolución. El complemento de Unreal es independiente del flujo de ComfyUI en MoliDesk. Revisa ambas versiones.
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## es · [Cómo leer las pruebas de llama.cpp en AMD](https://slashmoon.com/blog-amd-speed-es.html)
+
+El panel de Ryzen y Radeon compara lectura y generación. Busca primero tu dispositivo y el mismo backend.
+
+Una gráfica integrada accede a los datos de forma distinta a una dedicada. Un resultado cercano solo es orientativo.
+Prefill mide la lectura de la entrada. Importa con informes largos. En conversación suele notarse más la generación de palabras nuevas.
+Iguala modelo, cuantización y compilación. Una conversación vacía no predice el turno cincuenta. Repite el mismo texto antes y después de actualizar.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## es · [llama.cpp 1.0, ¿actualizar ahora?](https://slashmoon.com/blog-llama-version-es.html)
+
+La versión de la biblioteca aclara compatibilidades para desarrolladores. Si tu instalación funciona, identifica qué problema resuelve el cambio.
+
+Los responsables de llama.cpp y ggml explican cómo indican cambios incompatibles. Apunta también la compilación con prefijo b y el backend para comparar pruebas.
+Consulta las notas si falla una arquitectura o tu GPU tiene un error conocido. Guarda la ruta y los ajustes anteriores. Cambia una sola variable.
+Compara arranque, lectura y generación con el mismo documento. Repite y revisa la respuesta. Publicar una biblioteca no garantiza soporte inmediato en cada aplicación.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## es · [El modelo no arranca. ¿Reviso RAM, VRAM o CPU?](https://slashmoon.com/blog-load-memory-es.html)
+
+Si se interrumpe la descarga, mira el disco. Si falla al abrir, mira la memoria. Si responde despacio, comprueba la carga de CPU y GPU.
+
+Elige modelo por capacidad total, pero comprueba la disponible al iniciar. Si otro modelo ocupa 10 GB, quedan como máximo 6 GB. Un archivo de 5 GB con motor y caché puede superar ese margen. Mira Rendimiento en el Administrador de tareas.
+Comprueba que no haya respuestas en curso ni usuarios de la API. Detén el modelo inactivo desde la gestión de motores. Espera a que baje el uso y vuelve a probar. Guarda tu trabajo antes de cerrar otras aplicaciones.
+Repite la pregunta en un chat nuevo. Si mejora, reduce el contexto o las sesiones paralelas. Espera a que terminen otras tareas de CPU. Evita cerrar procesos del sistema. Algunos inicios comprueban los recursos. Ninguna limpieza garantiza espacio suficiente.
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## es · [Cómo calcular la memoria unificada de un Mac para IA local](https://slashmoon.com/blog-mac-memory-es.html)
+
+Si tu Mac con Apple Silicon tiene 24 GB, introdúcelos una sola vez junto al chip. No añadas otra partida para la gráfica.
+
+Influyen chip, ancho de banda, motor y contexto. Busca el nombre completo en Acerca de este Mac, incluido Pro, Max o Ultra. Solo se estima la capacidad.
+Si el sistema y las aplicaciones usan 6 de 24 GB, quedarían 18 GB para pesos, motor y caché. Prueba con un párrafo y luego un documento. Observa la presión de memoria y el intercambio en Monitor de Actividad.
+Mantén tus aplicaciones habituales abiertas y repite tres veces la pregunta. Si cambiar de aplicación cuesta, reduce primero el contexto y después la cuantización. Metal es una referencia. Todavía no hay instalador de macOS.
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## es · [¿ROCm o Vulkan para una GPU AMD en Linux?](https://slashmoon.com/blog-amd-linux-es.html)
+
+Comprueba la gráfica y la distribución Linux exactas. La VRAM no basta para saber si ROCm funciona.
+
+RX 7900 XT y XTX son tarjetas distintas. Introduce la VRAM dedicada de una sola tarjeta y la RAM por separado. No dupliques la memoria compartida.
+Busca GPU, sistema y versión de ROCm en la tabla de AMD. Si no aparece la combinación, revisa si el controlador y el motor admiten Vulkan. La web solo ofrece una estimación.
+Fija modelo, cuantización, contexto y pregunta. Tras calentar, mide lectura y generación por separado. Comprueba el uso de GPU en el registro. La prueba es para Windows. Linux solo permite estimar.
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## es · [Leer y escribir con Mistral 5 Nano en una RTX 5070](https://slashmoon.com/blog-prefill-decode-es.html)
+
+Con STRATA v0.2.44, la RTX 5070 lee 2385 tokens/s y genera 85,3 en modo normal. ¿Qué importa al resumir un contrato?
+
+El proyecto probó IQ3_S con una entrada de 60–64K. A ese ritmo, leer 8.000 tokens llevaría 3,35 segundos y generar 500 unos 5,86 segundos. Son dos fases estimadas por separado.
+Cambia a 500 tokens de entrada y 2.000 de salida. Ahora pesa más la generación. El gráfico mantiene versión, modelo, cuantización, contexto y modo. El orden se invierte según la tarea. Con 32 000 tokens de entrada y 500 de salida, la tabla permite estimar 18,5 s en AI PRO R9700 y 25,4 s en Apple M5 Max. Con 500 de entrada y 2000 de salida, los tiempos serían 24,7 s y 22,5 s, respectivamente. Se supone una velocidad constante que puede variar con entradas cortas.
+Un modelo auxiliar puede acelerar la generación. Anota el modo y el muestreo. Empieza con un texto nuevo para evitar que la caché altere el resultado.
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## es · [¿Q4_K_M o Q6_K para Qwen4 35B A3B?](https://slashmoon.com/blog-gguf-size-es.html)
+
+Estos dos archivos GGUF difieren en 14,18 GiB. Comprueba la revisión antes de elegir.
+
+En lmstudio-community/Qwen4-35B-A3B-GGUF, Q4_K_M ocupa 33,6 GiB y Q6_K ocupa 47,79 GiB. Con el pequeño descargas aproximadamente un 29,7% menos. Un GiB equivale a 1.073.741.824 bytes.
+Juntos suman 81,39 GiB sin el motor. El sistema y la caché también usan memoria. El tamaño por sí solo no garantiza que quepan en la GPU.
+Extrae fechas, importes y nombres de un informe con los mismos parámetros. Compara las omisiones. Las descargas de cada plataforma no indican precisión.
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## es · [¿Conviene actualizar a BASALT v0.12.0?](https://slashmoon.com/blog-engine-upgrade-es.html)
+
+Seguimos 11 versiones de motores. BASALT publicó v0.12.0, mientras que esta prueba con RTX 5080 usó v0.11.0.
+
+El informe de Qwen4 35B-A3B usa RTX 5080, NVFP4 y 32K. Para v0.11.0 indica 10.293 tokens/s de entrada y 143,9 de salida. Mide aparte otras versiones.
+Conserva los pesos y la versión anterior. Fija contexto, concurrencia y muestreo. Tras el calentamiento haz tres pruebas, compara medianas y busca respuestas incompletas. En el mismo PC Windows, v0.8.0 generó 316,4 tokens/s de media. El cambio a v0.11.0 fue del -54,5 %. Otro equipo con la misma GPU y 128 GB de RAM en lugar de 64 se comportó de forma distinta.
+Comprueba las correcciones de seguridad aunque no uses las novedades. Consulta la compatibilidad en MoliDesk.
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## es · [Guarda una imagen de referencia antes de actualizar ComfyUI](https://slashmoon.com/blog-creative-upgrade-es.html)
+
+Entre las 6 aplicaciones analizadas, usamos ComfyUI v0.50.0 para comprobar proyectos en curso.
+
+Exporta el flujo que funciona. Conserva imagen, modelo, versiones de nodos, instrucción, resolución, muestreador y semilla. Esta versión actualiza las plantillas y corrige la publicación portátil. Prueba primero el grafo anterior y luego la plantilla nueva.
+En otro entorno revisa los nodos. Mide el arranque aparte. Genera dos imágenes y anota el pico de memoria y el tiempo por imagen. Compara encuadre, texto y caras. Define criterios de entrega como caras coherentes, nodos completos y un tiempo máximo por imagen. Migra primero una copia.
+Guarda una grabación con nombres y cifras. Revisa errores y tiempos. Para música fija duración y tempo. Una versión publicada no garantiza compatibilidad.
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## fr · [IA locale sous Windows sans frais par jeton](https://slashmoon.com/fr.html)
+
+MoliDesk vérifie votre PC et installe modèles et moteurs pour discuter hors ligne.
+Exemples à copier. Résultats adaptés d’une démonstration en chinois.
+La réunion est finie. Qui fait quoi ?
+Le catalogue de printemps sort vendredi, tirage de 300 exemplaires. Lin remet la version finale mercredi midi. Zhe vérifie le devis jeudi soir au plus tard. Personne pour la livraison. Budget en attente de validation. Liste les tâches et signale celles sans responsable.
+Catalogue de printemps · 300 exemplaires
+Mercredi midi｜Lin remet la version finale
+Jeudi soir｜Zhe vérifie le devis
+À préciser｜Responsable de la livraison et budget maximal
+Un message pour toute la famille.
+Résume la réservation ci-dessous pour ma famille. Garde l’heure, l’entrée, les affaires à prendre et le programme en cas de pluie. N’invente rien.
+Samedi · Musée des sciences
+9 h 40｜Entrée est. Pas d’accès au-delà de 10 minutes de retard.
+À prendre｜Code QR, carte d’élève et gourde
+En cas de pluie｜Salle des étoiles, 2ᵉ niveau. Même heure et même entrée.
+Un petit train dans la nuit enneigée.
+Plan vertical de cinq secondes. Les fenêtres d’un village miniature diffusent une lumière chaude. Un train rouge à vapeur prend un virage vers la caméra. La vapeur blanche se mêle à la neige.
+Clip original créé en local
+Modèle vidéo à télécharger séparément. Vérifiez les exigences graphiques et la licence de votre région.
+
+### [Du compte rendu aux tâches](https://slashmoon.com/fr.html#use-minutes)
+Transcrivez la réunion avec Whisper. Faites relever les engagements par le modèle local, puis vérifiez les noms et les dates.
+Indique la tâche, le responsable, la date et la citation exacte. Laisse les cases inconnues vides.
+[Whisper](https://github.com/openai/whisper)
+
+### [Rechercher dans des scans](https://slashmoon.com/fr.html#use-scan)
+OCRmyPDF ajoute une couche de texte aux PDF numérisés. Retrouvez les factures par date ou fournisseur.
+Travaillez sur une copie. Choisissez la langue, recherchez le numéro puis vérifiez le montant sur le scan.
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [Comparer deux devis](https://slashmoon.com/fr.html#use-quotes)
+Collez les clauses utiles pour identifier les exclusions et les points à éclaircir.
+Compare taxes, livraison, installation et garantie. Cite chaque source et signale les informations manquantes.
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [Créer une affiche](https://slashmoon.com/fr.html#use-poster)
+Générez un fond dans ComfyUI et ajoutez le titre dans votre outil de mise en page.
+Affiche de voyage rétro, soleil orange sur la mer, montagnes au loin, espace en haut, sans texte.
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [Sonoriser un court métrage](https://slashmoon.com/fr.html#use-score)
+Testez plusieurs tempos avec ACE-Step 1.5. Vérifiez les licences avant diffusion.
+Départ matinal, guitare acoustique lumineuse, batterie douce, instrumental, fin calme.
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [Enregistrer une voix off](https://slashmoon.com/fr.html#use-narrate)
+Écoutez un court essai de synthèse locale et vérifiez la prononciation et les pauses.
+Ouvrez le catalogue, choisissez la version adaptée à votre ordinateur et cliquez sur Installer.
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## fr · [Installer des modèles d’IA sous Windows](https://slashmoon.com/features-fr.html)
+
+Importez des fichiers, comparez les moteurs et partagez votre API locale.
+Exemples à copier. Résultats adaptés d’une démonstration en chinois.
+La réunion est finie. Qui fait quoi ?
+Le catalogue de printemps sort vendredi, tirage de 300 exemplaires. Lin remet la version finale mercredi midi. Zhe vérifie le devis jeudi soir au plus tard. Personne pour la livraison. Budget en attente de validation. Liste les tâches et signale celles sans responsable.
+Catalogue de printemps · 300 exemplaires
+Mercredi midi｜Lin remet la version finale
+Jeudi soir｜Zhe vérifie le devis
+À préciser｜Responsable de la livraison et budget maximal
+Un message pour toute la famille.
+Résume la réservation ci-dessous pour ma famille. Garde l’heure, l’entrée, les affaires à prendre et le programme en cas de pluie. N’invente rien.
+Samedi · Musée des sciences
+9 h 40｜Entrée est. Pas d’accès au-delà de 10 minutes de retard.
+À prendre｜Code QR, carte d’élève et gourde
+En cas de pluie｜Salle des étoiles, 2ᵉ niveau. Même heure et même entrée.
+Un petit train dans la nuit enneigée.
+Plan vertical de cinq secondes. Les fenêtres d’un village miniature diffusent une lumière chaude. Un train rouge à vapeur prend un virage vers la caméra. La vapeur blanche se mêle à la neige.
+Clip original créé en local
+Modèle vidéo à télécharger séparément. Vérifiez les exigences graphiques et la licence de votre région.
+
+## fr · [Une IA privée au quotidien](https://slashmoon.com/life-fr.html)
+
+Préparez vos repas, sorties et albums avec des modèles locaux.
+
+## fr · [IA locale au bureau](https://slashmoon.com/work-fr.html)
+
+Transformez les notes de réunion en tâches, courriels et rapports hors ligne.
+
+## fr · [Créer images, films et musique sur PC](https://slashmoon.com/play-fr.html)
+
+Découvrez ComfyUI, MiniMax H3 et ACE-Step pour vos créations locales.
+
+## fr · [Quel modèle d’IA pour mon ordinateur ?](https://slashmoon.com/hardware-fr.html)
+
+Comparez modèles, moteurs et contexte selon le CPU, la RAM, le GPU et la VRAM sous Windows, Mac ou Linux.
+
+## fr · [Installer MoliDesk sur Windows](https://slashmoon.com/install-fr.html)
+
+Analysez votre PC, vérifiez le modèle et l’espace, puis installez et discutez.
+Application Windows en chinois. Les temps d’attente ont été raccourcis. La vidéo dure 51 secondes. La durée du téléchargement dépend du débit et de la taille du modèle.
+Analyser le PC — Un clic suffit pour identifier le processeur, la mémoire et la carte graphique.
+Choisir le modèle — Comparez les suggestions et leur taille. Ici, on choisit un modèle léger qui tourne sur le processeur.
+Installer en un clic — Téléchargez le moteur et le modèle ensemble. Saisissez votre question pendant ce temps.
+Réglage automatique — MoliDesk configure MiniCPM5, démarre le moteur local et envoie la question en attente.
+Lire la réponse — Que faut-il emporter au camping avec des enfants ? Le PC dresse la liste. Poursuivez sans frais par jeton.
+Les modèles locaux gratuits ne coûtent rien par jeton. Le premier téléchargement du modèle, séparé de l’application, nécessite Internet.
+
+## fr · [Questions](https://slashmoon.com/faq-fr.html)
+
+Comment essayer MoliDesk ? Faut-il une carte graphique dédiée ? Mes discussions partent-elles en ligne ?
+
+## fr · [Que faire avec l’IA locale ?](https://slashmoon.com/examples-fr.html)
+
+Vos fichiers restent sur votre ordinateur. Certains usages nécessitent des outils ou modèles distincts.
+
+## fr · [Musique](https://slashmoon.com/music-fr.html)
+
+Testez dix secondes dans ACE-Step 1.5. Choisissez ambiance et tempo. Installez le modèle à part et vérifiez les droits.
+
+## fr · [Aide et contact](https://slashmoon.com/help-fr.html)
+
+Comment vous aider ? Recherche locale dans nos guides. Votre question reste sur cet appareil.
+
+## fr · [Aperçu Windows](https://slashmoon.com/download-fr.html)
+
+La version d’essai Windows 10/11 x64 télécharge les modèles à part. MiniCPM5 2B en Q4_K_M occupe à lui seul environ 1,56 Go. Vérifiez dans l’application l’espace à prévoir pour le moteur et les fichiers temporaires. Sur Mac et Linux, seul le simulateur web est disponible.
+
+## fr · [Disponibilité](https://slashmoon.com/verify-fr.html)
+
+L’application Windows est en phase de test et le téléchargement n’est pas encore ouvert. Regardez la démo ou vérifiez quels modèles conviennent à votre ordinateur.
+
+## fr · [Catalogue](https://slashmoon.com/models-fr.html)
+
+Passez des poids ouverts aux versions quantifiées ou adaptées par la communauté. Importez les fichiers compatibles étiquetés « Uncensored ».
+
+## fr · [Évaluations publiques](https://slashmoon.com/benchmarks-fr.html)
+
+Comparez à moteur, quantification et longueur d’entrée identiques. Le débit peut varier.
+
+## fr · [Licences des icônes](https://slashmoon.com/licenses-fr.html)
+
+Licences des icônes · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## fr · [Actualités de l’IA locale, modèles et guides pratiques](https://slashmoon.com/blog-fr.html)
+
+Sorties de modèles, moteurs et outils créatifs. Décryptage des nouveautés et de leurs effets sur votre ordinateur.
+
+## fr · [Quelle IA avec 8 Go de mémoire vidéo ?](https://slashmoon.com/blog-gpu-8gb-fr.html)
+
+Avec 16 Go de RAM et 8 Go de VRAM, essayez Qwen3 8B Q4_K_M. Si les 8 Go désignent toute la mémoire du PC, commencez plus petit.
+
+Dans Performances du Gestionnaire des tâches, relevez la RAM totale et la mémoire dédiée du GPU. Évitez d’ajouter la mémoire partagée. Sur Apple Silicon, comptez une fois la mémoire unifiée.
+Les poids occupent environ 4,68 Gio. Avec le moteur et le cache pour un contexte de 8K, comptez près de 7,3 Gio. Vérifiez la marge disponible avant un gros document.
+Demandez trois faits tirés d’un passage connu et vérifiez-les. Si le chargement échoue, fermez les logiciels utilisant le GPU. Si seuls les textes longs posent problème, réduisez le contexte. Avec 8 Go de RAM sans carte dédiée, essayez MiniCPM5 1B.
+
+## fr · [L’IA locale est-elle gratuite ? Trois coûts à distinguer](https://slashmoon.com/blog-local-cost-fr.html)
+
+Résumer un document en local avec un modèle gratuit ne consomme aucun crédit en ligne. Matériel, logiciel et abonnements restent à examiner.
+
+À raison de 50 000 jetons par jour, vous en utilisez 1,5 million en 30 jours. Traités sur votre PC avec un modèle gratuit, ils ajoutent zéro à la facture d’API.
+Les fichiers occupent le disque et le PC consomme de l’électricité. Vérifiez les droits commerciaux, territoriaux et de redistribution. MoliDesk propose un essai Windows.
+Pendant une semaine, rédigez et traduisez en local. Comparez les factures et les usages restants. Un forfait ne baisse pas automatiquement si vous l’utilisez moins.
+
+## fr · [OpenAI Voyager et la scène 3D modifiable](https://slashmoon.com/blog-voyager-fr.html)
+
+Un client demande de déplacer la caméra après une première projection. La démonstration d’OpenAI montre l’intérêt de garder une scène modifiable.
+
+GPT-Ada exploite du code et des outils 3D pour placer décors, personnages et caméras. Les maillages révèlent les éléments encore modifiables.
+Déplacez le point de vue vers la droite et examinez les objets cachés. Ajustez séparément l’éclairage. Chronométrez cette révision pour comparer les outils.
+OpenAI décrit un accès anticipé pour certaines organisations. MoliDesk ne propose pas ce téléchargement. En local, commencez par un découpage et un plan court.
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## fr · [Comfy Tatami sous Unreal Engine 5. Disque ou VRAM ?](https://slashmoon.com/blog-tatami-fr.html)
+
+Le flux de création de matériaux dans Unreal Engine demande deux types de mémoire. Distinguez-les avant de télécharger.
+
+Relief et rugosité modifient l’aspect d’un mur de pierre selon la lumière. Dans l’éditeur, un éclairage rasant aide à repérer les raccords.
+Comfy évoque environ 80 Go de modèles à télécharger. L’auteur rapporte un essai en 512 × 512 sur une RTX 4080 avec 16 Go de VRAM. Cette carte illustre un essai précis.
+Testez pierre ou bois avant de monter en résolution. Le module Unreal est distinct du flux ComfyUI de MoliDesk. Vérifiez les versions des deux outils.
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## fr · [Lire les tests de llama.cpp sur AMD](https://slashmoon.com/blog-amd-speed-fr.html)
+
+Le tableau Ryzen et Radeon compare la lecture du texte et sa génération. Recherchez en priorité le même matériel et le même moteur de calcul.
+
+Une puce intégrée et une carte dédiée accèdent aux données différemment. Une référence proche reste indicative.
+Le préremplissage mesure la lecture de votre demande. Il compte pour un rapport long. En discussion, on perçoit souvent davantage le débit de génération.
+Comparez modèle, quantification et compilation identiques. Un échange vide prédit mal la cinquantième réponse. Testez le même texte avant et après mise à jour.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## fr · [llama.cpp 1.0, faut-il passer à la nouvelle version ?](https://slashmoon.com/blog-llama-version-fr.html)
+
+La bibliothèque clarifie la compatibilité pour les développeurs. Sur un PC stable, commencez par identifier le problème à résoudre.
+
+Les responsables de llama.cpp et ggml précisent comment signaler les changements incompatibles. Pour vos tests, notez aussi le numéro de compilation préfixé par b et le moteur utilisé.
+Consultez les notes si une architecture ne charge pas ou si votre carte a un défaut connu. Conservez le chemin et les réglages précédents. Ne changez qu’un élément.
+Mesurez démarrage, lecture et génération sur le même document. Répétez et relisez. Une nouvelle bibliothèque ne garantit pas sa prise en charge dans chaque application.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## fr · [Le modèle ne démarre pas. RAM, VRAM ou processeur ?](https://slashmoon.com/blog-load-memory-fr.html)
+
+Si le téléchargement s’arrête, vérifiez le disque. Au démarrage, vérifiez la mémoire. En cas de lenteur, examinez la charge du processeur et du GPU.
+
+Le choix dépend de la capacité totale, le lancement de la mémoire disponible. Si un autre modèle prend 10 Go, il reste au maximum 6 Go. Un fichier de 5 Go avec moteur et cache peut dépasser ce budget. Consultez Performances du Gestionnaire des tâches.
+Vérifiez les réponses en cours et les utilisateurs de l’API. Arrêtez le modèle inactif dans la gestion des moteurs. Attendez que la mémoire se libère. Enregistrez vos travaux avant de fermer d’autres logiciels.
+Reposez la question dans une nouvelle discussion. Si cela aide, réduisez le contexte ou les sessions parallèles. Laissez finir les autres calculs. Ne fermez pas les processus système. Certains démarrages vérifient les ressources. Aucun nettoyage ne garantit une capacité suffisante.
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## fr · [Comment compter la mémoire unifiée d’un Mac pour l’IA ?](https://slashmoon.com/blog-mac-memory-fr.html)
+
+Sur un Mac à puce Apple doté de 24 Go, comptez ces 24 Go une seule fois. La partie graphique utilise la même mémoire.
+
+Puce, bande passante, moteur et contexte influent sur la vitesse. Relevez le nom complet dans À propos de ce Mac, y compris Pro, Max ou Ultra. Seule la capacité est estimée ici.
+Si le système et les applications prennent 6 Go sur 24, il resterait 18 Go pour poids, moteur et cache. Essayez un paragraphe puis un document. Suivez la pression mémoire et le swap dans Moniteur d’activité.
+Gardez vos applications ouvertes et répétez une question trois fois. Si le passage entre applications ralentit, réduisez le contexte puis la taille des poids. Metal reste une estimation. Aucun installateur macOS n’est disponible.
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## fr · [GPU AMD sous Linux, choisir ROCm ou Vulkan ?](https://slashmoon.com/blog-amd-linux-fr.html)
+
+Identifiez la carte exacte et la distribution Linux. La quantité de VRAM ne suffit pas à déterminer la compatibilité avec ROCm.
+
+Les RX 7900 XT et XTX sont différentes. Saisissez séparément la mémoire dédiée d’une carte et la RAM. Ne comptez pas deux fois la mémoire partagée.
+Consultez le tableau AMD pour la carte, le système et la version ROCm. Si la combinaison manque, vérifiez Vulkan dans le pilote et la compilation du moteur. Le site propose une estimation.
+Fixez modèle, quantification, contexte et question. Après préchauffage, mesurez lecture et génération séparément. Vérifiez l’usage du GPU dans le journal. L’essai concerne Windows, Linux reste une estimation.
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## fr · [Mistral 5 Nano sur RTX 5070, quelle vitesse en lecture et en rédaction ?](https://slashmoon.com/blog-prefill-decode-fr.html)
+
+Avec STRATA v0.2.44, la RTX 5070 lit 2 385 jetons/s et en génère 85,3 en mode standard. Que regarder pour résumer un contrat ?
+
+Sur la base du test du projet en IQ3_S avec une entrée de 60–64K, lire 8 000 jetons prendrait 3,35 secondes et en produire 500 environ 5,86 secondes. Les phases sont estimées séparément.
+Essayez une entrée de 500 jetons et une sortie de 2 000. La génération pèse alors davantage. Le graphique garde les mêmes version, modèle, quantification, contexte et mode. Le classement s’inverse selon la tâche. Pour 32 000 tokens en entrée et 500 en sortie, le tableau donne environ 18,5 s sur AI PRO R9700 et 25,4 s sur Apple M5 Max. Avec 500 en entrée et 2 000 en sortie, on obtient respectivement 24,7 s et 22,5 s. Le calcul suppose un débit constant qui peut varier avec des entrées courtes.
+Un modèle auxiliaire peut accélérer le décodage. Notez le mode et l’échantillonnage. Utilisez un texte inédit pour éviter les effets du cache.
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## fr · [Qwen4 35B A3B en Q4_K_M ou Q6_K, quelle différence ?](https://slashmoon.com/blog-gguf-size-fr.html)
+
+Ces fichiers GGUF ont un écart de 14,18 Gio. Vérifiez la révision avant de télécharger.
+
+Dans lmstudio-community/Qwen4-35B-A3B-GGUF, Q4_K_M occupe 33,6 Gio et Q6_K atteint 47,79 Gio. Le petit fichier réduit le volume de 29,7 % environ. Un Gio vaut 1 073 741 824 octets.
+Les deux fichiers demandent 81,39 Gio hors moteur. Le système et le cache prennent aussi de la mémoire. La taille seule ne garantit pas le chargement en mémoire vidéo.
+Extrayez les noms, dates et montants d’un compte rendu, à paramètres identiques. Comparez les omissions. Les téléchargements sur chaque plateforme ne mesurent pas la précision.
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## fr · [Passer à BASALT v0.12.0 ? Vérifiez la version testée](https://slashmoon.com/blog-engine-upgrade-fr.html)
+
+Nous suivons 11 versions de moteurs. Pour BASALT, la publication est v0.12.0 et ce test sur RTX 5080 utilise v0.11.0.
+
+Pour Qwen4 35B-A3B, la communauté indique RTX 5080, NVFP4 et 32K. Sous v0.11.0, on lit 10 293 jetons/s en entrée et 143,9 en sortie. Les autres versions demandent un autre test.
+Conservez l’ancienne version et les poids. Fixez le contexte, les requêtes simultanées et l’échantillonnage. Après préchauffage, comparez les médianes de trois essais et les réponses tronquées. Sur le même PC Windows, v0.8.0 produisait 316,4 jetons/s en moyenne, soit une variation de -54,5 % vers v0.11.0. Un second PC avec la même carte et 128 Go de RAM au lieu de 64 a réagi autrement.
+Même si la nouveauté est secondaire, vérifiez les correctifs de sécurité. Consultez MoliDesk pour la compatibilité réelle.
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## fr · [Gardez une image de référence avant de mettre à jour ComfyUI](https://slashmoon.com/blog-creative-upgrade-fr.html)
+
+Sur 6 applications suivies, prenons ComfyUI v0.50.0 pour tester un projet existant.
+
+Exportez le graphe fonctionnel. Conservez l’image, le modèle, les versions des nœuds, la consigne, la résolution, l’échantillonneur et la graine. Cette version actualise les modèles de flux et corrige la publication portable. Comparez l’ancien graphe et le nouveau modèle séparément.
+Dans un environnement séparé, vérifiez les nœuds. Mesurez le démarrage à part. Générez deux images et notez le pic de mémoire vidéo et le temps par image. Examinez cadrage, texte et visages. Définissez des critères de livraison, comme la fidélité des visages, la présence des nœuds et le temps par image. Migrez d’abord une copie.
+Gardez un court enregistrement avec des noms et des chiffres. Vérifiez transcription et horodatage. En musique, fixez durée et tempo. La sortie du logiciel ne garantit pas la compatibilité.
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
+
+## pt · [IA local no Windows sem pagar por token](https://slashmoon.com/pt.html)
+
+O MoliDesk verifica seu PC e instala modelos e motores para conversar sem internet.
+Exemplos para copiar. Resultados adaptados de uma demonstração em chinês.
+A reunião terminou. Quem faz o quê?
+O catálogo de primavera sai na sexta, com 300 exemplares. Lin entrega o texto final até quarta ao meio-dia. Zhe confere a cotação até quinta no fim do dia. Falta definir o envio e o financeiro vai confirmar o limite. Liste as tarefas e destaque as que estão sem responsável.
+Catálogo de primavera · 300 exemplares
+Quarta ao meio-dia｜Lin entrega o texto final
+Quinta no fim do dia｜Zhe confere a cotação
+Pendente｜Responsável pelo envio e limite de gastos
+Um recado para o grupo da família.
+Resuma a reserva abaixo para a família. Mantenha horário, entrada, o que levar e o plano para chuva. Não acrescente informações.
+Sábado · Museu de ciências
+9h40｜Entrada leste. Não é permitido atraso superior a 10 minutos.
+Levar｜QR code da reserva, carteira de estudante e garrafa de água
+Com chuva｜Salão das Estrelas, segundo andar. Mesmo horário e entrada.
+Um trenzinho na noite de neve.
+Vídeo vertical de cinco segundos. Luz quente nas janelas de uma vila em miniatura. Uma locomotiva vermelha a vapor faz a curva em direção à câmera. A fumaça branca se mistura à neve.
+Clipe original gerado no PC
+O modelo de vídeo é baixado à parte. Confira os requisitos da GPU e a licença na sua região.
+
+### [Da reunião às tarefas](https://slashmoon.com/pt.html#use-minutes)
+Transcreva com Whisper e peça ao modelo local que liste compromissos. Confira nomes e datas.
+Liste tarefa, responsável, prazo e citação exata. Deixe em branco o que não foi informado.
+[Whisper](https://github.com/openai/whisper)
+
+### [Pesquisar documentos digitalizados](https://slashmoon.com/pt.html#use-scan)
+O OCRmyPDF adiciona texto a PDFs digitalizados. Encontre faturas por fornecedor ou data.
+Use uma cópia. Selecione o idioma, pesquise o número e confira o valor na imagem original.
+[OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF)
+
+### [Comparar orçamentos](https://slashmoon.com/pt.html#use-quotes)
+Cole as condições relevantes para identificar despesas excluídas e dúvidas.
+Compare impostos, frete, instalação e garantia. Cite as fontes e marque lacunas.
+[llama.cpp](https://github.com/ggml-org/llama.cpp)
+
+### [Criar um cartaz](https://slashmoon.com/pt.html#use-poster)
+Gere o fundo no ComfyUI. Adicione o título no editor de design.
+Cartaz de viagem retrô, sol laranja sobre o mar, montanhas ao fundo, espaço em cima, sem texto.
+[ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+### [Trilha para um curta](https://slashmoon.com/pt.html#use-score)
+Experimente ritmos com ACE-Step 1.5. Confira as licenças antes de publicar.
+Partida pela manhã, violão alegre, percussão suave, instrumental e final tranquilo.
+[ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5)
+
+### [Narrar um tutorial](https://slashmoon.com/pt.html#use-narrate)
+Ouça uma amostra da voz gerada localmente. Confira a pronúncia e as pausas.
+Abra o catálogo, escolha a versão adequada para o computador e clique em Instalar.
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
+
+## pt · [Instalar modelos de IA no Windows](https://slashmoon.com/features-pt.html)
+
+Importe arquivos, compare motores e compartilhe sua API local.
+Exemplos para copiar. Resultados adaptados de uma demonstração em chinês.
+A reunião terminou. Quem faz o quê?
+O catálogo de primavera sai na sexta, com 300 exemplares. Lin entrega o texto final até quarta ao meio-dia. Zhe confere a cotação até quinta no fim do dia. Falta definir o envio e o financeiro vai confirmar o limite. Liste as tarefas e destaque as que estão sem responsável.
+Catálogo de primavera · 300 exemplares
+Quarta ao meio-dia｜Lin entrega o texto final
+Quinta no fim do dia｜Zhe confere a cotação
+Pendente｜Responsável pelo envio e limite de gastos
+Um recado para o grupo da família.
+Resuma a reserva abaixo para a família. Mantenha horário, entrada, o que levar e o plano para chuva. Não acrescente informações.
+Sábado · Museu de ciências
+9h40｜Entrada leste. Não é permitido atraso superior a 10 minutos.
+Levar｜QR code da reserva, carteira de estudante e garrafa de água
+Com chuva｜Salão das Estrelas, segundo andar. Mesmo horário e entrada.
+Um trenzinho na noite de neve.
+Vídeo vertical de cinco segundos. Luz quente nas janelas de uma vila em miniatura. Uma locomotiva vermelha a vapor faz a curva em direção à câmera. A fumaça branca se mistura à neve.
+Clipe original gerado no PC
+O modelo de vídeo é baixado à parte. Confira os requisitos da GPU e a licença na sua região.
+
+## pt · [IA privada para o dia a dia](https://slashmoon.com/life-pt.html)
+
+Organize refeições, passeios e fotos com modelos locais.
+
+## pt · [IA local no trabalho](https://slashmoon.com/work-pt.html)
+
+Transforme notas de reunião em tarefas, e-mails e relatórios offline.
+
+## pt · [Criar imagens, vídeos e música no PC](https://slashmoon.com/play-pt.html)
+
+Explore ComfyUI, MiniMax H3 e ACE-Step para projetos locais.
+
+## pt · [Qual modelo de IA roda no meu PC?](https://slashmoon.com/hardware-pt.html)
+
+Compare modelos, motores e contexto por CPU, RAM, GPU e VRAM no Windows, Mac ou Linux.
+
+## pt · [Instalação](https://slashmoon.com/install-pt.html)
+
+Verifique o PC, confirme o modelo e o espaço, instale e inicie a conversa.
+Gravação do aplicativo para Windows em chinês, com esperas reduzidas. O vídeo dura 51 segundos. O download depende da conexão e do tamanho do modelo.
+Analisar o PC — Um clique identifica o processador, a memória e a placa de vídeo.
+Escolher o modelo — Compare as recomendações e os tamanhos dos arquivos. Aqui escolhemos um modelo leve para CPU.
+Instalar em um clique — Baixe o motor e o modelo juntos. Digite a pergunta enquanto espera.
+Ajuste automático — O MoliDesk configura o MiniCPM5, inicia o motor local e envia a pergunta pendente.
+Ler a resposta — O que levar para acampar com crianças? O PC cria a lista. Continue a conversa sem pagar por token.
+Modelos locais gratuitos não cobram por token. O modelo é baixado separadamente e o primeiro download exige internet.
+
+## pt · [Dúvidas](https://slashmoon.com/faq-pt.html)
+
+Como experimentar o MoliDesk? Preciso de placa de vídeo dedicada? Minhas conversas vão para a nuvem?
+
+## pt · [O que posso fazer com IA local?](https://slashmoon.com/examples-pt.html)
+
+Os arquivos ficam no seu computador. Algumas tarefas exigem ferramentas ou modelos extras.
+
+## pt · [Criar música com ACE-Step 1.5](https://slashmoon.com/music-pt.html)
+
+Teste dez segundos no ACE-Step 1.5. Escolha ritmo e clima. Instale o modelo à parte e confira os direitos.
+
+## pt · [Ajuda e contato](https://slashmoon.com/help-pt.html)
+
+Como podemos ajudar? Pesquise nos guias. A pergunta fica neste dispositivo.
+
+## pt · [Prévia para Windows](https://slashmoon.com/download-pt.html)
+
+A versão de teste para Windows 10/11 x64 baixa os modelos à parte. Só o MiniCPM5 2B em Q4_K_M ocupa cerca de 1,56 GB. Deixe espaço extra para o mecanismo e arquivos temporários. Confira no aplicativo antes de baixar. No Mac e no Linux, apenas a estimativa pela web está disponível.
+
+## pt · [Disponibilidade](https://slashmoon.com/verify-pt.html)
+
+O aplicativo para Windows está em teste e ainda não está disponível para download. Veja a demonstração ou consulte os modelos compatíveis com seu computador.
+
+## pt · [Catálogo de modelos locais](https://slashmoon.com/models-pt.html)
+
+Alterne entre pesos abertos, versões quantizadas e ajustes da comunidade. Importe arquivos compatíveis com a etiqueta “Uncensored”.
+
+## pt · [Avaliações públicas](https://slashmoon.com/benchmarks-pt.html)
+
+Compare usando o mesmo motor, quantização e tamanho de entrada. A velocidade varia.
+
+## pt · [Licenças de ícones](https://slashmoon.com/licenses-pt.html)
+
+Licenças de ícones · @lobehub/icons-static-svg · MIT License · LobeHub
+
+## pt · [Notícias de IA local, modelos e guias práticos](https://slashmoon.com/blog-pt.html)
+
+Novos modelos, motores de inferência e ferramentas criativas. Veja o que muda no seu computador e como aproveitar.
+
+## pt · [Qual IA roda com 8 GB de VRAM?](https://slashmoon.com/blog-gpu-8gb-pt.html)
+
+Com 16 GB de RAM e 8 GB de VRAM, experimente o Qwen3 8B Q4_K_M. Se os 8 GB forem a memória total do PC, comece com um modelo menor.
+
+Em Desempenho no Gerenciador de Tarefas, veja a RAM total e a memória dedicada da GPU. Evite somar a memória compartilhada. No Apple Silicon, conte a memória unificada uma vez.
+Os pesos ocupam cerca de 4,68 GiB. Com o motor e o cache para 8K de contexto, a estimativa chega a 7,3 GiB. Confira a margem antes de carregar documentos longos.
+Peça três fatos de um parágrafo conhecido e confira cada resposta. Feche outros programas que usam a GPU se a carga falhar. Se apenas textos longos falharem, reduza o contexto. Com 8 GB de RAM sem placa dedicada, tente MiniCPM5 1B.
+
+## pt · [IA local é grátis? Três custos diferentes](https://slashmoon.com/blog-local-cost-pt.html)
+
+Resumir com um modelo local gratuito não consome créditos na nuvem. Equipamento, programas e assinaturas são despesas separadas.
+
+50 mil tokens por dia somam 1,5 milhão em 30 dias. Processados no seu PC com um modelo gratuito, eles acrescentam zero à conta de API.
+O PC usa energia e os arquivos ocupam espaço. Verifique condições comerciais, regionais e de distribuição. O MoliDesk oferece um teste para Windows.
+Passe uma semana escrevendo e traduzindo localmente. Compare faturas e veja quando ainda precisa da nuvem. Uma mensalidade fixa não cai só porque você usa menos.
+
+## pt · [OpenAI Voyager e a cena 3D que aceita mudanças](https://slashmoon.com/blog-voyager-pt.html)
+
+O cliente quer mudar a posição da câmera depois da primeira versão. A demonstração da OpenAI mostra o valor de uma cena editável.
+
+O GPT-Ada usa código e ferramentas 3D para posicionar personagens, cenários e câmeras. As malhas mostram quais partes ainda podem ser alteradas.
+Mova a câmera para a direita e confira quais objetos ficam escondidos. Ajuste a luz em separado. Ao comparar ferramentas, meça o tempo dessa revisão.
+A OpenAI descreve acesso antecipado para organizações selecionadas. O MoliDesk não oferece esse download. Para criar localmente, comece com um roteiro visual e uma tomada curta.
+[openai.com](https://openai.com/index/animating-worlds/)
+
+## pt · [Comfy Tatami no Unreal Engine 5. Disco e VRAM](https://slashmoon.com/blog-tatami-pt.html)
+
+O fluxo de criação de materiais no Unreal Engine exige dois tipos de memória. Veja a diferença antes do download.
+
+Profundidade e rugosidade alteram a aparência de uma parede de pedra conforme a luz se move. No editor, luz lateral ajuda a encontrar emendas.
+A Comfy cita cerca de 80 GB de modelos para baixar. O autor relata um teste de 512 × 512 em uma RTX 4080 com 16 GB de VRAM. O primeiro valor indica disco e o segundo descreve a placa usada.
+Teste pedra ou madeira antes de aumentar a resolução. O plugin Unreal é separado do fluxo ComfyUI do MoliDesk. Confira as versões.
+[blog.comfy.org](https://blog.comfy.org/p/build-highly-detailed-worlds-with)
+
+## pt · [Como ler os testes de llama.cpp em placas AMD](https://slashmoon.com/blog-amd-speed-pt.html)
+
+O painel de Ryzen e Radeon compara leitura e geração. Procure primeiro o mesmo dispositivo e o mesmo backend.
+
+Gráficos integrados e placas dedicadas acessam dados de maneiras diferentes. Um resultado parecido serve só de referência.
+Prefill mede a leitura da entrada. Faz diferença em relatórios longos. Em uma conversa, a geração de novas palavras costuma ser mais perceptível.
+Compare modelo, quantização e compilação iguais. Uma conversa vazia diz pouco sobre a resposta cinquenta. Repita o texto antes e depois da atualização.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench)
+
+## pt · [llama.cpp 1.0, vale atualizar agora?](https://slashmoon.com/blog-llama-version-pt.html)
+
+A versão da biblioteca esclarece a compatibilidade para desenvolvedores. Em um PC estável, descubra qual problema a atualização resolve.
+
+Os responsáveis pelo llama.cpp e ggml explicam como sinalizam mudanças incompatíveis. Anote também a compilação com prefixo b e o backend para comparar resultados.
+Veja as notas se uma arquitetura não carregar ou se houver um erro conhecido na sua GPU. Guarde o caminho e os ajustes anteriores. Altere um item por vez.
+Compare inicialização, leitura e geração com o mesmo documento. Repita e confira a resposta. Uma biblioteca nova não garante suporte imediato em cada aplicativo.
+[huggingface.co](https://huggingface.co/blog/ggml-org/llama-cpp-v1)
+
+## pt · [O modelo não abre. Verifico RAM, VRAM ou CPU?](https://slashmoon.com/blog-load-memory-pt.html)
+
+Se o download parou, verifique o disco. Se o erro aparece ao abrir, confira a memória. Para respostas lentas, veja a carga da CPU e da GPU.
+
+Escolha pela capacidade total e confira o espaço disponível ao iniciar. Se outro modelo usa 10 GB, sobram no máximo 6 GB. Um arquivo de 5 GB pode passar disso com motor e cache. Confira Desempenho no Gerenciador de Tarefas.
+Confira se há respostas em andamento ou usuários da API. Pare o modelo ocioso na gestão de motores. Espere o uso cair e tente de novo. Salve seu trabalho antes de fechar outros programas.
+Repita a pergunta em um novo chat. Se melhorar, reduza o contexto ou as sessões simultâneas. Aguarde as outras tarefas da CPU. Não encerre processos do sistema. Alguns fluxos verificam recursos, mas nenhuma limpeza garante memória suficiente.
+[learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/support-tools-task-manager)
+
+## pt · [Como calcular a memória unificada do Mac para IA local](https://slashmoon.com/blog-mac-memory-pt.html)
+
+Em um Mac com Apple Silicon e 24 GB, informe esses 24 GB uma única vez. A GPU usa a mesma memória.
+
+Chip, largura de banda, motor e contexto afetam o desempenho. Confira o nome completo em Sobre Este Mac, incluindo Pro, Max ou Ultra. Aqui só estimamos capacidade.
+Se sistema e aplicativos usam 6 dos 24 GB, sobrariam 18 GB para pesos, motor e cache. Teste um parágrafo e depois um documento. Observe pressão da memória e swap no Monitor de Atividade.
+Mantenha seus aplicativos abertos e repita uma pergunta três vezes. Se trocar de aplicativo ficar lento, reduza o contexto e depois o tamanho dos pesos. Metal é uma estimativa. Ainda não há instalador para macOS.
+[support.apple.com](https://support.apple.com/guide/activity-monitor/view-memory-usage-actmntr1004/mac)
+
+## pt · [ROCm ou Vulkan para GPU AMD no Linux?](https://slashmoon.com/blog-amd-linux-pt.html)
+
+Confira o modelo exato da placa e a distribuição Linux. Só a VRAM não revela se a configuração funciona com ROCm.
+
+RX 7900 XT e XTX são placas diferentes. Informe a memória dedicada de uma placa e a RAM separadamente. Não conte a memória compartilhada duas vezes.
+Busque GPU, sistema e versão do ROCm na tabela da AMD. Se a combinação não aparecer, confira se o driver e a compilação do motor aceitam Vulkan. O site oferece uma estimativa.
+Fixe modelo, quantização, contexto e pergunta. Após o aquecimento, meça leitura e geração separadamente. Veja o uso da GPU no registro. O teste é para Windows. Linux oferece apenas estimativas.
+[rocm.docs.amd.com](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
+
+## pt · [Leitura e escrita com Mistral 5 Nano na RTX 5070](https://slashmoon.com/blog-prefill-decode-pt.html)
+
+Com STRATA v0.2.44, a RTX 5070 lê 2.385 tokens/s e gera 85,3 no modo normal. O que pesa ao resumir um contrato?
+
+O projeto testou IQ3_S com entrada de 60–64K. Nesse ritmo, ler 8.000 tokens levaria 3,35 segundos e gerar 500 cerca de 5,86 segundos. São estimativas de fases separadas.
+Mude a entrada para 500 e a saída para 2.000 tokens. A geração passa a pesar mais. O gráfico mantém versão, modelo, quantização, contexto e modo. A ordem se inverte conforme a tarefa. Com 32.000 tokens de entrada e 500 de saída, a tabela indica cerca de 18,5 s em AI PRO R9700 e 25,4 s em Apple M5 Max. Com 500 de entrada e 2.000 de saída, as estimativas passam a 24,7 s e 22,5 s, respectivamente. O cálculo pressupõe velocidade constante, que pode variar com entradas curtas.
+Um modelo auxiliar pode acelerar a geração. Anote o modo e a amostragem. Use um documento novo para evitar a influência do cache.
+2026-12-29
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[omlx.ai](https://omlx.ai/benchmarks/performance/jj6m5x9i)
+[omlx.ai](https://omlx.ai/benchmarks/performance/fei1xf3y)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ng6t4rzh)
+[omlx.ai](https://omlx.ai/benchmarks/performance/ohi9hjgy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/da5hwy5r)
+[omlx.ai](https://omlx.ai/benchmarks/performance/51ch0rn3)
+[omlx.ai](https://omlx.ai/benchmarks/performance/vwq2c1b0)
+[omlx.ai](https://omlx.ai/benchmarks/performance/g94dvdgm)
+[omlx.ai](https://omlx.ai/benchmarks/performance/u5nvh2hy)
+[omlx.ai](https://omlx.ai/benchmarks/performance/uhuedc81)
+
+## pt · [Qwen4 35B A3B em Q4_K_M ou Q6_K?](https://slashmoon.com/blog-gguf-size-pt.html)
+
+A diferença entre esses arquivos GGUF é de 14,18 GiB. Confira a revisão antes de baixar.
+
+Em lmstudio-community/Qwen4-35B-A3B-GGUF, Q4_K_M ocupa 33,6 GiB e Q6_K ocupa 47,79 GiB. O menor reduz o download em cerca de 29,7%. Um GiB equivale a 1.073.741.824 bytes.
+Juntos ocupam 81,39 GiB sem o mecanismo. Sistema e cache também usam memória. O tamanho sozinho não garante que tudo caiba na GPU.
+Extraia nomes, datas e valores de um relatório usando os mesmos parâmetros. Compare as omissões. Downloads por plataforma não medem precisão.
+2026-12-29
+[huggingface.co](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-GGUF/tree/bfb8d610311d828f233e15a756c7e99210ec1bf2)
+[huggingface.co](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/beca70cfdea28322e3ed11e224848936fb0ccfc6)
+[huggingface.co](https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF/tree/c181855e2e10ac7816ca32f4fd423f497733721a)
+[huggingface.co](https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/tree/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733)
+[huggingface.co](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896)
+[huggingface.co](https://huggingface.co/lmstudio-community/Inkling-2-Mini-GGUF/tree/23c938b028945d4b0fa9f71fb603b5cd1a683e71)
+
+## pt · [Vale atualizar para BASALT v0.12.0?](https://slashmoon.com/blog-engine-upgrade-pt.html)
+
+Acompanhamos 11 versões de mecanismos. A versão publicada do BASALT é v0.12.0, mas o teste na RTX 5080 usou v0.11.0.
+
+O relato sobre Qwen4 35B-A3B usa RTX 5080, NVFP4 e 32K. Em v0.11.0 foram 10.293 tokens/s de entrada e 143,9 de saída. Meça outras versões separadamente.
+Guarde os pesos e a versão antiga. Fixe contexto, simultaneidade e amostragem. Após o aquecimento faça três testes, compare medianas e confira respostas cortadas. No mesmo PC Windows, v0.8.0 gerou em média 316,4 tokens/s. A variação até v0.11.0 foi de -54,5%. Outra máquina com a mesma GPU e 128 GB de RAM em vez de 64 se comportou de outro modo.
+Confira correções de segurança mesmo se não usar a novidade. Veja no MoliDesk quais versões são compatíveis.
+2026-12-29
+[github.com](https://github.com/jesdga95/basalt/issues/4175)
+[github.com](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)
+[github.com](https://github.com/incoai/splash/releases/tag/1.9.3)
+[github.com](https://github.com/jesdga95/basalt/releases/tag/v0.12.0)
+[github.com](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.6)
+[github.com](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+[github.com](https://github.com/Niko1221/Strata/releases/tag/v0.2.44)
+[github.com](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+[github.com](https://github.com/lemonade-sdk/lemonade/releases/tag/v2026.52.0)
+[github.com](https://github.com/sgl-project/sglang/releases/tag/v1.0.1)
+[github.com](https://github.com/LostRuins/koboldcpp/releases/tag/v1.127.1)
+[github.com](https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.17)
+
+## pt · [Guarde uma imagem de referência antes de atualizar o ComfyUI](https://slashmoon.com/blog-creative-upgrade-pt.html)
+
+Entre 6 aplicativos acompanhados, escolhemos ComfyUI v0.50.0 para verificar projetos em andamento.
+
+Exporte o fluxo funcional. Salve imagem, modelo, versões dos nós, comando, resolução, amostrador e semente. A versão atualiza os modelos de fluxo e corrige a publicação portátil. Teste o fluxo antigo e depois o novo modelo.
+Confira os nós em outro ambiente. Meça a inicialização separadamente. Gere duas imagens e anote o pico de VRAM e o tempo por imagem. Compare enquadramento, letras e rostos. Defina critérios como rostos consistentes, todos os nós presentes e tempo máximo por imagem. Migre primeiro uma cópia.
+Guarde um áudio com nomes e números. Confira a transcrição e os tempos. Para música mantenha duração e ritmo. Uma versão publicada não garante compatibilidade.
+2026-12-29
+[github.com](https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.3)
+[github.com](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0)
+[github.com](https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.1)
+[github.com](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)
+[github.com](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6)
+[github.com](https://github.com/ACE-Music/ACE-Step-1.5/releases/tag/v0.1.8)
