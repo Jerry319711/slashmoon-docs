@@ -19,7 +19,7 @@
  ]
  const stamp=n=>[Math.floor(n/60),Math.floor(n%60)].map(s=>String(s).padStart(2,'0')).join(':')
  const guided=()=>root.classList.contains('touring')
- let active=-1,watching=false,inView=false,auto=!matchMedia('(max-width:980px)').matches&&!navigator.connection?.saveData,started=false,loadId=0
+ let active=-1,watching=false,inView=false,onScreen=false,auto=!matchMedia('(max-width:980px)').matches&&!navigator.connection?.saveData,started=false,loadId=0
  function show(sec) {
    const idx=Math.max(0,steps.findLastIndex(el=>sec+.012>=Number(el.dataset.start)))
    if(active!==idx){
@@ -72,15 +72,16 @@
  }
  function visibility(){
    if(guided())return
-   if(document.hidden||(!inView&&!document.fullscreenElement)||auto&&reduced){
+   if(document.hidden||(!(auto?inView:onScreen)&&!document.fullscreenElement)||auto&&reduced){
      movie.pause()
-   }else if(watching||auto&&!started){
+   }else if(movie.paused&&(watching||auto&&!started)){
      started=true;watching=true
      play()
    }
  }
  new IntersectionObserver(([entry])=>{
-   inView=entry.isIntersecting&&entry.intersectionRatio>=.52
+   onScreen=entry.isIntersecting&&entry.intersectionRatio>0
+   inView=onScreen&&entry.intersectionRatio>=.52
    visibility()
  },{threshold:[0,.52]}).observe(box)
  on(document,'visibilitychange',visibility)
@@ -113,7 +114,10 @@
    if(!inView||box.getBoundingClientRect().top<64)reel.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})
  }))
  all('.open-demo').forEach(b=>on(b,'click',()=>{
-   reel.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})
+   const near=Math.abs(box.getBoundingClientRect().top)<innerHeight
+   const jump=reduced||(!near&&innerWidth<=980)
+   reel.scrollIntoView({block:'center',behavior:jump?'instant':'smooth'})
+   if(jump&&!reduced)short(box,[{opacity:.65},{opacity:1}],240)
    manual(0)
    toggle.focus({preventScroll:true})
  }))

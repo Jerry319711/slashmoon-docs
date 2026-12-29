@@ -2,7 +2,7 @@
 ;(()=>{
  const small=matchMedia('(max-width:980px)')
  const fitLabels={'zh-CN':'按配置选模型','zh-TW':'依規格選模型',en:'Find a model',ja:'モデルを選ぶ',ko:'모델 찾기',de:'Modell finden',es:'Elegir modelo',fr:'Quel modèle ?',pt:'Ver modelos'}
- for(const entry of all('.hero a[href="#planner"],.finish a[href="#planner"]')){
+ for(const entry of all('.finish a[href="#planner"]')){
    const normal=entry.textContent
    const adapt=()=>entry.textContent=small.matches?(fitLabels[root.lang]||normal):normal
    on(small,'change',adapt)
@@ -18,7 +18,7 @@
    const planner=$('#planner')
    planner.scrollIntoView({block:'start',behavior:'instant'})
    planner.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
-   short(planner,[{opacity:.62,transform:'translateY(16px)'},{opacity:1,transform:'none'}],380)
+   short(planner.querySelector('.estimate'),[{opacity:.7,transform:'translateY(8px)'},{opacity:1,transform:'none'}],300)
  })
  const icon=burger.querySelector('path'),original=icon.getAttribute('d')
  const menuState=()=>{
@@ -29,7 +29,8 @@
    for(const node of all('main,footer,button.floating-help'))node.inert=open
  }
  new MutationObserver(menuState).observe(document.querySelector('header'),{attributes:true,subtree:true,attributeFilter:['aria-expanded']})
- on(window,'pageshow',()=>menus())
+ on(window,'pageshow',e=>{if(e.persisted)menus()})
+ menuState()
  on(small,'change',()=>{menus();menuState()})
  on(document,'focusin',e=>{if(!shade.hidden&&!e.target.closest('header'))menus()})
  // Scroll direction controls the floating help button, never the site navigation.
@@ -111,4 +112,5 @@
    update()
    swipe($('.projector'),chapters,'aria-current')
  }
+ document.dispatchEvent(new Event("molidesk:ready"))
 })()

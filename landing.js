@@ -1,7 +1,11 @@
 'use strict'
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(!isIntersecting)return
- short(target,[{opacity:.05,transform:'translateY(34px)'},{opacity:1,transform:'translateY(0)'}],850)
+ const phone=innerWidth<981
+ if(!phone||!target.classList.contains('moli-reel')){
+   const start=phone?{opacity:.76,transform:'translateY(10px)'}:{opacity:.05,transform:'translateY(34px)'}
+   short(target,[start,{opacity:1,transform:'none'}],phone?330:850)
+ }
  observer.unobserve(target)
 }),{threshold:.09})
 all('.heading,.moli-reel,.selector,.sources,.faq>div,.end h2').forEach(el=>observer.observe(el))
@@ -54,10 +58,22 @@ function waves(){
  }
  function dynamicPlayhead(){return reduced?.48:(t%3)/3}
 }
-function visible(el){
- const r=el.getBoundingClientRect()
- return r.top<innerHeight&&r.bottom>0
+const track=$('.track'),progress=$('#progress'),marquee=$('.logo-stage')
+const visibleParts=new Set()
+if(!assembly.paused){
+  visibleParts.add(assembly)
+  assembly.dataset.running='true'
 }
+const inView=new IntersectionObserver(rows=>{
+ for(const row of rows){
+   if(row.isIntersecting)visibleParts.add(row.target)
+   else visibleParts.delete(row.target)
+ }
+ request()
+})
+for(const item of [assembly,sample,ribbon,track,marquee])inView.observe(item)
+function visible(el){return visibleParts.has(el)}
+let previousRatio=-1,previousWave=0
 function playAmbient(clip,enabled){
  const run=enabled&&!reduced&&!document.hidden&&!window.tourHolding
  if(clip.dataset.running===String(run))return
@@ -67,17 +83,29 @@ function playAmbient(clip,enabled){
 }
 function draw(now){
  ticket=null
- const moving=!reduced&&!window.tourHolding&&!document.hidden
+ const unobscured=!root.classList.contains('menu-visible')&&!document.querySelector('dialog[open]')
+ const moving=unobscured&&!reduced&&!window.tourHolding&&!document.hidden
+ const ratio=clamp(scrollY/(root.scrollHeight-innerHeight||1))
  t+=moving?Math.min((now-last)/1000,.075):0;last=now
- playAmbient(assembly,visible(assembly)&&!root.classList.contains('menu-visible'))
- playAmbient(sample,scene===1&&visible(sample))
- if(visible($('.track')))architecture()
+ if(visible(track))architecture()
+ if(scene===2&&visible(ribbon)){
+   if(!moving||now-previousWave>=30){waves();previousWave=now}
+   if(moving)request()
+ }
+ if(ratio!==previousRatio){progress.style.transform='scaleX('+ratio+')';previousRatio=ratio}
+ marquee.classList.toggle('resting',!moving||!visible(marquee))
+ playAmbient(assembly,unobscured&&visible(assembly))
+ playAmbient(sample,unobscured&&scene===1&&visible(sample))
  if(reduced&&!sample.controls)sample.controls=true
- if(scene===2&&visible(ribbon)){waves();if(moving)request()}
- $('#progress').style.transform='scaleX('+clamp(scrollY/(root.scrollHeight-innerHeight||1))+')'
 }
 function request(){if(!ticket)ticket=requestAnimationFrame(draw)}
-on(window,'resize',request);on(window,'scroll',request);on(document,'visibilitychange',request)
+on(window,'resize',request)
+window.addEventListener('scroll',request,{passive:true})
+on(document,'visibilitychange',request)
+document.addEventListener('toggle',request,true)
+document.addEventListener('close',request,true)
+on(motion,'click',request)
+on(systemMotion,'change',request)
 new MutationObserver(request).observe(root,{attributes:true,attributeFilter:['class']})
 on(window,'load',request)
 request()

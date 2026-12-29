@@ -23,6 +23,7 @@ on(motion,'click',()=>{preference('mn-motion',reduced?'on':'off');updateMotion()
 const short=(el,frames,ms=500,delay=0)=>{if(!reduced)return el.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.19,1,.22,1)',fill:'backwards'})}
 const langs=$('#langs'),locale=$('#locale'),links=$('#links'),burger=$('#navtoggle')
 function menus(menu=''){
+ if(menu===''&&langs.hidden&&!links.classList.contains('open'))return
  langs.hidden=menu!=='lang'
  locale.setAttribute('aria-expanded',String(!langs.hidden))
  links.classList.toggle('open',menu==='nav')

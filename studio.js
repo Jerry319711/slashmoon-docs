@@ -3,7 +3,7 @@
  const videos=[...document.querySelectorAll('[data-ambient]')]
  const stages=[...document.querySelectorAll('.still-life,.robot-stage,.story-heading .artwork,.article-opening,.editorial-photo')]
  const showing=new Set()
- const isOn=()=>!document.hidden&&!reduced&&!window.tourHolding
+ const isOn=()=>!document.hidden&&!reduced&&!window.tourHolding&&!root.classList.contains('menu-visible')&&!document.querySelector('dialog[open]')
  const sync=()=>{
   const run=isOn()
   for(const el of stages)el.classList.toggle('lit',run&&showing.has(el))
@@ -21,6 +21,9 @@
   sync()
  })
  for(const el of new Set([...videos,...stages]))visibility.observe(el)
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']})
+ document.addEventListener('toggle',sync,true)
+ document.addEventListener('close',sync,true)
  on(document,'visibilitychange',sync)
  on(window,'pageshow',sync)
  on(window,'pagehide',()=>videos.forEach(v=>v.pause()))

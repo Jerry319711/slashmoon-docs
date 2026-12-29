@@ -20,7 +20,7 @@
  .bar nav a.active,#langs [aria-current=page]{color:#f7c294}
  .menu-shade{position:fixed;inset:var(--header) 0 0;background:#0009;z-index:41;touch-action:none}
  html.menu-visible{overflow:hidden}
- @keyframes unfold{from{clip-path:inset(0 0 32%);opacity:.62}to{clip-path:inset(0);opacity:1}}
+ @keyframes unfold{from{transform:translateY(-10px);opacity:.58}to{transform:translateY(0);opacity:1}}
  :is(button,a,summary){-webkit-tap-highlight-color:#ffffff15;touch-action:manipulation}
  :is(.primary,.watch,.devices button,.sample-tabs button,.reel-steps button,.bar a,.floating-help):active{scale:.966;opacity:.83}
  :focus-visible{outline:2px solid #f6bc90;outline-offset:3px}
@@ -80,6 +80,7 @@
  .hero .assembly video{aspect-ratio:1}
  .hero .lead p{font-size:clamp(15px,3.95vw,17px);line-height:1.62;max-width:33em;color:#bbbcc1;text-wrap:balance}
  .hero .lead p strong{display:block;margin-bottom:4px;color:#fafafa;font-weight:600}
+ .hero [aria-busy=true]{opacity:.7}
  .hero .intro .actions{gap:10px;margin-top:22px;width:100%}
  .hero .intro .actions :is(.primary,.watch){min-height:50px;font-size:15px;min-width:38%;max-width:100%;padding:0 18px;white-space:normal;line-height:1.3}
  .hero .intro .actions .watch{border:1px solid #ffffff47;backdrop-filter:none}
