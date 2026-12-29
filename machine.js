@@ -22,7 +22,48 @@
  const gib=n=>(Math.ceil(n*10)/10).toLocaleString(root.lang)+(root.lang==='fr'?' Go':' GB' )
  const limits=k=>k===1024?'1M':k+'K'
  const values=()=>({os,cpu:cpu.value.trim(),ram:+ram.value,gpu:os==='mac'?'':gpu.value.trim(),vram:os==='mac'?0:vram.value===''?null:+vram.value})
+ const choices=new Map()
+ const drafts=new Map()
+ for(const input of [ram,gpu,vram]){
+   const row=document.createElement('div')
+   row.className='quick-picks'
+   row.setAttribute('role','group')
+   row.setAttribute('aria-labelledby',input.id+'-label')
+   input.closest('label').after(row)
+   choices.set(input,row)
+ }
+ function refreshChoices(){
+   const options=fitting.gpuKind(gpu.value)
+   vram.closest('label').hidden=!!options.none
+   choices.get(vram).hidden=!!options.none
+   for(const [input,row] of choices){
+     const list=input===ram?(os==='mac'?fitting.apple[fitting.chip(cpu.value)]||[]:[8,16,32,48,64,96]):
+       input===gpu?[document.querySelector('#gpu-types option').value]:options.allowed||[4,6,8,12,16,24]
+     if(row.dataset.items!==JSON.stringify(list)){
+       row.dataset.items=JSON.stringify(list)
+       row.replaceChildren(...list.map(n=>{
+         const b=document.createElement('button')
+         b.type='button';b.textContent=n
+         b.setAttribute('aria-label',n+(input===gpu?'':' GB'))
+         on(b,'click',()=>{input.value=n;input.dispatchEvent(new Event('input',{bubbles:true}))})
+         return b
+       }))
+     }
+     for(const b of row.children)b.setAttribute('aria-pressed',String(input.value===b.textContent))
+   }
+ }
+ for(const input of inputs){
+   input.setAttribute('enterkeyhint','next')
+   input.setAttribute('aria-describedby','input-error')
+   on(input,'keydown',e=>{
+     if(e.key!=='Enter'||e.isComposing||e.keyCode===229||innerWidth>980)return
+     const next=inputs.slice(inputs.indexOf(input)+1).find(x=>x.offsetWidth&&x.value==='')
+     if(next){e.preventDefault();next.focus()}
+   })
+ }
  function switchPlatform(i){
+  ram.setAttribute('enterkeyhint',i===1?'go':'next')
+  vram.setAttribute('enterkeyhint','go')
   os=platforms[i]
   systems.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
   $('.gpu-fields').hidden=i===1
@@ -35,13 +76,20 @@
   $('.how').textContent=i===1?S[20]:(i===2?S[38]:S[26])+' '+S[4]
  }
  function reset(i){
-  form.reset();switchPlatform(i);active=false
+  form.reset();switchPlatform(i);active=false;refreshChoices()
+  inputs.forEach(el=>el.removeAttribute('aria-invalid'))
   tray.replaceChildren();panel.innerHTML=empty;error.textContent=''
   if(link)link.href=link.href.split('#')[0]
  }
  function show(state){
+  inputs.forEach(el=>el.removeAttribute('aria-invalid'))
   const res=fitting.match(data,state)
   if(res.error){
+   const bad=({6:(!state.cpu||!/[0-9]/.test(state.cpu)||state.ram)?cpu:ram,7:state.gpu?vram:gpu,8:vram,36:cpu,39:ram,21:ram.validity.valid?vram:ram})[res.error]
+   if(bad){
+     bad.setAttribute('aria-invalid','true')
+     if(innerWidth<=980)bad.closest('label').after(error)
+   }else form.querySelector('button[type=submit]').before(error)
    tray.replaceChildren();panel.innerHTML=empty;error.textContent=S[res.error]+(res.allowed?' · '+res.allowed.map(gib).join(' / '):'')
    if(link)link.href=link.href.split('#')[0]
    return false
@@ -68,24 +116,42 @@
  function fill(state){
   switchPlatform(Math.max(0,platforms.indexOf(state.os)))
   for(const input of inputs)input.value=String(state[input.id]??'').slice(0,80)
-  memoryHints();active=true;show(values())
+  memoryHints();refreshChoices();active=true;show(values())
  }
  function inspectGPU(){
   const g=fitting.gpuKind(gpu.value)
   if(g.allowed?.length===1)vram.value=g.allowed[0]
   else if(g.allowed&&!g.allowed.includes(+vram.value))vram.value=''
  }
- systems.forEach((b,i)=>on(b,'click',()=>{if(platforms[i]!==os)reset(i)}))
+ systems.forEach((b,i)=>on(b,'click',()=>{
+   if(platforms[i]===os)return
+   drafts.set(os,inputs.map(el=>el.value))
+   reset(i)
+   if(drafts.has(os))inputs.forEach((el,k)=>el.value=drafts.get(os)[k])
+   memoryHints();refreshChoices()
+   short(form,[{opacity:.65,transform:'translateY(5px)'},{opacity:1,transform:'none'}],230)
+ }))
  on($('.clear'),'click',()=>{reset(platforms.indexOf(os));cpu.focus()})
  on(gpu,'change',()=>{inspectGPU();if(active)show(values())})
  on(form,'input',e=>{
   if(e.target===gpu)inspectGPU()
   if(e.target===cpu&&os==='mac')memoryHints()
+  refreshChoices()
   if(active)show(values())
  })
  on(form,'submit',e=>{
   e.preventDefault();active=true
-  if(show(values())&&innerWidth<761)panel.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})
+  const ok=show(values())
+  if(innerWidth<=980){
+   if(ok){
+    document.activeElement?.blur()
+    panel.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})
+   }else{
+    const invalid=form.querySelector('[aria-invalid=true]')
+    if(invalid){invalid.focus({preventScroll:true});invalid.closest('label').scrollIntoView({block:'start',behavior:'instant'})}
+    else error.scrollIntoView({block:'center'})
+   }
+  }
  })
  const fragment=new URLSearchParams(location.hash.slice(1))
  reset(Math.max(0,platforms.indexOf(fragment.get("os"))))
@@ -96,7 +162,7 @@
   return ()=>{
     reset(platforms.indexOf(state.os))
     for(const node of inputs)node.value=state[node.id]
-    memoryHints()
+    memoryHints();refreshChoices()
     if(submitted){active=true;show(values())}
   }
  }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW" id="top"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>本機大模型一鍵安裝與 Windows 離線 AI 助理 | MoliDesk 模力桌面</title>
+<title>本機大模型一鍵安裝與 Windows 離線 AI 助理 | MoliDesk 模力桌面</title><link rel="stylesheet" href="site-7a244a372350.css">
 <meta name="description" content="MoliDesk 偵測電腦、推薦模型、安裝推論引擎並自動調校。選用免費開放模型撰稿、摘要、產生圖片和音樂，本機推論不收 Token 費用。">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://www.slashmoon.com/zh-TW.html">
@@ -46,7 +46,7 @@
 
 
 
-<link rel="stylesheet" href="site-6172ea7f3d20.css"><script defer src="desk-7a5a2b36b551.js"></script></head>
+<script defer fetchpriority="low" src="desk-afda6dd6f543.js"></script></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="zh-TW.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="i logo" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M1 20 5.25 4 9.5 4 12.25 12.2 17 4 21.8 4 12.35 20 10.2 20 7.65 11.4 5.4 20ZM15 20 21.3 9.25 23 20Z"/></svg>MoliDesk<small class="brand-cn">模力桌面</small></a><nav id="links"><a href="features-zh-TW.html" >產品功能</a><a href="life-zh-TW.html" >日常生活</a><a href="work-zh-TW.html" >工作</a><a href="play-zh-TW.html" >娛樂</a><a href="hardware-zh-TW.html" >電腦選擇</a><a href="blog-zh-TW.html" >部落格</a></nav>
@@ -60,11 +60,11 @@
 <div class="intro">
 <h1>把大模型<br><em>裝進你的電腦</em></h1>
 <p><strong>使用免費模型，離線對話不按 Token 計費。</strong> 一鍵偵測電腦，依規格挑選模型、安裝引擎。 <span class="create-line">寫週報、讀文件，資料留在自己的電腦裡。</span></p>
-<div class="actions"><a class="primary" href="hardware-zh-TW.html#machine">評估我的電腦</a><button class="watch open-demo"><svg aria-hidden="true" viewBox="0 0 24 24" class="i play" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6 3.8a.75.75 0 0 1 1.1-.65l13.4 8.2a.75.75 0 0 1 0 1.3l-13.4 8.2a.75.75 0 0 1-1.1-.65z"/></svg>看創作示範 <small>01:26</small></button></div>
-<div class="platform"><span>Windows 預覽 · Windows 10 / 11 x64</span><a href="install-zh-TW.html#setup">看安裝實錄 <svg aria-hidden="true" viewBox="0 0 24 24" class="i arrow" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<div class="actions"><a class="primary" href="#planner">評估我的電腦</a><button class="watch open-demo"><svg aria-hidden="true" viewBox="0 0 24 24" class="i play" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6 3.8a.75.75 0 0 1 1.1-.65l13.4 8.2a.75.75 0 0 1 0 1.3l-13.4 8.2a.75.75 0 0 1-1.1-.65z"/></svg>看創作示範 <small>01:26</small></button></div>
+<div class="platform"><span>Windows 預覽 · 10 / 11 x64</span><a href="install-zh-TW.html#setup">看安裝實錄 <svg aria-hidden="true" viewBox="0 0 24 24" class="i arrow" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
 <a class="mobile-fit" href="#match">看我的電腦能跑什麼 <svg aria-hidden="true" viewBox="0 0 24 24" class="i down" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M5 9l7 7 7-7"/></svg></a>
 </div>
-<div class="assembly" aria-hidden="true"><video muted playsinline loop preload="none" poster="media/moli-assembly.jpg" src="media/moli-assembly.mp4"></video></div>
+<div class="assembly" aria-hidden="true"><video muted playsinline loop preload="none" poster="media/moli-assembly.jpg"><source media="(max-width: 980px)" src="media/assembly-phone.mp4" type="video/mp4"><source src="media/moli-assembly.mp4" type="video/mp4"></video></div>
 </div>
 <div class="wrap cues"><a href="#match"><svg aria-hidden="true" viewBox="0 0 24 24" class="i down" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M5 9l7 7 7-7"/></svg> 看我的電腦能跑什麼</a>
 <button id="tour"><svg aria-hidden="true" viewBox="0 0 24 24" class="i play" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M6 3.8a.75.75 0 0 1 1.1-.65l13.4 8.2a.75.75 0 0 1 0 1.3l-13.4 8.2a.75.75 0 0 1-1.1-.65z"/></svg> 全站示範 <small>01:58</small></button>
@@ -133,7 +133,7 @@
  </div>
  <audio preload="none" src="media/camp-guitar.m4a"></audio>
  <template><dialog class="camp-light"><button aria-label="關閉">×</button>
- <img loading="lazy" decoding="async" hidden src="media/camp-lake.jpg" alt="湖畔的橘色帳篷和夕陽下的雪山">
+ <img loading="lazy" decoding="async" hidden data-src="media/camp-lake.jpg" alt="湖畔的橘色帳篷和夕陽下的雪山">
  <video hidden playsinline controls preload="none" src="media/camp-film.mp4" data-preview="media/camp-frame.jpg" aria-label="播放短片"></video>
  <p></p></dialog></template></div></section>
 <section id="system">
@@ -186,7 +186,7 @@
 </section>
 <section class="wrap news-home"><div class="world-title"><h2>本機 AI 手記</h2><a class="more" href="blog-zh-TW.html">查看所有動態<svg aria-hidden="true" viewBox="0 0 24 24" class="i arrow" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="story-grid"><a class="story-card" data-topic="prefill,decode,GPU,tok/s,STRATA,RTX 5090,Mistral 5 Nano,strata,RTX 4090,RTX 3090,Apple M5 Max,RTX 5070,AI PRO R9700,Arc Pro B70,AMD Strix Halo 8060S,RTX 4060,M5 Ultra (80c),Qwen4-35B-A3B-oQ8e-mtp,omlx,M5 Ultra (64c),NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp,M4 Pro (20c),Muse-Glimmer-1.5-30B-oQ4e-MLX,Muse-Glimmer-1.5-30B-MLX-4bit,M4 Max (40c),NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp,Hy-MT3-1.8B-oQ8e,Qwen4-35B-A3B-Unbound-MLX-8bit,M4 (10c),Qwen2.5-Coder-14B-Instruct-MLX-4bit,M3 Max (40c),swift-qwen4-35b-a3b-oQ6e" data-kind="9" href="blog-prefill-decode-zh-TW.html"><div aria-hidden="true" class="editorial-art editorial-photo"><img src="media/sculpt-benchmarks.jpg" alt="" loading="lazy"><span>85.3 tok/s</span></div><div><small>公開實測 &nbsp; / &nbsp; 2026-12-29</small><h3>RTX 5070 跑 Mistral 5 Nano，讀長文和寫長文有多快？</h3><p>STRATA v0.2.44 在 RTX 5070 的預填速度為 2,385，一般生成為 85.3 Token/s。整理合約和起草長文，該看哪一個？</p></div></a><a class="story-card" data-topic="GGUF,Q4_K_M,Q6_K,Qwen4 35B A3B,j4n4_Vex 35B A3B CyberAgent,Muse Glimmer 1.5 30B,Agent Venus 35BA3B,Inkling 2 Mini" data-kind="5" href="blog-gguf-size-zh-TW.html"><div aria-hidden="true" class="editorial-art editorial-photo"><img src="media/sculpt-models.jpg" alt="" loading="lazy"><span>14.18 GiB</span></div><div><small>模型發佈 &nbsp; / &nbsp; 2026-12-29</small><h3>Qwen4 35B A3B 選 Q4_K_M 或 Q6_K，容量差多少？</h3><p>兩份 GGUF 相差 14.18 GiB，下載前先確認版本。</p></div></a><a class="story-card" data-topic="Qwen4 35B-A3B,RTX 5080,llama.cpp,Splash,BASALT,Seppia,vLLM,STRATA,Ollama,Lemonade,SGLang,KoboldCpp,FastFlowLM" data-kind="4" href="blog-engine-upgrade-zh-TW.html"><div aria-hidden="true" class="editorial-art editorial-photo"><img src="media/sculpt-download.jpg" alt="" loading="lazy"><span>BASALT v0.12.0</span></div><div><small>本機推理 &nbsp; / &nbsp; 2026-12-29</small><h3>BASALT v0.12.0 值得升級嗎？先核對測試版本</h3><p>本次追蹤 11 筆引擎版本。BASALT 發布了 v0.12.0，這份 RTX 5080 測試用的是 v0.11.0。</p></div></a></div></section>
 <section class="wrap faq" id="faq"><div><div class="eyebrow">常見問題</div><h2>安裝前常見問題</h2></div><div><details><summary>本機推論真的完全免費嗎？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>使用可免費執行的模型時，MoliDesk 不按 Token、次數或時長收費。上下文、速度和同時處理能力仍受設備限制。雲端 API 另計。</p></details><details><summary>所有雲端模型都可以下載嗎？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>只有開放權重、授權允許且硬體符合的模型能在本機執行。僅提供 API 的服務仍須使用自己的金鑰。</p></details><details><summary>「無審核」代表什麼？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>Uncensored 是部分社群作者對改版的標示。可匯入相容檔案，不保證回答所有問題，下載或商用前請核對來源和授權。</p></details><details><summary>如何體驗 MoliDesk？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>Windows 版正在測試，尚未開放下載。你可以先觀看操作示範，或估算電腦可執行哪些模型。</p></details><details><summary>沒有獨立顯示卡也能用嗎？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>可以。我們在 16 GB 記憶體、8 執行緒、無獨顯的 Windows 虛擬機上使用 KoboldCpp 和 MiniCPM5 2B 完成對話。更大的模型需要更多記憶體，速度依裝置而異。</p></details><details><summary>我的對話會送到雲端嗎？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>本機推論會在電腦上處理輸入。讀取目錄、下載檔案與檢查更新需要網路。選用雲端 API 時，請求會送至你指定的服務商。</p></details><details><summary>升級失敗怎麼辦？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>升級 KoboldCpp 時會保留舊版。新版啟動失敗時會嘗試自動還原，也可在裝置與服務中手動切回。</p></details><details><summary>要留多少硬碟空間？支援 Mac 和 Linux 嗎？<svg aria-hidden="true" viewBox="0 0 24 24" class="i plus" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M12 4v16M4 12h16"/></svg></summary><p>安裝檔不含模型，例如 MiniCPM5 2B 的 Q4_K_M 檔案約 1.56 GB，另需預留引擎和暫存檔的空間。下載前請查看軟體提示。Mac 和 Linux 目前僅提供網頁規格估算。</p></details></div></section>
-<section class="finish wrap"><div><h2>本機對話、寫作和創作不按 Token 收費</h2><p>使用免費模型進行本機推論不收 Token 費用。硬體、電費與雲端 API 另計。</p></div><a class="primary" href="hardware-zh-TW.html#machine">評估我的電腦</a></section>
+<section class="finish wrap"><div><h2>本機對話、寫作和創作不按 Token 收費</h2><p>使用免費模型進行本機推論不收 Token 費用。硬體、電費與雲端 API 另計。</p></div><a class="primary" href="#planner">評估我的電腦</a></section>
 </main>
 <footer class="foot"><div class="tail wrap">
  <div class="identity"><a class="brand" href="zh-TW.html"><svg aria-hidden="true" viewBox="0 0 24 24" class="i logo" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"><path d="M1 20 5.25 4 9.5 4 12.25 12.2 17 4 21.8 4 12.35 20 10.2 20 7.65 11.4 5.4 20ZM15 20 21.3 9.25 23 20Z"/></svg>MoliDesk<small class="brand-cn">模力桌面</small></a><p>讓你的電腦成為私人 AI 中心。</p><small>使用免費模型進行本機推論不收 Token 費用。硬體、電費與雲端 API 另計。</small></div>
@@ -220,7 +220,7 @@ if(isSecureContext && 'serviceWorker' in navigator && !location.search && !navig
   try{
    await navigator.serviceWorker.register('/offline.js',{updateViaCache:'none'})
    const reg=await navigator.serviceWorker.ready
-   reg.active?.postMessage({type:'warm-doc',assets:["/site-6172ea7f3d20.css", "/desk-7a5a2b36b551.js", "/media/brand.svg", "/media/moli-assembly.jpg"]})
+   reg.active?.postMessage({type:'warm-doc',assets:["/site-7a244a372350.css", "/desk-afda6dd6f543.js", "/media/brand.svg", "/media/moli-assembly.jpg"]})
   }catch{}
  },{once:true})
 }

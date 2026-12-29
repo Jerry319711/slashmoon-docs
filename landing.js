@@ -69,7 +69,7 @@ function draw(now){
  ticket=null
  const moving=!reduced&&!window.tourHolding&&!document.hidden
  t+=moving?Math.min((now-last)/1000,.075):0;last=now
- playAmbient(assembly,visible(assembly))
+ playAmbient(assembly,visible(assembly)&&!root.classList.contains('menu-visible'))
  playAmbient(sample,scene===1&&visible(sample))
  if(visible($('.track')))architecture()
  if(reduced&&!sample.controls)sample.controls=true
@@ -78,6 +78,7 @@ function draw(now){
 }
 function request(){if(!ticket)ticket=requestAnimationFrame(draw)}
 on(window,'resize',request);on(window,'scroll',request);on(document,'visibilitychange',request)
+new MutationObserver(request).observe(root,{attributes:true,attributeFilter:['class']})
 on(window,'load',request)
 request()
 

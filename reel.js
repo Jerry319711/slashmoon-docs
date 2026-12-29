@@ -19,7 +19,7 @@
  ]
  const stamp=n=>[Math.floor(n/60),Math.floor(n%60)].map(s=>String(s).padStart(2,'0')).join(':')
  const guided=()=>root.classList.contains('touring')
- let active=-1,watching=false,inView=false,auto=true,started=false,loadId=0
+ let active=-1,watching=false,inView=false,auto=!matchMedia('(max-width:980px)').matches&&!navigator.connection?.saveData,started=false,loadId=0
  function show(sec) {
    const idx=Math.max(0,steps.findLastIndex(el=>sec+.012>=Number(el.dataset.start)))
    if(active!==idx){
@@ -110,7 +110,7 @@
  steps.forEach(b=>on(b,'click',()=>{
    if(b===steps.at(-1)&&speaker.dataset.explicit!=="true")movie.muted=false
    manual(Number(b.dataset.start))
-   if(!inView||reel.getBoundingClientRect().bottom>innerHeight)reel.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})
+   if(!inView||box.getBoundingClientRect().top<64)reel.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})
  }))
  all('.open-demo').forEach(b=>on(b,'click',()=>{
    reel.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'})

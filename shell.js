@@ -9,7 +9,7 @@ const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const motion=$('#motion')
 let reduced
 function updateMotion(){
- const setting=preference('mn-motion') || (['127.0.0.1','localhost'].includes(location.hostname)?'on':null)
+ const setting=preference('mn-motion')
  reduced=setting?setting==='off':systemMotion.matches
  root.classList.toggle('reduced',reduced)
  root.classList.toggle('opt-in',setting==='on')
