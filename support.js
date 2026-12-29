@@ -7,7 +7,9 @@ async function supportRequest(url,init){
   try{
    const req={...init}
    if(AbortSignal.any)req.signal=AbortSignal.any([init.signal,AbortSignal.timeout(url.endsWith('/support')?13500:6500)])
-   const response=await fetch(url,req)
+   const path=new URL(url,location.origin).pathname
+   const target=i===1&&path.startsWith('/api/')?'https://3ec639a6.slashmoon-desk.pages.dev'+path:url
+   const response=await fetch(target,req)
    if(response.status<500||i===2)return response
   }catch(err){if(init.signal.aborted||i===2)throw err}
   await new Promise(done=>setTimeout(done,500*(1+i)+Math.random()*350))
@@ -256,7 +258,7 @@ async function supportRequest(url,init){
   text.placeholder=label;text.setAttribute('aria-label',label)
   return text
  }
- function contact(topic){if(location.protocol!=='https:'){location.assign('https://slashmoon-desk.pages.dev');return}
+ function contact(topic){if(location.protocol!=='https:'){location.assign('https://support.slashmoon.com/desk/');return}
   const summary=turns.length?turns.slice(-3).map(t=>t.q).join('\n'):lastQuestion||topic||''
   resetChat();start(T[0])
   const type=node(answer,'select','','ticket-type')
@@ -273,7 +275,7 @@ async function supportRequest(url,init){
   }
   button(l[16],home,'ask-contact')
  }
- function myTickets(){if(location.protocol!=='https:'){location.assign('https://slashmoon-desk.pages.dev');return}
+ function myTickets(){if(location.protocol!=='https:'){location.assign('https://support.slashmoon.com/desk/');return}
   resetChat();start(T[1])
   const code=node(answer,'input','','ticket-type')
   code.type='password';code.placeholder=T[2];code.autocomplete='off';code.maxLength=64;code.required=true;code.pattern='[0-9a-f]{64}'
